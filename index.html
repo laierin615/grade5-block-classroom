@@ -3,22 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>五年級代課教學頁</title>
-<meta name="claude:search" content="方塊世界遊戲風的國小五年級互動教學網頁，分成教案總覽、國語與數學三個分頁。國語是唐詩〈送別〉與〈秋夜寄丘員外〉可拖曳轉動的 3D 方塊場景、唱詩簡譜播放（暖身分享寫成主歌、〈送別〉當副歌的完整歌曲）、分類遊戲與字詞挑戰；數學有「同級運算由左往右」起承轉合教學脈絡（故事判斷、偷加括號會不會一樣）、遞等式拆解機、連除裝箱、分配律方塊牆、平均方塊堆與隨機練習。數學生活題用文化課情境出題、以提示問題引導；國語與數學各有可上傳句子與小白板照片的共享作品牆。有全班經驗值條、成就解鎖、抽號、計時器與分組計分板，封面有可放大的 QR code 供掃描開啟，適合投影上課。">
+<title>五年級方塊教室</title>
+<meta name="description" content="五年級代課互動教室。用 3D 方塊場景讀唐詩，動手拆解四則運算，也能快速開啟教案、抽號、計時與分組計分。">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%238b5a2b%22/%3E%3Crect width=%2216%22 height=%225%22 fill=%22%235daa3c%22/%3E%3Crect x=%223%22 y=%225%22 width=%222%22 height=%222%22 fill=%22%235daa3c%22/%3E%3Crect x=%2210%22 y=%225%22 width=%222%22 height=%221%22 fill=%22%235daa3c%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Lexend:wght@500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Lexend:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE 每天上課用的教具：安靜的山水給國語，作業簿方格與紅筆給數學
-   IDEA 一本攤開的代課手冊：石青山水封面、朱紅印章；數學頁像寫滿遞等式的方格作業簿
-   PICTURE 國語是逐句變化的山水情境圖，數學是會一步步圈選、算出的遞等式
-   COLOUR 白底、石青 #1d5d68 主色、朱紅 #c4342a 當印章與紅筆、螢光黃標重點
-   TYPE 霞鶩文楷 TC 寫詩與標題，Noto Sans TC 內文，Lexend 寫數字
-   LAYOUT 上方固定分頁列＋工具；各分頁內用小導覽跳段落，筆電左右兩欄、手機上下堆疊 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1417);--ink:light-dark(#1a1f22,#e8ece9);--soft:light-dark(#f1f5f4,#162027);--line:light-dark(#d3ddda,#2c383e);--mute:light-dark(#53605a,#a3aea9);--qing:light-dark(#1d5d68,#7cc0ca);--zhu:light-dark(#c4342a,#ff8072);--hl:light-dark(#ffe45c,#776100);--blue:light-dark(#2a5bd7,#88a8ff);--amber:light-dark(#d98f00,#ffc54d);--ok:light-dark(#1d7a4b,#71d6a3);--grid:light-dark(#e1eaf4,#1b2733);--fs:17px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--fs:17px}
 *{box-sizing:border-box;min-width:0}
 html{font-size:var(--fs);scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
@@ -49,7 +42,6 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
 .reveal{margin-top:8px;padding:10px 12px;border-left:4px solid var(--qing);background:var(--bg);border-radius:0 10px 10px 0}
 .alt .reveal{background:var(--soft)}
 [hidden]{display:none!important}
-.tab{display:none}.tab.on{display:block}
 .sub{display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,16px);border-block:1px solid var(--line);background:var(--soft)}
 .sub button{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:600;font-size:.95rem}
 .sub button:hover{border-color:var(--qing);color:var(--qing)}
@@ -60,84 +52,95 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute);font-size:.85rem;font-weight:700}}
 </style>
+<link rel="stylesheet" href="classroom.css">
 </head>
 <body>
 
-<style>
-.top{position:sticky;top:0;z-index:20;background:#1d5560;color:#fff}
-.top-in{max-width:1240px;margin:0 auto;padding:8px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
-.brand{display:flex;gap:12px;align-items:center;margin-right:auto}
-.seal{background:#c4342a;color:#fff;writing-mode:vertical-rl;padding:6px 3px;border-radius:4px;font-size:.9rem;letter-spacing:.12em;line-height:1}
-.brand b{font-size:1.15rem;display:block;line-height:1.2}
-.brand span.d{font-size:.8rem;opacity:.85}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-weight:700}
-.tabs button[aria-selected=true]{background:#fff;color:#1d5560;border-color:#fff}
-.tools{display:flex;gap:6px;flex-wrap:wrap}
-.tools button{min-height:44px;min-width:44px;padding:6px 11px;border-radius:10px;border:0;background:rgba(255,255,255,.16);color:#fff;font-weight:700}
-.tools button:hover{background:rgba(255,255,255,.28)}
-</style>
+<a class="skip-link" href="#main">跳到主要內容</a>
 <header class="top">
-  <div class="top-in">
-    <div class="brand"><span class="seal kai">代課</span><div><b>五年級方塊教室</b><span class="d">12/11（五）· 115 學年度上學期 · 康軒版</span></div></div>
-    <nav class="tabs" role="tablist" aria-label="分頁">
-      <button role="tab" data-tab="plan" aria-selected="true">教案總覽</button>
-      <button role="tab" data-tab="chinese" aria-selected="false">國語〈山中寄情〉</button>
-      <button role="tab" data-tab="math" aria-selected="false">數學 四則運算</button>
-    </nav>
-    <div class="tools" aria-label="課堂工具">
-      <button data-tool="pick">抽號</button>
-      <button data-tool="timer">計時</button>
-      <button data-tool="score">計分</button>
-      <button data-tool="ach">成就</button>
-      <button id="fsDown" aria-label="字變小">A−</button>
-      <button id="fsUp" aria-label="字變大">A＋</button>
+  <div class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#plan" aria-label="五年級方塊教室首頁">
+        <span class="brand-cube" aria-hidden="true"><i></i><i></i><i></i></span>
+        <b>五年級方塊教室</b>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="課程分頁">
+        <button type="button" role="tab" id="tab-plan" data-tab="plan" aria-controls="plan" aria-selected="true">教案總覽</button>
+        <button type="button" role="tab" id="tab-chinese" data-tab="chinese" aria-controls="chinese" aria-selected="false" tabindex="-1">國語</button>
+        <button type="button" role="tab" id="tab-math" data-tab="math" aria-controls="math" aria-selected="false" tabindex="-1">數學</button>
+      </nav>
+      <button class="qr-trigger" id="qrCover" type="button" aria-haspopup="dialog" aria-controls="qrBig">
+        <img src="qrcode/grade5-block-classroom_QRcode.png" alt="" width="24" height="24">
+        <span>掃碼開啟</span>
+      </button>
     </div>
   </div>
-  <div class="xp" aria-label="全班經驗值"><b class="lv" id="lv">LV.1</b><div class="xpbar"><i id="xpFill"></i></div><span class="xpt" id="xpTxt">0 XP</span></div>
+  <div class="tool-strip">
+    <div class="shell tool-strip-inner">
+      <div class="tools" role="group" aria-label="課堂工具">
+        <span class="tool-label" aria-hidden="true">課堂工具</span>
+        <button type="button" data-tool="pick" aria-controls="pan" aria-expanded="false"><span aria-hidden="true">⤨</span>抽號</button>
+        <button type="button" data-tool="timer" aria-controls="pan" aria-expanded="false"><span aria-hidden="true">◷</span>計時</button>
+        <button type="button" data-tool="score" aria-controls="pan" aria-expanded="false"><span aria-hidden="true">▥</span>計分</button>
+        <button type="button" data-tool="ach" aria-controls="pan" aria-expanded="false"><span aria-hidden="true">◇</span>成就</button>
+      </div>
+      <div class="class-status">
+        <div class="xp" role="group" aria-label="全班經驗值">
+          <span class="xp-label">全班進度</span><b class="lv" id="lv">LV.1</b>
+          <div class="xpbar" aria-hidden="true"><i id="xpFill"></i></div><span class="xpt" id="xpTxt">0 XP</span>
+        </div>
+        <div class="font-tools" role="group" aria-label="投影字級">
+          <button type="button" id="fsDown" aria-label="字變小">A−</button>
+          <button type="button" id="fsUp" aria-label="字變大">A＋</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </header>
 
-<main>
-<!-- ============ 教案總覽 ============ -->
-<style>
-.plan-hero{background:linear-gradient(180deg,var(--soft),var(--bg))}
-.lesson{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
-.lesson .ic{width:58px;height:58px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:1.5rem;font-weight:700}
-.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:10px 0 16px}
-.goal{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
-.goal b{color:var(--qing);margin-right:6px}
-.goal .code{display:block;font-size:.8rem;color:var(--mute)}
-.plan-t td:first-child{white-space:nowrap;font-weight:700;color:var(--zhu)}
-.plan-t .go{border:0;background:none;padding:0;font-weight:700;color:var(--qing);text-decoration:underline;text-underline-offset:3px;text-align:left}
-.gtag{display:inline-block;font-size:.78rem;font-weight:700;border:1px solid var(--qing);color:var(--qing);border-radius:6px;padding:0 6px;margin:1px 2px 1px 0}
-.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}
-.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--qing)}
-.chk input:checked+span{color:var(--mute);text-decoration:line-through}
-</style>
-<section id="plan" class="tab on" aria-label="教案總覽">
-  <div class="band plan-hero"><div class="wrap">
-    <div class="cover-top">
-      <div>
-        <h2 class="kai">明天的兩堂課</h2>
-        <p class="mute">進度依 115 學年度康軒版五上教學計畫：國語、數學都在第 15 週。點表格裡的活動名稱，會直接跳到上課用的頁面。</p>
-      </div>
-      <button class="qr-cover" id="qrCover" type="button" aria-label="QR code，點一下放大給全班掃"><svg class="qr-svg" viewBox="0 0 45 45" role="img" aria-label="QR code：掃描開啟本頁" shape-rendering="crispEdges"><rect width="45" height="45" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM12 4h3v1h-3zM18 4h1v1h-1zM21 4h2v1h-2zM24 4h1v1h-1zM26 4h1v1h-1zM30 4h2v1h-2zM34 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h2v1h-2zM16 5h1v1h-1zM22 5h2v1h-2zM25 5h2v1h-2zM31 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM16 6h2v1h-2zM19 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM27 6h1v1h-1zM30 6h1v1h-1zM34 6h1v1h-1zM36 6h3v1h-3zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h3v1h-3zM21 7h1v1h-1zM26 7h1v1h-1zM30 7h2v1h-2zM34 7h1v1h-1zM36 7h3v1h-3zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h3v1h-3zM16 8h2v1h-2zM20 8h1v1h-1zM22 8h4v1h-4zM27 8h6v1h-6zM34 8h1v1h-1zM36 8h3v1h-3zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM20 9h3v1h-3zM25 9h1v1h-1zM27 9h2v1h-2zM30 9h3v1h-3zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h7v1h-7zM12 11h2v1h-2zM15 11h2v1h-2zM18 11h1v1h-1zM22 11h2v1h-2zM25 11h2v1h-2zM32 11h1v1h-1zM5 12h2v1h-2zM8 12h1v1h-1zM10 12h2v1h-2zM13 12h1v1h-1zM16 12h1v1h-1zM20 12h1v1h-1zM23 12h3v1h-3zM27 12h2v1h-2zM31 12h2v1h-2zM34 12h1v1h-1zM36 12h5v1h-5zM4 13h2v1h-2zM7 13h3v1h-3zM12 13h4v1h-4zM17 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM28 13h1v1h-1zM31 13h1v1h-1zM33 13h2v1h-2zM37 13h1v1h-1zM40 13h1v1h-1zM4 14h3v1h-3zM10 14h1v1h-1zM13 14h3v1h-3zM17 14h2v1h-2zM21 14h1v1h-1zM24 14h1v1h-1zM28 14h2v1h-2zM34 14h2v1h-2zM37 14h1v1h-1zM39 14h2v1h-2zM4 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h2v1h-2zM22 15h1v1h-1zM24 15h3v1h-3zM28 15h3v1h-3zM32 15h2v1h-2zM36 15h1v1h-1zM40 15h1v1h-1zM5 16h1v1h-1zM8 16h3v1h-3zM13 16h6v1h-6zM21 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM27 16h3v1h-3zM31 16h4v1h-4zM37 16h1v1h-1zM39 16h2v1h-2zM4 17h1v1h-1zM6 17h2v1h-2zM12 17h2v1h-2zM15 17h1v1h-1zM18 17h2v1h-2zM21 17h2v1h-2zM24 17h2v1h-2zM28 17h1v1h-1zM32 17h1v1h-1zM34 17h1v1h-1zM37 17h2v1h-2zM40 17h1v1h-1zM4 18h1v1h-1zM6 18h6v1h-6zM13 18h2v1h-2zM16 18h1v1h-1zM22 18h1v1h-1zM26 18h1v1h-1zM30 18h1v1h-1zM33 18h1v1h-1zM36 18h1v1h-1zM38 18h1v1h-1zM40 18h1v1h-1zM5 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM14 19h2v1h-2zM17 19h2v1h-2zM20 19h2v1h-2zM24 19h4v1h-4zM29 19h1v1h-1zM31 19h4v1h-4zM39 19h2v1h-2zM5 20h1v1h-1zM9 20h2v1h-2zM14 20h2v1h-2zM17 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM26 20h2v1h-2zM29 20h1v1h-1zM31 20h1v1h-1zM33 20h2v1h-2zM37 20h1v1h-1zM39 20h1v1h-1zM5 21h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM14 21h2v1h-2zM17 21h1v1h-1zM19 21h2v1h-2zM22 21h1v1h-1zM25 21h3v1h-3zM30 21h1v1h-1zM32 21h4v1h-4zM39 21h2v1h-2zM5 22h2v1h-2zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h2v1h-2zM16 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM23 22h1v1h-1zM25 22h2v1h-2zM33 22h4v1h-4zM39 22h2v1h-2zM5 23h2v1h-2zM11 23h1v1h-1zM13 23h3v1h-3zM19 23h2v1h-2zM24 23h2v1h-2zM27 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM37 23h1v1h-1zM39 23h1v1h-1zM4 24h1v1h-1zM7 24h2v1h-2zM10 24h1v1h-1zM13 24h2v1h-2zM16 24h4v1h-4zM21 24h3v1h-3zM25 24h1v1h-1zM28 24h2v1h-2zM31 24h2v1h-2zM34 24h2v1h-2zM37 24h1v1h-1zM39 24h2v1h-2zM5 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM17 25h1v1h-1zM19 25h2v1h-2zM23 25h2v1h-2zM28 25h2v1h-2zM34 25h1v1h-1zM37 25h1v1h-1zM40 25h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM15 26h1v1h-1zM19 26h2v1h-2zM24 26h2v1h-2zM30 26h1v1h-1zM32 26h2v1h-2zM36 26h1v1h-1zM39 26h2v1h-2zM5 27h1v1h-1zM11 27h2v1h-2zM15 27h6v1h-6zM25 27h2v1h-2zM29 27h2v1h-2zM34 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM18 28h3v1h-3zM23 28h1v1h-1zM25 28h2v1h-2zM28 28h1v1h-1zM30 28h5v1h-5zM40 28h1v1h-1zM5 29h1v1h-1zM7 29h1v1h-1zM13 29h2v1h-2zM17 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM30 29h1v1h-1zM33 29h2v1h-2zM37 29h1v1h-1zM39 29h2v1h-2zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h4v1h-4zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM22 30h5v1h-5zM28 30h1v1h-1zM34 30h1v1h-1zM37 30h1v1h-1zM39 30h2v1h-2zM5 31h5v1h-5zM14 31h2v1h-2zM17 31h2v1h-2zM20 31h2v1h-2zM24 31h3v1h-3zM29 31h1v1h-1zM31 31h2v1h-2zM34 31h2v1h-2zM40 31h1v1h-1zM4 32h1v1h-1zM7 32h1v1h-1zM10 32h1v1h-1zM15 32h1v1h-1zM18 32h3v1h-3zM23 32h3v1h-3zM28 32h2v1h-2zM31 32h7v1h-7zM39 32h1v1h-1zM12 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM20 33h3v1h-3zM28 33h2v1h-2zM31 33h2v1h-2zM36 33h1v1h-1zM39 33h2v1h-2zM4 34h7v1h-7zM12 34h8v1h-8zM22 34h4v1h-4zM31 34h2v1h-2zM34 34h1v1h-1zM36 34h1v1h-1zM38 34h3v1h-3zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h5v1h-5zM20 35h1v1h-1zM22 35h1v1h-1zM24 35h1v1h-1zM27 35h1v1h-1zM29 35h4v1h-4zM36 35h1v1h-1zM4 36h1v1h-1zM6 36h3v1h-3zM10 36h1v1h-1zM12 36h1v1h-1zM15 36h5v1h-5zM21 36h1v1h-1zM28 36h2v1h-2zM32 36h6v1h-6zM4 37h1v1h-1zM6 37h3v1h-3zM10 37h1v1h-1zM14 37h1v1h-1zM16 37h3v1h-3zM20 37h4v1h-4zM27 37h2v1h-2zM33 37h1v1h-1zM35 37h3v1h-3zM40 37h1v1h-1zM4 38h1v1h-1zM6 38h3v1h-3zM10 38h1v1h-1zM12 38h7v1h-7zM21 38h2v1h-2zM27 38h3v1h-3zM31 38h3v1h-3zM35 38h4v1h-4zM40 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM12 39h1v1h-1zM14 39h1v1h-1zM16 39h3v1h-3zM23 39h1v1h-1zM25 39h1v1h-1zM28 39h5v1h-5zM37 39h1v1h-1zM39 39h1v1h-1zM4 40h7v1h-7zM13 40h1v1h-1zM18 40h3v1h-3zM24 40h2v1h-2zM27 40h3v1h-3zM31 40h3v1h-3zM36 40h2v1h-2zM39 40h2v1h-2z"/></svg><span>掃描開啟本頁<small>點一下放大</small></span></button>
-    </div>
-    <div class="grid2" style="margin-top:14px">
-      <div class="card lesson">
-        <div class="ic kai" style="background:#1d5d68">國</div>
-        <div><h3 class="kai">第十課〈山中寄情〉</h3>
-          <p>第四單元〈與自然共舞〉。兩首唐詩：王維〈送別〉、韋應物〈秋夜寄丘員外〉，都是五言絕句，都寫「想念朋友」，卻都沒有直接說出想念。</p>
-          <p><span class="tag">主軸</span> 當「詩人心情偵探」：從景物和動作找出沒說出口的心情，再把詩唱成歌。</p></div>
-      </div>
-      <div class="card lesson">
-        <div class="ic num" style="background:#c4342a">＋÷</div>
-        <div><h3>第八單元〈整數四則運算〉</h3>
-          <p>第 15 週：活動一「兩步驟連除」、活動二「多步驟問題」。第 16 週：活動三「分配律」、活動四「平均」（頁面也備好了，原班進度超前可直接用）。</p>
-          <p><span class="tag">主軸</span> 用你的四則運算歌暖身，再玩「先猜再按」的遞等式拆解機。</p></div>
+<main id="main" tabindex="-1">
+<section id="plan" class="tab" role="tabpanel" aria-labelledby="tab-plan">
+  <div class="shell home">
+    <div class="classroom-hero">
+      <img class="hero-art" src="assets/forest-classroom.webp" alt="" width="1440" height="960" fetchpriority="high">
+      <div class="hero-copy">
+        <p class="hero-date"><span aria-hidden="true"></span><time datetime="2026-12-11">12/11（五）</time>代課 · 五上第 15 週</p>
+        <h1>五年級<span>方塊教室</span></h1>
+        <p>從唐詩裡找心情線索，<wbr>動手拆解四則算式。</p>
+        <div class="hero-actions">
+          <button type="button" class="btn hero-primary" data-go="plan-courses">選擇課程 <span aria-hidden="true">↓</span></button>
+          <button type="button" class="btn hero-secondary" data-go="plan-check">上課前檢查</button>
+        </div>
       </div>
     </div>
-  </div></div>
+
+    <section class="home-courses" id="plan-courses" aria-labelledby="courses-title">
+      <div class="section-intro">
+        <h2 id="courses-title">今日課程</h2>
+        <span>115 學年度上學期 · 康軒版</span>
+      </div>
+      <div class="course-grid">
+        <a class="course-card poetry-course" href="#chinese">
+          <div class="course-copy">
+            <div class="course-meta"><span class="course-subject">國語</span><span>第十課 · 40 分鐘</span></div>
+            <h3>山中寄情</h3>
+            <p>讀兩首唐詩，從景物和動作找出詩人的心情。</p>
+            <span class="course-link">進入國語課 <span aria-hidden="true">→</span></span>
+          </div>
+          <img src="assets/poetry-blocks.webp" alt="" width="384" height="440">
+        </a>
+        <a class="course-card math-course" href="#math">
+          <div class="course-copy">
+            <div class="course-meta"><span class="course-subject">數學</span><span>第八單元 · 40 分鐘</span></div>
+            <h3>整數四則運算</h3>
+            <p>先猜哪一步，再用拆解機和方塊驗證你的答案。</p>
+            <span class="course-link">進入數學課 <span aria-hidden="true">→</span></span>
+          </div>
+          <img src="assets/math-blocks.webp" alt="" width="384" height="440">
+        </a>
+      </div>
+    </section>
+  </div>
 
   <div class="band"><div class="wrap">
     <h3 class="kai">國語教案｜詩人心情偵探（40 分鐘）</h3>
@@ -150,15 +153,15 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
     <div class="scroll"><table class="tbl stack plan-t">
       <thead><tr><th>時間</th><th>活動</th><th>怎麼玩</th><th>目標</th><th>學會的證據</th></tr></thead>
       <tbody>
-        <tr><td data-l="時間">5 分</td><td data-l="活動"><button class="go" data-tab="chinese" data-go="c-warm">睹物思人抽卡</button></td><td data-l="怎麼玩">抽卡，兩人一組說「看到＿＿，我會想起＿＿，因為＿＿」。請兩位分享，老師把他們的話打進「把分享變成歌詞」，變成主歌一、主歌二。老師接話：古人沒有手機，把想念藏進景物裡。</td><td data-l="目標"><span class="gtag">G2</span></td><td data-l="證據">說得出景物和想念的人之間的連結</td></tr>
-        <tr><td data-l="時間">10 分</td><td data-l="活動"><button class="go" data-tab="chinese" data-go="c-sb">〈送別〉逐句破案</button></td><td data-l="怎麼玩">點一句，情境圖跟著變：朋友走遠、太陽下山、柴門關上、春草變綠。每句找一條「心情線索」貼上偵探板。</td><td data-l="目標"><span class="gtag">G1</span><span class="gtag">G2</span></td><td data-l="證據">能說出「關上柴門」透露了寂寞</td></tr>
-        <tr><td data-l="時間">7 分</td><td data-l="活動"><button class="go" data-tab="chinese" data-go="c-sing">唱詩＋律動</button></td><td data-l="怎麼玩">先聽一次，再「老師唱一句、學生接一句」，最後全班邊唱邊做四個動作。唱到長音時停下來問：這兩個字有什麼一樣？收尾唱「完整歌曲」：主歌是剛才同學的分享，副歌是〈送別〉。</td><td data-l="目標"><span class="gtag">G1</span><span class="gtag">G3</span></td><td data-l="證據">自己發現「扉、歸」押韻，都落在長音</td></tr>
-        <tr><td data-l="時間">8 分</td><td data-l="活動"><button class="go" data-tab="chinese" data-go="c-qy">〈秋夜寄丘員外〉我這邊／你那邊</button></td><td data-l="怎麼玩">小組把詞語分到「眼前（實）」或「想像（虛）」。分完用同一首曲換詞唱唱看。</td><td data-l="目標"><span class="gtag">G1</span><span class="gtag">G2</span><span class="gtag">G3</span></td><td data-l="證據">分類全對；說得出兩首為什麼能用同一首曲唱</td></tr>
-        <tr><td data-l="時間">5 分</td><td data-l="活動"><button class="go" data-tab="chinese" data-go="c-cmp">兩首詩比一比</button></td><td data-l="怎麼玩">抽號回答，答對才點開格子揭曉。</td><td data-l="目標"><span class="gtag">G1</span><span class="gtag">G3</span></td><td data-l="證據">全班完成比較表</td></tr>
-        <tr><td data-l="時間">5 分</td><td data-l="活動"><button class="go" data-tab="chinese" data-go="c-quiz">字詞挑戰</button></td><td data-l="怎麼玩">10 題快問快答，配合右上「計分」分組搶答。</td><td data-l="目標"><span class="gtag">G1</span></td><td data-l="證據">全班答對 8 題以上</td></tr>
+        <tr><td data-l="時間">5 分</td><td data-l="活動"><button class="go" data-go="c-warm">睹物思人抽卡</button></td><td data-l="怎麼玩">抽卡，兩人一組說「看到＿＿，我會想起＿＿，因為＿＿」。請兩位分享，老師把他們的話打進「把分享變成歌詞」，變成主歌一、主歌二。老師接話：古人沒有手機，把想念藏進景物裡。</td><td data-l="目標"><span class="gtag">G2</span></td><td data-l="證據">說得出景物和想念的人之間的連結</td></tr>
+        <tr><td data-l="時間">10 分</td><td data-l="活動"><button class="go" data-go="c-sb">〈送別〉逐句破案</button></td><td data-l="怎麼玩">點一句，情境圖跟著變：朋友走遠、太陽下山、柴門關上、春草變綠。每句找一條「心情線索」貼上偵探板。</td><td data-l="目標"><span class="gtag">G1</span><span class="gtag">G2</span></td><td data-l="證據">能說出「關上柴門」透露了寂寞</td></tr>
+        <tr><td data-l="時間">7 分</td><td data-l="活動"><button class="go" data-go="c-sing">唱詩＋律動</button></td><td data-l="怎麼玩">先聽一次，再「老師唱一句、學生接一句」，最後全班邊唱邊做四個動作。唱到長音時停下來問：這兩個字有什麼一樣？收尾唱「完整歌曲」：主歌是剛才同學的分享，副歌是〈送別〉。</td><td data-l="目標"><span class="gtag">G1</span><span class="gtag">G3</span></td><td data-l="證據">自己發現「扉、歸」押韻，都落在長音</td></tr>
+        <tr><td data-l="時間">8 分</td><td data-l="活動"><button class="go" data-go="c-qy">〈秋夜寄丘員外〉我這邊／你那邊</button></td><td data-l="怎麼玩">小組把詞語分到「眼前（實）」或「想像（虛）」。分完用同一首曲換詞唱唱看。</td><td data-l="目標"><span class="gtag">G1</span><span class="gtag">G2</span><span class="gtag">G3</span></td><td data-l="證據">分類全對；說得出兩首為什麼能用同一首曲唱</td></tr>
+        <tr><td data-l="時間">5 分</td><td data-l="活動"><button class="go" data-go="c-cmp">兩首詩比一比</button></td><td data-l="怎麼玩">抽號回答，答對才點開格子揭曉。</td><td data-l="目標"><span class="gtag">G1</span><span class="gtag">G3</span></td><td data-l="證據">全班完成比較表</td></tr>
+        <tr><td data-l="時間">5 分</td><td data-l="活動"><button class="go" data-go="c-quiz">字詞挑戰</button></td><td data-l="怎麼玩">10 題快問快答，配合上方「計分」分組搶答。</td><td data-l="目標"><span class="gtag">G1</span></td><td data-l="證據">全班答對 8 題以上</td></tr>
       </tbody>
     </table></div>
-    <p class="small mute">延伸（第二節或回家作業）：<button class="go btn" style="min-height:36px;padding:2px 10px" data-tab="chinese" data-go="c-write">寫寫看「禁用心情詞」挑戰</button> → G4。寫好的句子可以打字或拍照上傳「全班最佳句子牆」，投影請大家猜作者的心情。</p>
+    <p class="small mute">延伸（第二節或回家作業）：<button class="go btn" style="min-height:36px;padding:2px 10px" data-go="c-write">寫寫看「禁用心情詞」挑戰</button> → G4。寫好的句子可以打字或拍照上傳「全班最佳句子牆」，投影請大家猜作者的心情。</p>
   </div></div>
 
   <div class="band alt"><div class="wrap">
@@ -172,16 +175,16 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
     <div class="scroll"><table class="tbl stack plan-t">
       <thead><tr><th>時間</th><th>活動</th><th>怎麼玩</th><th>目標</th><th>學會的證據</th></tr></thead>
       <tbody>
-        <tr><td data-l="時間">3 分</td><td data-l="活動"><button class="go" data-tab="math" data-go="m-song">四則運算歌暖身</button></td><td data-l="怎麼玩">全班唱你的四則運算歌（歌詞可貼進頁面投影）。唱完問：「歌裡藏了哪三個規則？」把答案對到頁首的三個約定。</td><td data-l="目標"><span class="gtag">M2</span></td><td data-l="證據">說得出三個約定</td></tr>
-        <tr><td data-l="時間">6 分</td><td data-l="活動"><button class="go" data-tab="math" data-go="m-ltr">約定 3：同級為什麼由左往右</button></td><td data-l="怎麼玩">起承轉合四步：48 ÷ 4 × 2 有人算 24、有人算 6，先舉手表決；把算式說成故事（餅乾裝盤、錢包）判斷誰對；再玩「偷改順序會不會一樣」，破解「先乘後除、先加後減」的口訣誤會；最後收成約定。</td><td data-l="目標"><span class="gtag">M2</span><span class="gtag">M1</span></td><td data-l="證據">能用故事說明為什麼先算左邊；「會不會一樣」判斷正確</td></tr>
-        <tr><td data-l="時間">6 分</td><td data-l="活動"><button class="go" data-tab="math" data-go="m-calc">遞等式拆解機：先猜再按</button></td><td data-l="怎麼玩">老師輸入算式，學生先在小白板圈出「要先算哪裡」，再按「圈出下一步」揭曉，猜對的組加分。</td><td data-l="目標"><span class="gtag">M2</span></td><td data-l="證據">小白板圈對位置</td></tr>
-        <tr><td data-l="時間">6 分</td><td data-l="活動"><button class="go" data-tab="math" data-go="m-div">連除分裝</button></td><td data-l="怎麼玩">24 枝鉛筆先裝包、再裝盒，比較「一步一步除」和「先算一盒幾枝」；再挑戰聰明快算。</td><td data-l="目標"><span class="gtag">M1</span></td><td data-l="證據">說得出 a÷b÷c＝a÷(b×c)</td></tr>
-        <tr><td data-l="時間">8 分</td><td data-l="活動"><button class="go" data-tab="math" data-go="m-word">生活題變併式</button></td><td data-l="怎麼玩">文化課情境四題：瞭望台採竹、藤條綁接點、部落故事繪本、菜園野菜。小組先在小白板想，卡住才按「給我提示」（提示只問問題、不給答案）；把小白板拍照上傳「例題試做牆」，投影比較各組算法。</td><td data-l="目標"><span class="gtag">M2</span></td><td data-l="證據">列出正確併式並算對</td></tr>
-        <tr><td data-l="時間">5 分</td><td data-l="活動"><button class="go" data-tab="math" data-go="m-det">數學偵探</button></td><td data-l="怎麼玩">四份「同學的作業」各錯一步，找出錯在哪、違反哪個約定。</td><td data-l="目標"><span class="gtag">M2</span></td><td data-l="證據">說出違反的約定並改正</td></tr>
-        <tr><td data-l="時間">6 分</td><td data-l="活動"><button class="go" data-tab="math" data-go="m-quiz">快問快答＋念謠收尾</button></td><td data-l="怎麼玩">隨機出題分組搶答，最後全班拍手念「約定念謠」。</td><td data-l="目標"><span class="gtag">M1</span><span class="gtag">M2</span></td><td data-l="證據">搶答正確率</td></tr>
+        <tr><td data-l="時間">3 分</td><td data-l="活動"><button class="go" data-go="m-song">四則運算歌暖身</button></td><td data-l="怎麼玩">全班唱你的四則運算歌（歌詞可貼進頁面投影）。唱完問：「歌裡藏了哪三個規則？」把答案對到頁首的三個約定。</td><td data-l="目標"><span class="gtag">M2</span></td><td data-l="證據">說得出三個約定</td></tr>
+        <tr><td data-l="時間">6 分</td><td data-l="活動"><button class="go" data-go="m-ltr">約定 3：同級為什麼由左往右</button></td><td data-l="怎麼玩">起承轉合四步：48 ÷ 4 × 2 有人算 24、有人算 6，先舉手表決；把算式說成故事（餅乾裝盤、錢包）判斷誰對；再玩「偷改順序會不會一樣」，破解「先乘後除、先加後減」的口訣誤會；最後收成約定。</td><td data-l="目標"><span class="gtag">M2</span><span class="gtag">M1</span></td><td data-l="證據">能用故事說明為什麼先算左邊；「會不會一樣」判斷正確</td></tr>
+        <tr><td data-l="時間">6 分</td><td data-l="活動"><button class="go" data-go="m-calc">遞等式拆解機：先猜再按</button></td><td data-l="怎麼玩">老師輸入算式，學生先在小白板圈出「要先算哪裡」，再按「圈出下一步」揭曉，猜對的組加分。</td><td data-l="目標"><span class="gtag">M2</span></td><td data-l="證據">小白板圈對位置</td></tr>
+        <tr><td data-l="時間">6 分</td><td data-l="活動"><button class="go" data-go="m-div">連除分裝</button></td><td data-l="怎麼玩">24 枝鉛筆先裝包、再裝盒，比較「一步一步除」和「先算一盒幾枝」；再挑戰聰明快算。</td><td data-l="目標"><span class="gtag">M1</span></td><td data-l="證據">說得出 a÷b÷c＝a÷(b×c)</td></tr>
+        <tr><td data-l="時間">8 分</td><td data-l="活動"><button class="go" data-go="m-word">生活題變併式</button></td><td data-l="怎麼玩">文化課情境四題：瞭望台採竹、藤條綁接點、部落故事繪本、菜園野菜。小組先在小白板想，卡住才按「給我提示」（提示只問問題、不給答案）；把小白板拍照上傳「例題試做牆」，投影比較各組算法。</td><td data-l="目標"><span class="gtag">M2</span></td><td data-l="證據">列出正確併式並算對</td></tr>
+        <tr><td data-l="時間">5 分</td><td data-l="活動"><button class="go" data-go="m-det">數學偵探</button></td><td data-l="怎麼玩">四份「同學的作業」各錯一步，找出錯在哪、違反哪個約定。</td><td data-l="目標"><span class="gtag">M2</span></td><td data-l="證據">說出違反的約定並改正</td></tr>
+        <tr><td data-l="時間">6 分</td><td data-l="活動"><button class="go" data-go="m-quiz">快問快答＋念謠收尾</button></td><td data-l="怎麼玩">隨機出題分組搶答，最後全班拍手念「約定念謠」。</td><td data-l="目標"><span class="gtag">M1</span><span class="gtag">M2</span></td><td data-l="證據">搶答正確率</td></tr>
       </tbody>
     </table></div>
-    <p class="small mute">原班若已上完活動二：第 4～6 段換成 <button class="go" data-tab="math" data-go="m-dist">分配律</button> 和 <button class="go" data-tab="math" data-go="m-avg">平均</button>，暖身與收尾不變。</p>
+    <p class="small mute">原班若已上完活動二：第 4～6 段換成 <button class="go" data-go="m-dist">分配律</button> 和 <button class="go" data-go="m-avg">平均</button>，暖身與收尾不變。</p>
   </div></div>
 
   <div class="band"><div class="wrap">
@@ -197,20 +200,20 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
   <div class="band alt"><div class="wrap">
     <h3>遊戲機制怎麼扣回目標</h3>
     <div class="grid4" style="margin-bottom:22px">
-      <div class="card"><b>全班經驗值條</b><p>頂端綠色條是全班共用的經驗值：破解詩句、答對題目、算完遞等式都會加分，滿 100 升一級。全班一起升級，不是個人排名。</p></div>
-      <div class="card"><b>成就解鎖</b><p>11 個成就對應本課目標，例如「詩人心情偵探」＝找齊 8 條心情線索（G2）、「拆解大師」＝算完 5 題遞等式（M2）。右上「成就」看全部清單。</p></div>
+      <div class="card"><b>全班經驗值條</b><p>上方「全班進度」顯示全班共用的經驗值：破解詩句、答對題目、算完遞等式都會加分，滿 100 升一級。全班一起升級，不是個人排名。</p></div>
+      <div class="card"><b>成就解鎖</b><p>11 個成就對應本課目標，例如「詩人心情偵探」＝找齊 8 條心情線索（G2）、「拆解大師」＝算完 5 題遞等式（M2）。上方「成就」看全部清單。</p></div>
       <div class="card"><b>3D 方塊場景</b><p>點一句詩，場景就演出那一句：朋友走遠、太陽下山、柴門關上、霧散開。學生可以上台拖曳轉動視角，找「詩人看見什麼」。</p></div>
       <div class="card"><b>方塊化的數學</b><p>連除是把方塊裝進包、再裝進木箱；分配律是方塊牆；平均是方塊堆，按下「移多補少」多出來的方塊會飛去補洞。</p></div>
     </div>
-    <h3>上課前檢查</h3>
+    <h3 id="plan-check">上課前檢查</h3>
     <div class="chk card" id="chk">
       <label><input type="checkbox" data-k="c1"><span>問原班老師：數學上到第八單元哪個活動？習作寫到哪？</span></label>
       <label><input type="checkbox" data-k="c2"><span>對照課本〈山中寄情〉的生字表、注釋與語譯（本頁的注釋、語譯、題目是自編的，沒有收錄課本生字）</span></label>
-      <label><input type="checkbox" data-k="c3"><span>右上「抽號」設定全班人數</span></label>
+      <label><input type="checkbox" data-k="c3"><span>上方「抽號」設定全班人數</span></label>
       <label><input type="checkbox" data-k="c4"><span>教室電腦接喇叭：唱詩、念謠、計時器都會出聲</span></label>
       <label><input type="checkbox" data-k="c5"><span>準備小白板與白板筆（併式、寫寫看）</span></label>
       <label><input type="checkbox" data-k="c6"><span>把四則運算歌歌詞貼進「數學 › 念謠與我的歌」</span></label>
-      <label><input type="checkbox" data-k="c7"><span>封面 QR code 連到公開網址 laierin615.github.io/grade5-block-classroom，學生掃了就能打開，不用登入</span></label>
+      <label><input type="checkbox" data-k="c7"><span>頁首「掃碼開啟」的 QR code 連到公開網址 laierin615.github.io/grade5-block-classroom，學生掃了就能打開，不用登入</span></label>
       <label><input type="checkbox" data-k="c8"><span>作品牆（最佳句子、例題試做）在這個網址是暫時模式：在教室電腦上貼的作品只顯示在這台電腦，重新整理就不見，不會傳到網路上。只拍作品不拍臉，作者寫組別或座號</span></label>
     </div>
   </div></div>
@@ -220,7 +223,6 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
 <style>
 .c-head-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:820px){.c-head-in{grid-template-columns:1fr}}
-.c-head h2{font-size:clamp(2.2rem,4.5vw,3.3rem)}
 .clues{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
 .clue{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.92rem;animation:pop .4s ease}
 .clue b{color:var(--zhu)}
@@ -304,11 +306,11 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
 .vprev small.long{color:var(--zhu);font-weight:700}
 .score .sec{font-weight:900;font-size:1.05rem;color:#ffe27a;background:#3b2a17;border:2px solid var(--edge);padding:4px 12px;margin-top:6px;justify-self:start}
 </style>
-<section id="chinese" class="tab" aria-label="國語">
-  <div class="band c-head"><div class="wrap c-head-in">
+<section id="chinese" class="tab" role="tabpanel" aria-labelledby="tab-chinese" hidden>
+  <div class="band c-head subject-head"><div class="wrap c-head-in">
     <div>
-      <p class="mute" style="margin:0">康軒五上 第四單元〈與自然共舞〉</p>
-      <h2 class="kai">第十課　山中寄情</h2>
+      <p class="subject-meta">國語 · 第四單元〈與自然共舞〉 · 第十課</p>
+      <h1>山中寄情</h1>
       <p>兩首唐詩、兩段友情。詩人都沒寫「我好想你」，那我們怎麼知道他們的心情？今天當<b>詩人心情偵探</b>：從景物和動作裡找線索。</p>
     </div>
     <div class="card"><b class="kai" style="font-size:1.2rem">心情偵探板</b>
@@ -441,7 +443,6 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
 
 <!-- ============ 數學 ============ -->
 <style>
-.m-head{background:var(--bg)}
 .rules{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .rule{display:flex;gap:10px;align-items:center;padding:10px 16px;border-radius:12px;border:2px solid var(--ink);font-weight:700;font-size:1.1rem;background:var(--bg)}
 .rule i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--zhu);color:#fff;display:grid;place-items:center;font-family:Lexend}
@@ -546,10 +547,10 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
 .pact{border-color:var(--zhu)}
 .pact ul{margin:6px 0 0;padding-left:1.3em}.pact li{margin:4px 0}
 </style>
-<section id="math" class="tab" aria-label="數學">
-  <div class="band m-head"><div class="wrap">
-    <p class="mute" style="margin:0">康軒五上 第八單元</p>
-    <h2>整數四則運算</h2>
+<section id="math" class="tab" role="tabpanel" aria-labelledby="tab-math" hidden>
+  <div class="band m-head subject-head"><div class="wrap">
+    <p class="subject-meta">數學 · 第八單元 · 40 分鐘</p>
+    <h1>整數四則運算</h1>
     <div class="rules"><span class="rule"><i>1</i>括號先算</span><span class="rule"><i>2</i>先乘除，後加減</span><span class="rule"><i>3</i>同級運算由左往右</span></div>
   </div></div>
   <nav class="sub" aria-label="數學段落">
@@ -745,20 +746,20 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
 .team b{font:700 1.8rem Lexend;min-width:2em;text-align:center}
 .team button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font:700 1.1rem Lexend}
 </style>
-<div class="pan" id="pan" hidden role="dialog" aria-label="課堂工具">
+<div class="pan" id="pan" hidden role="dialog" aria-labelledby="panT">
   <div class="row" style="justify-content:space-between"><h4 id="panT"></h4><button class="btn" id="panX" aria-label="關閉">✕</button></div>
   <div id="panB"></div>
 </div>
 <div class="tmr" id="tmr" hidden><b id="tmrT">00:00</b><button id="tmrP">暫停</button><button id="tmrX" aria-label="結束計時">✕</button></div>
 
-<div class="qr-big" id="qrBig" hidden role="dialog" aria-modal="true" aria-label="QR code 放大">
+<dialog class="share-dialog" id="qrBig" aria-labelledby="qrTitle">
   <div class="qr-big-in">
-    <b>掃描 QR code，打開今天的教學頁</b>
-    <div class="qr-big-code" id="qrBigCode"></div>
+    <b id="qrTitle">掃描 QR code，打開今天的教學頁</b>
+    <img src="qrcode/grade5-block-classroom_QRcode.png" alt="五年級方塊教室的 QR code" width="540" height="540">
     <span class="qr-url">laierin615.github.io/grade5-block-classroom</span>
-    <button class="btn" type="button" data-qrx>關閉</button>
+    <form method="dialog"><button class="btn" type="submit" autofocus>關閉</button></form>
   </div>
-</div>
+</dialog>
 <div class="qr-big" id="wallBig" hidden role="dialog" aria-modal="true" aria-label="作品放大">
   <div class="qr-big-in wall-big-in">
     <img id="wbImg" alt="作品照片" hidden>
@@ -769,111 +770,14 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <style>
-/* 方塊世界皮膚：放在最後，覆蓋前面的版面樣式
-   VOICE 遊戲化課堂：白天的方塊世界，關卡、任務板、成就
-   IDEA 草地泥土當分頁列、木板當告示牌、物品欄灰框當工具面板，算式在工作檯上一步步合成
-   PICTURE 國語兩首詩是能拖曳轉動的 3D 方塊場景；數學是會裝箱、會疊高、會飛去補洞的方塊
-   COLOUR 天空藍 #8ec9f0、草綠 #5daa3c、泥土 #8b5a2b、木板 #e9d5a6、紅石 #c8372d、金塊 #f2c230、青金石 #2f5fd0
-   TYPE Noto Sans TC 900 加方塊描邊當標題，霞鶩文楷寫詩，Lexend 寫數字，Silkscreen 寫 LV／XP */
-:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#f6efdc;--soft:#fffaf0;--ink:#2a1f14;--mute:#66553f;--line:#c9a66b;--qing:#3a7d24;--zhu:#c8372d;--hl:#ffe14d;--blue:#2f5fd0;--amber:#e3a21a;--ok:#2b7a1d;--grid:#e9dfc4;--grass:#5daa3c;--dirt:#8b5a2b;--wood:#4a2f17;--gold:#f2c230;--edge:#1e1e1e}
-html{scroll-padding-top:122px}
-body{background:var(--bg)}
-.alt{background:#e3efd3}
-h2,h3{letter-spacing:0}
-.band h3::before{content:"";display:inline-block;width:.95em;height:.95em;margin-right:.4em;vertical-align:-.1em;background:linear-gradient(var(--grass) 0 34%,var(--dirt) 34%);box-shadow:inset -3px -3px 0 rgba(0,0,0,.28),inset 3px 3px 0 rgba(255,255,255,.3)}
-#math .band h3::before{background:var(--gold)}
-.card h3::before{display:none}
-/* 頂端：草地＋泥土 */
-.top{background-color:#6a4523;background-image:var(--tx-dirt,none);background-size:48px 48px;image-rendering:pixelated;border-bottom:4px solid #2a1a0c}
-.top::before{content:"";display:block;height:12px;background-color:var(--grass);background-image:var(--tx-grasstop,none);background-size:48px 12px}
-:root[data-theme=dark] .top,.top{background-color:#6a4523}
-.brand b{font-weight:900;text-shadow:2px 2px 0 #2a1a0c}
-.brand span.d{opacity:1;color:#f3e3c4}
-.seal{border-radius:0;box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),inset 3px 3px 0 rgba(255,255,255,.3)}
-.tabs button{border-radius:3px;border:3px solid #2a1a0c;background-color:#d6b47a;background-image:var(--tx-plank,none);background-size:48px 48px;color:#2a1f14;box-shadow:inset 2px 2px 0 rgba(255,255,255,.35),inset -2px -3px 0 rgba(0,0,0,.25);text-shadow:0 1px 0 rgba(255,255,255,.5)}
-.tabs button[aria-selected=true]{background:#ffe27a;border-color:#fff;color:#2a1f14;box-shadow:0 0 0 2px #2a1a0c,inset -2px -3px 0 rgba(0,0,0,.2)}
-.tools{background:rgba(0,0,0,.4);padding:4px;border:3px solid #1e1e1e;gap:4px}
-.tools button{border-radius:0;background:rgba(139,139,139,.6);border:2px solid #d0d0d0;color:#fff;text-shadow:1px 1px 0 #000;min-width:46px}
-.tools button:hover{background:rgba(190,190,190,.7)}
-.xp{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 8px;display:flex;align-items:center;gap:10px}
-.lv{font:700 .95rem Silkscreen,monospace;color:#8cff4a;text-shadow:2px 2px 0 #1b3d0b;min-width:4.4em}
-.xpbar{flex:1;height:14px;background:#222;border:2px solid #000;position:relative;overflow:hidden}
-.xpbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(#c4ff6e,#5bc21f);transition:width .6s}
-.xpbar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(0,0,0,.55) calc(10% - 2px) 10%)}
-.xpt{font:700 .8rem Silkscreen,"Noto Sans TC",monospace;color:#fff;text-shadow:1px 1px 0 #000;white-space:nowrap}
-/* 各分頁頂：天空＋草地 */
-.plan-hero,.c-head,.m-head{position:relative;background:linear-gradient(#78c0ee,#d4eeff);padding-bottom:calc(clamp(22px,3.5vw,46px) + 30px)}
-.plan-hero::after,.c-head::after,.m-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background-color:var(--grass);background-image:var(--tx-grassside,none);background-size:60px 60px;image-rendering:pixelated}
-.plan-hero h2,.c-head h2,.m-head h2{color:#fff;font-weight:900;text-shadow:3px 0 0 #3b2a17,-3px 0 0 #3b2a17,0 3px 0 #3b2a17,0 -3px 0 #3b2a17,3px 3px 0 #3b2a17,-3px 3px 0 #3b2a17,3px -3px 0 #3b2a17,-3px -3px 0 #3b2a17,0 7px 0 #3b2a17}
-.plan-hero .mute,.c-head .mute,.m-head .mute{color:#1d3b57}
-/* 木板面板 */
-.card{background:var(--soft);border:3px solid var(--wood);border-radius:3px;box-shadow:inset 0 0 0 3px #f3e3bf,0 6px 0 rgba(74,47,23,.3)}
-.alt .card{background:#fffaf0}
-.goal,.wc,.mrow,.cl,.opt{border:3px solid var(--wood);border-radius:3px;background:#fffaf0}
-.goal b{color:var(--qing)}
-.gtag{border-radius:2px;border:2px solid var(--qing);color:var(--qing)}
-.tag{border-radius:2px}
-.lesson .ic{border-radius:3px;box-shadow:inset -5px -5px 0 rgba(0,0,0,.25),inset 5px 5px 0 rgba(255,255,255,.3)}
-.reveal{border-left:5px solid var(--qing);border-radius:0;background:#fff}
-.tbl th,.tbl td{border-bottom:2px solid #dcc79c}
-input,textarea,select{border:3px solid var(--edge);border-radius:2px;background:#fff}
-/* 石頭按鈕 */
-.btn{border:3px solid var(--edge);border-radius:3px;background-color:#d8d4ca;background-image:var(--tx-stone,none);background-size:48px 48px;color:#1e1e1e;box-shadow:inset 3px 3px 0 rgba(255,255,255,.55),inset -3px -4px 0 rgba(0,0,0,.25);transition:transform .05s}
-.btn:hover{border-color:var(--edge);filter:brightness(1.07)}
-.btn:active{transform:translateY(2px);box-shadow:inset 3px 3px 0 rgba(0,0,0,.2)}
-.btn.pri{background-color:#3f8a24;background-image:var(--tx-grassflat,none);color:#fff;text-shadow:1px 1px 0 #1d3f0c;border-color:var(--edge)}
-.btn.red{background:#c8372d;color:#fff;text-shadow:1px 1px 0 #5a120c}
-.btn:disabled{filter:grayscale(.7);opacity:.6}
-.sub{background:#3b2a17;border:0}
-.sub button{border-radius:2px;border:2px solid var(--edge);background:#e9d5a6;color:#2a1f14}
-.sub button:hover{background:#ffe27a;color:#2a1f14;border-color:var(--edge)}
-.plan-t .go{color:#2e6b18}
-/* 國語：3D 場景與告示牌 */
-.scene{aspect-ratio:16/10;border:4px solid var(--edge);border-radius:3px;background:#8ec9f0;box-shadow:0 6px 0 rgba(0,0,0,.22)}
-#sc-qy{background:#0e1830}
 .vox{position:absolute;inset:0}
 .vox canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab;touch-action:pan-y}
 .vox canvas:active{cursor:grabbing}
 .scene .hint{position:absolute;left:10px;bottom:10px;font-size:.8rem;font-weight:700;color:#fff;background:rgba(0,0,0,.5);padding:2px 8px;pointer-events:none}
-.scene .lab{border-radius:0;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.55);pointer-events:none}
+.scene .lab{pointer-events:none}
 .vfail{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;background:#dfeaf2;margin:0;font-weight:700}
 .loading3d{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;text-shadow:1px 1px 0 #000}
 .vox-ready .loading3d{display:none}
-.pside .poem{background:#ecd5a3;border:4px solid var(--wood);box-shadow:inset 0 0 0 3px rgba(255,255,255,.3),0 6px 0 rgba(0,0,0,.22);padding:14px 20px;color:#2a1f14}
-.poem .ln{border-radius:2px}
-.poem .ln:hover{background:rgba(255,255,255,.4)}
-.poem .ln.on{color:#b3261e;background:rgba(255,255,255,.55)}
-.poem .ln.done{color:#2e6b18}
-.au .stamp{border-radius:0}
-.clue{border:2px solid var(--edge);border-radius:2px;background:#fff}
-.wc.on{background:#ffe9a0;border-color:var(--zhu)}
-.chip{border-radius:3px;border:3px solid var(--edge)}
-.chip button{border-radius:2px;border:2px solid var(--edge);background:#d8d4ca}
-.bin{border:3px dashed var(--wood);border-radius:3px;background:rgba(255,255,255,.55)}
-.mrow.you{border-color:var(--edge);box-shadow:0 0 0 4px var(--gold)}
-.nt{background:#7a4a24;border:2px solid #3b220f;border-radius:2px;color:#fff;box-shadow:inset 2px 2px 0 rgba(255,255,255,.22),inset -2px -2px 0 rgba(0,0,0,.3);padding:2px 4px}
-.nt .ly{color:#fff}
-.nt.on{background:var(--gold);color:#2a1f14}.nt.on .ly{color:#2a1f14}
-.bar{border-right:3px solid #3b220f}
-.opt.ok{background:#cdf1b6;border-color:var(--ok)}.opt.no{background:#ffd0c9;border-color:var(--zhu)}
-.prog{border-radius:0;height:14px;border:2px solid #000;background:#222}
-.prog i{background:linear-gradient(#c4ff6e,#5bc21f)}
-/* 數學：工作檯與方塊 */
-.rule{border:3px solid var(--edge);border-radius:3px;background:#fff;box-shadow:inset -3px -3px 0 rgba(0,0,0,.12)}
-.rule i{border-radius:0;background:var(--gold);color:#2a1f14;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25),inset 3px 3px 0 rgba(255,255,255,.4)}
-.paper{border:4px solid var(--wood);border-radius:3px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
-.hlr{background:linear-gradient(transparent 8%,var(--hl) 8%,var(--hl) 92%,transparent 92%)}
-.keys button{border:3px solid var(--edge);border-radius:3px;background:#cfcfcf;box-shadow:inset 3px 3px 0 rgba(255,255,255,.6),inset -3px -4px 0 rgba(0,0,0,.25)}
-.keys button:active{transform:translateY(2px)}
-.keys button.op{color:#b3261e}
-.presets button{border:2px solid var(--edge);border-radius:2px;background:#fffaf0}
-.packarea{border:4px solid var(--edge);border-radius:3px;background:#c6c6c6;box-shadow:inset 3px 3px 0 #fff,inset -3px -3px 0 #8b8b8b}
-.dot{width:18px;height:18px;border-radius:0;background:var(--gold);border:2px solid #7a5a00;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25),inset 3px 3px 0 rgba(255,255,255,.5)}
-.pk{border-radius:2px;background:#f1e6c8;border:3px dashed var(--blue)}
-.bx{border-radius:2px;border:4px solid var(--wood);border-top-width:14px;background:#c58b4a;padding:8px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
-.cell{border-radius:0;box-shadow:inset -3px -3px 0 rgba(0,0,0,.28),inset 2px 2px 0 rgba(255,255,255,.35)}
-.cell.b{background:var(--blue)}.cell.c{background:var(--gold)}
-.cell.x{background:rgba(255,255,255,.45);outline:2px dashed #8b8b8b;outline-offset:-2px;box-shadow:none}
 .avg{--bh:17px;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:auto;padding:34px 10px 0;margin-top:14px;border:4px solid var(--edge);border-bottom:0;background:linear-gradient(#a9dbfb,#e6f6ff)}
 .stk{display:flex;flex-direction:column-reverse;align-items:center;height:calc(var(--bh)*15 + 30px)}
 .blk{flex:none;width:min(46px,80%);height:var(--bh);background:var(--blue);box-shadow:inset -3px -3px 0 rgba(0,0,0,.28),inset 3px 3px 0 rgba(255,255,255,.35)}
@@ -883,18 +787,9 @@ input,textarea,select{border:3px solid var(--edge);border-radius:2px;background:
 .stk .vl{font:700 1.15rem Lexend,sans-serif;margin-bottom:4px}
 .avgl{position:absolute;left:0;right:0;border-top:3px dashed var(--edge);z-index:3;pointer-events:none;transition:bottom .6s}
 .avgl span{position:absolute;right:6px;top:-1.9em;background:var(--edge);color:#fff;font:700 .9rem Lexend,"Noto Sans TC";padding:1px 8px}
-.avgctl{background:#7a4f26;border:4px solid var(--edge);border-top:6px solid var(--grass);color:#fff;padding:8px 10px;gap:10px}
+.avgctl{background:#7a4f26;border:4px solid var(--edge);border-top:6px solid var(--qing);color:#fff;padding:8px 10px;gap:10px}
 .avgctl b{text-shadow:1px 1px 0 #000}
 .avgctl button{border:2px solid var(--edge);border-radius:2px;background:#d8d4ca;color:#1e1e1e}
-.cl.on{background:#ffe9a0;border-color:var(--edge)}
-.cl .bt i{border-radius:0;width:16px;height:16px;background:#5a2a24;box-shadow:inset -2px -2px 0 rgba(0,0,0,.4)}
-.cl .bt i.on{background:#ff4a3a;box-shadow:0 0 10px #ff4a3a,inset 2px 2px 0 rgba(255,255,255,.5)}
-.songshow{background:#7a4a24;border:4px solid #3b220f;border-radius:3px}
-.songshow p{color:#e9d7b9}.songshow p.on{color:#fff}
-/* 工具面板（物品欄）、計時器、成就 */
-.pan{border:4px solid var(--edge);border-radius:3px;background:#c6c6c6;color:#1e1e1e;box-shadow:inset 3px 3px 0 #fff,inset -3px -3px 0 #555,0 14px 40px rgba(0,0,0,.3);top:110px}
-.team button{border-radius:2px;border:2px solid var(--edge);background:#e2e2e2}
-.tmr{border-radius:3px;border:3px solid #000;background:#212121;color:#fff}
 .achs{display:grid;gap:8px;margin-top:8px}
 .ach{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;padding:6px 8px;background:#8b8b8b;border:2px solid #373737;color:#fff}
 .ach i{width:30px;height:30px;background:#555;box-shadow:inset -3px -3px 0 rgba(0,0,0,.3)}
@@ -908,19 +803,6 @@ input,textarea,select{border:3px solid var(--edge);border-radius:2px;background:
 .toast span{font-weight:700;font-size:1.05rem}
 @keyframes tIn{from{transform:translateX(120%)}}
 @keyframes tOut{to{transform:translateX(130%);opacity:0}}
-/* 封面 QR code：木框告示牌，點一下全螢幕放大 */
-.cover-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center}
-.qr-cover{display:grid;justify-items:center;gap:6px;padding:10px 10px 8px;border:4px solid var(--wood);border-radius:3px;background:#fffaf0;color:var(--ink);box-shadow:inset 0 0 0 3px #f3e3bf,0 6px 0 rgba(74,47,23,.3)}
-.qr-cover:hover{filter:brightness(1.04)}
-.qr-cover svg{display:block;width:clamp(128px,14vw,168px);height:auto;border:3px solid var(--edge)}
-.qr-cover span{font-weight:900;font-size:1rem;line-height:1.3;text-align:center}
-.qr-cover small{display:block;font-weight:700;font-size:.78rem;color:var(--mute)}
-.qr-big{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(20,14,8,.74)}
-.qr-big-in{display:grid;justify-items:center;gap:12px;padding:clamp(14px,3vw,26px);max-width:calc(100vw - 32px);background:#fffaf0;color:var(--ink);border:4px solid var(--wood);border-radius:3px;box-shadow:inset 0 0 0 3px #f3e3bf,0 10px 0 rgba(0,0,0,.35)}
-.qr-big-in b{font-size:clamp(1.2rem,3vw,1.9rem);font-weight:900;text-align:center;line-height:1.25}
-.qr-big-code svg{display:block;width:min(64vh,78vw,540px);height:auto;border:4px solid var(--edge)}
-.qr-url{font:500 .85rem Lexend,sans-serif;color:var(--mute);overflow-wrap:anywhere;text-align:center}
-@media(max-width:600px){.cover-top{grid-template-columns:minmax(0,1fr)}.qr-cover{justify-self:start;grid-template-columns:auto minmax(0,1fr);align-items:center;text-align:left}.qr-cover svg{width:112px}.qr-cover span{text-align:left}}
 /* 生活題提示 */
 .hints{margin:8px 0;padding-left:1.4em}
 .hints li{margin:4px 0;color:#2e6b18;font-weight:700}
@@ -942,17 +824,15 @@ input,textarea,select{border:3px solid var(--edge);border-radius:2px;background:
 .wall-msg{font-weight:700}
 .wall-filter{margin:8px 0}
 .wall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-top:8px}
-.wcard{margin:0;display:grid;gap:8px;align-content:start;padding:12px;background:#fffaf0;border:3px solid var(--wood);border-radius:3px;box-shadow:0 5px 0 rgba(74,47,23,.25);cursor:zoom-in}
-.wcard.star{border-color:var(--edge);box-shadow:0 0 0 4px var(--gold),0 5px 0 rgba(74,47,23,.25)}
-.wcard img{width:100%;max-height:260px;object-fit:contain;background:#fff;border:2px solid var(--edge)}
+.wcard{margin:0;display:grid;gap:8px;align-content:start;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;cursor:zoom-in}
+.wcard.star{border-color:var(--amber);box-shadow:0 0 0 2px var(--gold)}
+.wcard img{width:100%;max-height:260px;object-fit:contain;background:#fff;border:1px solid var(--line)}
 .wtext{margin:0;font-size:1.3rem;line-height:1.5;overflow-wrap:anywhere}
 .wcard figcaption{font-size:.85rem;color:var(--mute);font-weight:700}
-.bdg{display:inline-block;background:var(--gold);color:#2a1f14;padding:0 6px;margin-right:6px;border:2px solid var(--edge)}
+.bdg{display:inline-block;background:var(--gold);color:#2a1f14;padding:0 6px;margin-right:6px;border:1px solid var(--line)}
 .wctl .btn{min-height:40px;padding:4px 10px;font-size:.9rem}
-.wall-big-in img{display:block;max-width:min(86vw,900px);max-height:58vh;object-fit:contain;border:3px solid var(--edge);background:#fff}
+.wall-big-in img{display:block;max-width:min(86vw,900px);max-height:58vh;object-fit:contain;border:1px solid var(--line);background:#fff}
 .wall-big-in p{font-size:clamp(1.4rem,3.4vw,2.4rem);line-height:1.5;margin:0;text-align:center;max-width:min(86vw,900px);overflow-wrap:anywhere}
-@media(max-width:700px){html{scroll-padding-top:12px}.toasts{top:12px}.pan{top:12px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
 
@@ -966,21 +846,61 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const toInt=s=>parseInt(String(s).replace(/[０-９]/g,d=>String.fromCharCode(d.charCodeAt(0)-65248)).replace(/[^\d]/g,''),10);
 
 /* ---------- 分頁 ---------- */
-const TABS=['plan','chinese','math'];let pendingGo=null;
-function showTab(id,go){
-  if(!TABS.includes(id))id='plan';
-  $$('.tab').forEach(s=>s.classList.toggle('on',s.id===id));
-  $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)));
-  if(go)requestAnimationFrame(()=>document.getElementById(go)?.scrollIntoView({behavior:'smooth'}));
-  else window.scrollTo(0,0);
+const tabButtons = $$('.tabs [role=tab]');
+const tabPanels = $$('main > [role=tabpanel]');
+
+function showRoute() {
+  const id = location.hash.slice(1);
+  const target = document.getElementById(id);
+  const panel = target?.closest('[role=tabpanel]') || $('#plan');
+  const previousFocus = document.activeElement;
+  const activeButton = tabButtons.find(button => button.dataset.tab === panel.id);
+
+  tabPanels.forEach(section => { section.hidden = section !== panel; });
+  tabButtons.forEach(button => {
+    const selected = button === activeButton;
+    button.setAttribute('aria-selected', String(selected));
+    button.tabIndex = selected ? 0 : -1;
+  });
+
+  const destination = target === panel ? null : target;
+  const focusWasInOtherPanel = previousFocus.closest('[role=tabpanel]')?.hidden;
+  if (focusWasInOtherPanel || destination) {
+    const focusTarget = destination || panel.querySelector('h1');
+    focusTarget.tabIndex = -1;
+    focusTarget.focus({preventScroll: true});
+  }
+  if (destination) destination.scrollIntoView();
+  else window.scrollTo(0, 0);
 }
-$$('.tabs button').forEach(b=>b.onclick=()=>{if(location.hash!=='#'+b.dataset.tab)location.hash=b.dataset.tab;else showTab(b.dataset.tab)});
-window.addEventListener('hashchange',()=>{showTab(location.hash.slice(1),pendingGo);pendingGo=null});
-document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-go]');
-  if(g){const tab=g.dataset.tab;
-    if(tab&&!document.getElementById(tab).classList.contains('on')){pendingGo=g.dataset.go;location.hash=tab}
-    else document.getElementById(g.dataset.go)?.scrollIntoView({behavior:'smooth'});}
+
+function goTo(id) {
+  if (location.hash === '#' + id) showRoute();
+  else location.hash = id;
+}
+
+tabButtons.forEach(button => {
+  button.onclick = () => goTo(button.dataset.tab);
+  button.addEventListener('keydown', event => {
+    const index = tabButtons.indexOf(button);
+    const last = tabButtons.length - 1;
+    const next = {ArrowLeft: (index + last) % tabButtons.length,
+      ArrowRight: (index + 1) % tabButtons.length, Home: 0, End: last}[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tabButtons[next].focus();
+    tabButtons[next].click();
+  });
+});
+window.addEventListener('hashchange', showRoute);
+$('.skip-link').onclick = event => {
+  event.preventDefault();
+  $('#main').focus({preventScroll: true});
+  $('#main').scrollIntoView();
+};
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g) goTo(g.dataset.go);
   const s=e.target.closest('[data-show]');
   if(s){const el=document.getElementById(s.dataset.show);if(el)el.hidden=!el.hidden}
 });
@@ -1001,13 +921,39 @@ function tone(f,t,d,type,vol,dest){const c=ac();if(!c)return;const o=c.createOsc
   o.connect(g);g.connect(dest||c.destination);o.start(t);o.stop(t+d+.05)}
 
 /* ---------- 工具：抽號、計時、計分 ---------- */
-let panTool=null,picked=LS.get('picked',[]);
-function openPan(tool){
-  if(panTool===tool&&!$('#pan').hidden){$('#pan').hidden=true;panTool=null;return}
-  panTool=tool;$('#pan').hidden=false;({pick:renderPick,timer:renderTimerPan,score:renderTeams,ach:renderAch})[tool]();
+let panTool = null, picked = LS.get('picked', []);
+const toolButtons = $$('[data-tool]');
+const toolPanel = $('#pan');
+const toolClose = $('#panX');
+
+function closePan() {
+  const trigger = toolButtons.find(button => button.dataset.tool === panTool);
+  if (trigger) {
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.focus({preventScroll: true});
+  }
+  toolPanel.hidden = true;
+  panTool = null;
 }
-$$('[data-tool]').forEach(b=>b.onclick=()=>openPan(b.dataset.tool));
-$('#panX').onclick=()=>{$('#pan').hidden=true;panTool=null};
+
+toolButtons.forEach(button => {
+  button.onclick = () => {
+    const tool = button.dataset.tool;
+    if (panTool === tool) {
+      closePan();
+      return;
+    }
+    toolButtons.forEach(other => other.setAttribute('aria-expanded', String(other === button)));
+    panTool = tool;
+    toolPanel.hidden = false;
+    ({pick: renderPick, timer: renderTimerPan, score: renderTeams, ach: renderAch})[tool]();
+    toolClose.focus({preventScroll: true});
+  };
+});
+toolClose.onclick = closePan;
+toolPanel.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closePan();
+});
 function renderPick(){
   $('#panT').textContent='抽號';const n=LS.get('n',20);
   $('#panB').innerHTML=`<div class="row"><label for="nIn">全班人數</label><input id="nIn" type="number" min="2" max="60" value="${n}" style="width:5.5em"><label class="row" style="gap:6px"><input type="checkbox" id="noRep" ${LS.get('norep',true)?'checked':''} style="width:20px;height:20px">不重複</label></div><div class="bigpick" id="bp">${picked.length?picked[picked.length-1]:'?'}</div><div class="row" style="justify-content:center"><button class="btn red" id="doPick">抽！</button><button class="btn" id="pickReset">重新開始</button></div><p class="small mute" id="pickLog">已抽：${picked.join('、')||'（還沒有）'}</p>`;
@@ -1021,7 +967,7 @@ function doPick(){
   for(let i=1;i<=n;i++)if(!norep||!picked.includes(i))pool.push(i);
   const bp=$('#bp');if(!pool.length){bp.textContent='抽完了';return}
   const fin=pool[Math.floor(Math.random()*pool.length)];let k=0;ac();
-  const spin=setInterval(()=>{bp.textContent=R(1,n);if(++k>12){clearInterval(spin);bp.textContent=fin;picked.push(fin);LS.set('picked',picked);$('#pickLog').textContent='已抽：'+picked.join('、');const c=ac();if(c)tone(880,c.currentTime,.3,'sine',.2)}},60);
+  const spin=setInterval(()=>{bp.textContent=R(1,n);if(++k>12){clearInterval(spin);bp.textContent=fin;picked.push(fin);LS.set('picked',picked);const log = $('#pickLog'); if(log)log.textContent='已抽：'+picked.join('、');const c=ac();if(c)tone(880,c.currentTime,.3,'sine',.2)}},60);
 }
 const tm={left:0,run:false,id:null,end:0};
 function renderTimerPan(){
@@ -1031,7 +977,7 @@ function renderTimerPan(){
   $('#secGo').onclick=()=>startTimer(toInt($('#secIn').value)||60);
 }
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-function startTimer(sec){ac();clearInterval(tm.id);tm.left=sec;tm.run=true;tm.end=Date.now()+sec*1000;$('#tmr').hidden=false;$('#tmr').classList.remove('end');$('#tmrP').textContent='暫停';$('#pan').hidden=true;panTool=null;tick();tm.id=setInterval(tick,250)}
+function startTimer(sec){ac();clearInterval(tm.id);tm.left=sec;tm.run=true;tm.end=Date.now()+sec*1000;$('#tmr').hidden=false;$('#tmr').classList.remove('end');$('#tmrP').textContent='暫停';closePan();tick();tm.id=setInterval(tick,250)}
 function tick(){
   if(tm.run)tm.left=(tm.end-Date.now())/1000;
   $('#tmrT').textContent=fmt(tm.left);
@@ -1050,19 +996,6 @@ function renderTeams(){
   $('#tZero').onclick=()=>{teams.forEach(t=>t.s=0);LS.set('teams',teams);renderTeams()};
 }
 
-
-/* ---------- 方塊材質（畫在 canvas 上） ---------- */
-(()=>{let s=9;const rr=()=>(s=s*16807%2147483647)/2147483647;
-  const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-  const tx=(w,h,f)=>{try{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');for(let j=0;j<h;j++)for(let i=0;i<w;i++){const[col,amt]=f(i,j);const k=1+(rr()-.5)*2*amt;const[r,g,b]=hx(col);x.fillStyle=`rgb(${Math.min(255,r*k)|0},${Math.min(255,g*k)|0},${Math.min(255,b*k)|0})`;x.fillRect(i,j,1,1)}return `url(${c.toDataURL()})`}catch(e){return 'none'}};
-  const set=(k,v)=>document.documentElement.style.setProperty(k,v);
-  set('--tx-dirt',tx(16,16,()=>['#7a4f26',.16]));
-  set('--tx-grasstop',tx(16,4,(i,j)=>[j<3||(j===3&&rr()<.5)?'#5daa3c':'#7a4f26',.14]));
-  set('--tx-grassside',tx(16,16,(i,j)=>[j<4||(j<6&&rr()<.35)?'#5daa3c':'#8b5a2b',.14]));
-  set('--tx-plank',tx(16,16,(i,j)=>[(j%4===3)||(i===(j<8?5:11))?'#a77d48':'#d6b47a',.05]));
-  set('--tx-stone',tx(16,16,()=>['#d8d4ca',.05]));
-  set('--tx-grassflat',tx(16,16,()=>['#3f8a24',.08]));
-})();
 
 /* ---------- 全班經驗值與成就 ---------- */
 const ACH={clue8:['詩人心情偵探','找齊 8 條心情線索（G2）'],sort:['實虛分明','「我這邊／你那邊」全部分對（G2）'],sing:['開口唱詩','完整唱完一次詩歌（G3）'],quiz8:['字詞高手','字詞挑戰答對 8 題以上（G1）'],write:['不說破的詩人','寫出一句過關的由景抒情（G4）'],calc:['拆解大師','用拆解機算完 5 題（M2）'],pack:['裝箱達人','完成一次連除裝箱（M1）'],det:['數學偵探','揭曉全部 4 份作業（M2）'],level:['移多補少','完成一次平均（M4）'],streak:['五連對','快問快答連續答對 5 題（M2）'],ltr:['順序守門員','「會不會一樣」6 題全部判斷完（M2）']};
@@ -1761,19 +1694,18 @@ wallRender();
   }catch(e){wallLocal('共享作品牆無法啟用')}
 })();
 
-showTab(location.hash.slice(1)||'plan');
+showRoute();
 }
 </script>
 <script>
 {
-const c=document.getElementById('qrCover'),b=document.getElementById('qrBig');
-if(c&&b){
-  document.getElementById('qrBigCode').innerHTML=c.querySelector('svg').outerHTML;
-  const open=()=>{b.hidden=false;b.querySelector('[data-qrx]').focus()},close=()=>{b.hidden=true;c.focus()};
-  c.addEventListener('click',open);
-  b.addEventListener('click',e=>{if(e.target===b||e.target.closest('[data-qrx]'))close()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!b.hidden)close()});
-}
+const trigger = document.getElementById('qrCover');
+const dialog = document.getElementById('qrBig');
+trigger.addEventListener('click', () => dialog.showModal());
+dialog.addEventListener('close', () => trigger.focus({preventScroll: true}));
+dialog.addEventListener('click', event => {
+  if (event.target === dialog) dialog.close();
+});
 }
 </script>
 <script type="module" src="vox.js"></script>

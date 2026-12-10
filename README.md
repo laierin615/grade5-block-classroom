@@ -1,6 +1,6 @@
 # 五年級方塊教室
 
-12/11（五）五年級代課用的互動教學網頁，方塊世界遊戲風。
+12/11（五）五年級代課用的互動教學網頁。首頁可直接進入兩堂課，課堂工具支援投影，手機版會直向排列課程卡。
 
 - 網址：https://laierin615.github.io/grade5-block-classroom/
 - 分頁：教案總覽、國語第十課〈山中寄情〉（王維〈送別〉、韋應物〈秋夜寄丘員外〉）、數學第八單元〈整數四則運算〉。
@@ -8,9 +8,11 @@
 
 ## 檔案
 
-- `index.html`：整個網頁（樣式與程式都在裡面）。
+- `index.html`：教案、兩科的教學活動與互動程式。
+- `classroom.css`：共用介面與響應式版面。
+- `assets/`：首頁山景與課程插圖。
 - `vox.js`、`vendor/three.module.min.js`：3D 方塊場景（three.js，授權見 `vendor/THREE-LICENSE.txt`）。
-- `qrcode/`：封面 QR code（SVG、PNG），內容是上面的網址。
+- `qrcode/`：頁首「掃碼開啟」所用的 QR code（SVG、PNG），內容是上面的網址。
 
 ## 作品牆
 
