@@ -65,9 +65,9 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
         <b>五年級方塊教室</b>
       </a>
       <nav class="tabs" role="tablist" aria-label="課程分頁">
-        <button type="button" role="tab" id="tab-plan" data-tab="plan" aria-controls="plan" aria-selected="true">教案總覽</button>
-        <button type="button" role="tab" id="tab-chinese" data-tab="chinese" aria-controls="chinese" aria-selected="false" tabindex="-1">國語</button>
-        <button type="button" role="tab" id="tab-math" data-tab="math" aria-controls="math" aria-selected="false" tabindex="-1">數學</button>
+        <button type="button" role="tab" id="tab-plan" data-tab="plan" aria-controls="plan" aria-selected="true">關卡地圖</button>
+        <button type="button" role="tab" id="tab-chinese" data-tab="chinese" aria-controls="chinese" aria-selected="false" tabindex="-1">國語關卡</button>
+        <button type="button" role="tab" id="tab-math" data-tab="math" aria-controls="math" aria-selected="false" tabindex="-1">數學關卡</button>
       </nav>
       <button class="qr-trigger" id="qrCover" type="button" aria-haspopup="dialog" aria-controls="qrBig">
         <img src="qrcode/grade5-block-classroom_QRcode.png" alt="" width="24" height="24">
@@ -79,15 +79,15 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
     <div class="shell tool-strip-inner">
       <div class="tools" role="group" aria-label="課堂工具">
         <span class="tool-label" aria-hidden="true">課堂工具</span>
-        <button type="button" data-tool="pick" aria-controls="pan" aria-expanded="false"><span aria-hidden="true">⤨</span>抽號</button>
+        <button type="button" data-tool="pick" aria-controls="pan" aria-expanded="false"><span aria-hidden="true">⚄</span>抽號</button>
         <button type="button" data-tool="timer" aria-controls="pan" aria-expanded="false"><span aria-hidden="true">◷</span>計時</button>
         <button type="button" data-tool="score" aria-controls="pan" aria-expanded="false"><span aria-hidden="true">▥</span>計分</button>
-        <button type="button" data-tool="ach" aria-controls="pan" aria-expanded="false"><span aria-hidden="true">◇</span>成就</button>
+        <button type="button" data-tool="ach" aria-controls="pan" aria-expanded="false"><span aria-hidden="true">✦</span>成就</button>
       </div>
       <div class="class-status">
         <div class="xp" role="group" aria-label="全班經驗值">
           <span class="xp-label">全班進度</span><b class="lv" id="lv">LV.1</b>
-          <div class="xpbar" aria-hidden="true"><i id="xpFill"></i></div><span class="xpt" id="xpTxt">0 XP</span>
+          <div class="xpbar" id="xpBar" role="progressbar" aria-label="距下次升級的經驗值進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="xpFill"></i></div><span class="xpt" id="xpTxt">0 XP</span>
         </div>
         <div class="font-tools" role="group" aria-label="投影字級">
           <button type="button" id="fsDown" aria-label="字變小">A−</button>
@@ -102,30 +102,30 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
 <section id="plan" class="tab" role="tabpanel" aria-labelledby="tab-plan">
   <div class="shell home">
     <div class="classroom-hero">
-      <img class="hero-art" src="assets/forest-classroom.webp" alt="" width="1440" height="960" fetchpriority="high">
+      <img class="hero-art" src="assets/adventure-islands.webp" alt="" width="1440" height="810" fetchpriority="high">
       <div class="hero-copy">
-        <p class="hero-date"><span aria-hidden="true"></span><time datetime="2026-12-11">12/11（五）</time>代課 · 五上第 15 週</p>
+        <p class="hero-date"><span aria-hidden="true"></span><time datetime="2026-12-11">12/11（五）</time>五上第 15 週</p>
         <h1>五年級<span>方塊教室</span></h1>
-        <p>從唐詩裡找心情線索，<wbr>動手拆解四則算式。</p>
+        <p>破解詩句、解開算式，<wbr>全班一起升級！</p>
         <div class="hero-actions">
-          <button type="button" class="btn hero-primary" data-go="plan-courses">選擇課程 <span aria-hidden="true">↓</span></button>
-          <button type="button" class="btn hero-secondary" data-go="plan-check">上課前檢查</button>
+          <button type="button" class="btn hero-primary" data-go="plan-courses"><span aria-hidden="true">▶</span> 開始闖關</button>
+          <button type="button" class="btn hero-secondary" data-go="plan-check">課前檢查</button>
         </div>
       </div>
     </div>
 
     <section class="home-courses" id="plan-courses" aria-labelledby="courses-title">
       <div class="section-intro">
-        <h2 id="courses-title">今日課程</h2>
-        <span>115 學年度上學期 · 康軒版</span>
+        <h2 id="courses-title">選擇關卡</h2>
+        <button type="button" class="map-guide" data-go="plan-guide">老師手冊 <span aria-hidden="true">↘</span></button>
       </div>
       <div class="course-grid">
         <a class="course-card poetry-course" href="#chinese">
           <div class="course-copy">
             <div class="course-meta"><span class="course-subject">國語</span><span>第十課 · 40 分鐘</span></div>
             <h3>山中寄情</h3>
-            <p>讀兩首唐詩，從景物和動作找出詩人的心情。</p>
-            <span class="course-link">進入國語課 <span aria-hidden="true">→</span></span>
+            <p>走進詩境，找齊八條心情線索。</p>
+            <span class="course-link">進入國語關卡 <span aria-hidden="true">▶</span></span>
           </div>
           <img src="assets/poetry-blocks.webp" alt="" width="384" height="440">
         </a>
@@ -133,8 +133,8 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
           <div class="course-copy">
             <div class="course-meta"><span class="course-subject">數學</span><span>第八單元 · 40 分鐘</span></div>
             <h3>整數四則運算</h3>
-            <p>先猜哪一步，再用拆解機和方塊驗證你的答案。</p>
-            <span class="course-link">進入數學課 <span aria-hidden="true">→</span></span>
+            <p>猜出下一步，用方塊驗證你的答案。</p>
+            <span class="course-link">進入數學關卡 <span aria-hidden="true">▶</span></span>
           </div>
           <img src="assets/math-blocks.webp" alt="" width="384" height="440">
         </a>
@@ -142,6 +142,13 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
     </section>
   </div>
 
+  <details class="teacher-guide shell" id="plan-guide">
+    <summary>
+      <span class="guide-icon" aria-hidden="true">▤</span>
+      <span><b>老師手冊</b><small>115 學年度上學期 · 康軒版 · 教案與課前檢查</small></span>
+      <span class="guide-toggle" aria-hidden="true">＋</span>
+    </summary>
+    <div class="teacher-content">
   <div class="band"><div class="wrap">
     <h3 class="kai">國語教案｜詩人心情偵探（40 分鐘）</h3>
     <div class="goals">
@@ -217,12 +224,12 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
       <label><input type="checkbox" data-k="c8"><span>作品牆（最佳句子、例題試做）在這個網址是暫時模式：在教室電腦上貼的作品只顯示在這台電腦，重新整理就不見，不會傳到網路上。只拍作品不拍臉，作者寫組別或座號</span></label>
     </div>
   </div></div>
+    </div>
+  </details>
 </section>
 
 <!-- ============ 國語 ============ -->
 <style>
-.c-head-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:820px){.c-head-in{grid-template-columns:1fr}}
 .clues{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
 .clue{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.92rem;animation:pop .4s ease}
 .clue b{color:var(--zhu)}
@@ -307,18 +314,28 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
 .score .sec{font-weight:900;font-size:1.05rem;color:#ffe27a;background:#3b2a17;border:2px solid var(--edge);padding:4px 12px;margin-top:6px;justify-self:start}
 </style>
 <section id="chinese" class="tab" role="tabpanel" aria-labelledby="tab-chinese" hidden>
-  <div class="band c-head subject-head"><div class="wrap c-head-in">
-    <div>
-      <p class="subject-meta">國語 · 第四單元〈與自然共舞〉 · 第十課</p>
-      <h1>山中寄情</h1>
-      <p>兩首唐詩、兩段友情。詩人都沒寫「我好想你」，那我們怎麼知道他們的心情？今天當<b>詩人心情偵探</b>：從景物和動作裡找線索。</p>
+  <div class="band c-head subject-head">
+    <div class="wrap subject-stage">
+      <div class="stage-copy">
+        <p class="subject-meta">國語 · 第四單元〈與自然共舞〉 · 第十課</p>
+        <h1>山中寄情</h1>
+        <p>兩首唐詩、兩段友情。當一回詩人心情偵探，從景物和動作找出沒說出口的心情。</p>
+        <button type="button" class="btn stage-play" data-go="c-warm"><span aria-hidden="true">▶</span> 抽卡暖身</button>
+      </div>
+      <div class="mission-panel">
+        <div class="mission-top">
+          <h2>心情偵探板</h2>
+          <output id="clueCount" aria-label="已找到的線索數" aria-live="polite">0 / 8</output>
+        </div>
+        <div class="clue-meter" id="clueMeter" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <p class="small">點詩句收集線索，找齊 8 條就能解鎖成就。</p>
+        <div class="clues" id="clues"></div>
+      </div>
     </div>
-    <div class="card"><b class="kai" style="font-size:1.2rem">心情偵探板</b>
-      <p class="small mute">點詩句破案，每句的線索會自動貼到這裡。找齊 8 條解鎖成就！</p>
-      <div class="clues" id="clues"></div>
-    </div>
-  </div></div>
-  <nav class="sub" aria-label="國語段落">
+  </div>
+  <nav class="sub" aria-label="國語關卡活動">
     <button data-go="c-warm">暖身</button><button data-go="c-sb">〈送別〉</button><button data-go="c-sing">唱詩</button><button data-go="c-qy">〈秋夜寄丘員外〉</button><button data-go="c-cmp">比一比</button><button data-go="c-quiz">字詞挑戰</button><button data-go="c-write">寫寫看</button>
   </nav>
 
@@ -548,12 +565,21 @@ input[type=range]{padding:0;accent-color:var(--qing);min-height:44px}
 .pact ul{margin:6px 0 0;padding-left:1.3em}.pact li{margin:4px 0}
 </style>
 <section id="math" class="tab" role="tabpanel" aria-labelledby="tab-math" hidden>
-  <div class="band m-head subject-head"><div class="wrap">
-    <p class="subject-meta">數學 · 第八單元 · 40 分鐘</p>
-    <h1>整數四則運算</h1>
-    <div class="rules"><span class="rule"><i>1</i>括號先算</span><span class="rule"><i>2</i>先乘除，後加減</span><span class="rule"><i>3</i>同級運算由左往右</span></div>
-  </div></div>
-  <nav class="sub" aria-label="數學段落">
+  <div class="band m-head subject-head">
+    <div class="wrap subject-stage">
+      <div class="stage-copy">
+        <p class="subject-meta">數學 · 第八單元 · 40 分鐘</p>
+        <h1>整數四則運算</h1>
+        <p>先猜要算哪一步，再動手拆解算式。</p>
+        <button type="button" class="btn stage-play" data-go="m-ltr"><span aria-hidden="true">▶</span> 開始第一個挑戰</button>
+      </div>
+      <div class="mission-panel">
+        <div class="mission-top"><h2>運算規則</h2></div>
+        <div class="rules"><span class="rule"><i>1</i>括號先算</span><span class="rule"><i>2</i>先乘除，後加減</span><span class="rule"><i>3</i>同級運算由左往右</span></div>
+      </div>
+    </div>
+  </div>
+  <nav class="sub" aria-label="數學關卡活動">
     <button data-go="m-ltr">由左往右</button><button data-go="m-calc">拆解機</button><button data-go="m-div">連除</button><button data-go="m-word">生活題</button><button data-go="m-det">數學偵探</button><button data-go="m-dist">分配律</button><button data-go="m-avg">平均</button><button data-go="m-song">念謠與我的歌</button><button data-go="m-quiz">快問快答</button>
   </nav>
 
@@ -864,10 +890,18 @@ function showRoute() {
   });
 
   const destination = target === panel ? null : target;
+  const guide = destination?.closest('.teacher-guide');
+  if (guide) guide.open = true;
+
+  const currentActivity = panel.querySelector('.sub [aria-current]');
+  currentActivity?.removeAttribute('aria-current');
+  const activity = [...panel.querySelectorAll('.sub [data-go]')].find(button => button.dataset.go === id);
+  activity?.setAttribute('aria-current', 'location');
+
   const focusWasInOtherPanel = previousFocus.closest('[role=tabpanel]')?.hidden;
   if (focusWasInOtherPanel || destination) {
-    const focusTarget = destination || panel.querySelector('h1');
-    focusTarget.tabIndex = -1;
+    const focusTarget = destination === guide ? guide.querySelector('summary') : destination || panel.querySelector('h1');
+    if (!focusTarget.matches('summary')) focusTarget.tabIndex = -1;
     focusTarget.focus({preventScroll: true});
   }
   if (destination) destination.scrollIntoView();
@@ -1001,7 +1035,13 @@ function renderTeams(){
 const ACH={clue8:['詩人心情偵探','找齊 8 條心情線索（G2）'],sort:['實虛分明','「我這邊／你那邊」全部分對（G2）'],sing:['開口唱詩','完整唱完一次詩歌（G3）'],quiz8:['字詞高手','字詞挑戰答對 8 題以上（G1）'],write:['不說破的詩人','寫出一句過關的由景抒情（G4）'],calc:['拆解大師','用拆解機算完 5 題（M2）'],pack:['裝箱達人','完成一次連除裝箱（M1）'],det:['數學偵探','揭曉全部 4 份作業（M2）'],level:['移多補少','完成一次平均（M4）'],streak:['五連對','快問快答連續答對 5 題（M2）'],ltr:['順序守門員','「會不會一樣」6 題全部判斷完（M2）']};
 let game=LS.get('game',{xp:0,ach:{}});
 const lvOf=x=>1+Math.floor(x/100);
-function renderXP(){$('#lv').textContent='LV.'+lvOf(game.xp);$('#xpFill').style.width=(game.xp%100)+'%';$('#xpTxt').textContent=game.xp+' XP'}
+function renderXP() {
+  const progress = game.xp % 100;
+  $('#lv').textContent = 'LV.' + lvOf(game.xp);
+  $('#xpFill').style.width = progress + '%';
+  $('#xpBar').setAttribute('aria-valuenow', String(progress));
+  $('#xpTxt').textContent = game.xp + ' XP';
+}
 function chime(notes){const c=ac();if(!c)return;const t=c.currentTime;notes.forEach((f,i)=>tone(f,t+i*.09,.25,'square',.06))}
 function toast(title,text,cls){const el=document.createElement('div');el.className='toast '+(cls||'');el.innerHTML=`<i></i><div><b>${esc(title)}</b><span>${esc(text)}</span></div>`;$('#toasts').appendChild(el);setTimeout(()=>el.remove(),3600)}
 function gain(n){const l0=lvOf(game.xp);game.xp+=n;LS.set('game',game);renderXP();if(lvOf(game.xp)>l0){toast('升級！','全班升到 LV.'+lvOf(game.xp),'lvup');chime([523,659,784,1047])}}
@@ -1035,7 +1075,22 @@ const QS={
 };
 const st={sb:0,qy:0},found=new Set();
 const lineHTML=s=>{let o='',k=0;for(const ch of s){if(ch==='['){o+='<u>';continue}if(ch===']'){o+='</u>';continue}o+=`<span class="k${k}">${ch}</span>`;k++}return o};
-function addClue(id,i){const key=id+i;if(found.has(key))return;found.add(key);const c=P[id].clue[i];const el=document.createElement('span');el.className='clue';el.innerHTML=`<span class="mute small">${P[id].title}</span> ${c[0]} → <b>${c[2]}</b>`;$('#clues').appendChild(el);gain(10);if(found.size>=8)unlock('clue8')}
+function addClue(id, index) {
+  const key = id + index;
+  if (found.has(key)) return;
+  found.add(key);
+
+  const [image, , emotion] = P[id].clue[index];
+  const clue = document.createElement('span');
+  clue.className = 'clue';
+  clue.innerHTML = `<span class="mute small">${P[id].title}</span> ${image} → <b>${emotion}</b>`;
+  $('#clues').appendChild(clue);
+  $('#clueCount').textContent = found.size + ' / 8';
+  $('#clueMeter').children[found.size - 1].classList.add('found');
+
+  gain(10);
+  if (found.size === 8) unlock('clue8');
+}
 function renderPoem(id){
   const p=P[id],s=st[id];
   window.POEMSTEP[id]=s;document.dispatchEvent(new CustomEvent('poemstep',{detail:{id,s}}));
