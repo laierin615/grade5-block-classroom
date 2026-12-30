@@ -606,6 +606,8 @@ h1,h2,h3,p,ul,ol{margin:0}
 .cv-m{position:absolute;left:0;bottom:0;width:812px;height:406px}
 .cv-r.gh{padding-left:30px;padding-right:30px}
 .cv-r.gh .cv-url{font-size:14.5px}
+.say.one{min-height:0;padding:44px 52px;margin-top:34px}
+.say.one .what{font-size:64px}
 </style>
 </head>
 <body>
@@ -3625,9 +3627,8 @@ var Teacher = (function () {
   };
   SLIDE.next = {
     html: function () {
-      return h1('下一節：畫你自己的線') + '<div class="duo"><div class="say"><p class="who">課文裡，布農族的奶奶說</p><p class="what">「這才是<br>真正的收穫」</p></div>' +
-        '<div class="say alt"><p class="who">山海課，漁獵老師說</p><p class="what">「有就好，<br>沒有也沒關係」</p></div></div>' +
-        '<p class="sl-q">這兩句話，哪裡像？哪裡不像？<span>回家想一件你「不是一次就成功」的事。</span></p>';
+      return h1('下一節：畫你自己的線') + '<div class="say one"><p class="who">課文裡，布農族的奶奶說</p><p class="what">「這才是真正的收穫」</p></div>' +
+        '<p class="sl-q">回家想一件你「不是一次就成功」的事。</p>';
     }
   };
 
@@ -4229,14 +4230,12 @@ var Solo = DAHAI_ROLE === 'teacher' ? (function () {
       '<div class="mrow"><span class="ml">學生人數</span><button type="button" class="cb" data-act="nminus" aria-label="少一人">－</button><b class="mn">' + n + '</b><button type="button" class="cb" data-act="nplus" aria-label="多一人">＋</button></div>' +
       '<div class="mrow"><span class="ml">全班分數</span><button type="button" class="btn sm" data-act="entry" data-r="1">填第一次</button><button type="button" class="btn sm" data-act="entry" data-r="2">填第二次</button><p class="tip">分數只存在這臺電腦的這個瀏覽器，重新整理不會不見。</p></div>' +
       GhMenu() + '<div class="mrow"><button type="button" class="btn sm ghost" data-act="rewt">寫作重新計時</button><button type="button" class="btn sm ghost" data-act="ret0">上課時間重新計時</button><button type="button" class="btn sm ghost" data-act="full">全螢幕</button>' + X.note('time') + '</div>' +
-      '<div class="mrow"><span class="ml">第 20 頁的第二句話</span><button type="button" class="btn sm ghost" data-act="q20">' + (T.ui.q20 ? '藏起來' : '顯示出來') + '</button><p class="tip">問過漁獵老師以後再顯示。</p></div>' +
       '<div class="mrow">' + (T.ui.sure ? '<p>真的要清空嗎？填過的分數和上課時間都會清掉，救不回來。</p><button type="button" class="btn sm danger" data-act="reset">清空</button><button type="button" class="btn sm ghost" data-act="unsure">不要</button>'
         : '<button type="button" class="btn sm ghost" data-act="sure">清空資料，開新的一堂課</button>' + X.note('reset')) + '</div></div></div>';
     setHTML(el, h);
   }
   ACT.askclear = function () { var T = X.T(); if (!T.ui.menu) ACT.menu(); T.ui.sure = true; menu(); };
   ACT.zero = function () { ACT.ret0(); X.live(); }; // 課前翻過一遍，回到封面把時間歸零
-  ACT.q20 = function () { var T = X.T(); T.ui.q20 = !T.ui.q20; if (T.slide === 19) X.renderSlide(); else menu(); };
 
   /* ───── 要孩子畫面才有內容的頁面，改成用說的、用紙本 ───── */
   var cover = SLIDE.cover.html, next = SLIDE.next.html, wr = SLIDE.write.html, task = SLIDE.keytask.html;
@@ -4277,14 +4276,6 @@ var Solo = DAHAI_ROLE === 'teacher' ? (function () {
       var h = X.h1('讀同學的短文') + '<p class="sl-p big">願意分享的同學，請你讀給大家聽。</p><p class="sl-p">聽的人，說出一個寫得清楚的地方：</p><div class="k3 solo-w">';
       RXS.forEach(function (r) { h += '<div class="kc"><p class="kn">' + r.n + '</p></div>'; });
       return h + '</div>';
-    }
-  };
-  SLIDE.next = {
-    html: function () {
-      var h = next();
-      if (X.T().ui.q20) return h;
-      return h.replace(/<div class="say alt">[\s\S]*?<\/p><\/div>/, '<div class="say alt solo-q"><button type="button" class="btn ghost" data-act="q20">再看另一句話</button></div>')
-        .replace(/<p class="sl-q">[\s\S]*?<\/p>/, X.ask('回家想一件你「不是一次就成功」的事。'));
     }
   };
 
