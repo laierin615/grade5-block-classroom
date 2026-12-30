@@ -673,7 +673,7 @@ h1,h2,h3,p,ul,ol{margin:0}
 .dot.part .wi{opacity:.65}
 .dot.on{background:#fff;border-width:4px;padding:7px;box-shadow:0 0 0 3px var(--leaf)}
 .dot.on .wi{opacity:1}
-.ent-g th:first-child{width:122px}
+.ent-g th:first-child{width:154px}
 .ent-g tbody th{font-size:20px;text-align:left;padding-left:8px;height:62px}
 .ent-g tbody th .wi{width:42px;height:42px;vertical-align:-14px;margin-right:6px}
 .sc-g span{width:52px;height:52px;padding:6px;line-height:0}
@@ -716,6 +716,13 @@ h1,h2,h3,p,ul,ol{margin:0}
 .cq-n p{font-size:26px;color:var(--ink2);margin-top:8px}
 .cq-n .btn{display:block;width:100%;margin-top:20px;font-size:22px}
 .look .wi{width:130px;height:130px}
+
+/* ───── 阿美語名字：字母比中文寬，窄的地方縮一點 ───── */
+.wz{display:inline-block;font-weight:600;color:var(--ink2);line-height:1.25}
+.code .wz{display:block;font-size:.72em}
+.look h2 .wz{margin-left:.5em;font-size:.58em}
+.cq-n .wz{display:block;font-size:.6em}
+.cv-b .cv-url{font-size:18px;line-height:1.3;color:#fff}
 </style>
 </head>
 <body>
@@ -2540,7 +2547,7 @@ var Student = (function () {
     var h = '';
     codesList((S.stage && S.stage.n) || Who.N).forEach(function (c) {
       var t = S.taken.indexOf(c) >= 0;
-      h += '<button type="button" class="code' + (t ? ' taken' : '') + (S.ui.ask === c ? ' on' : '') + '" data-act="code" data-c="' + c + '" aria-label="' + Who.n(c) + '' + (t ? '，已經有人選了' : '') + '">' + Who.svg(c) + '<b>' + Who.n(c) + '</b></button>';
+      h += '<button type="button" class="code' + (t ? ' taken' : '') + (S.ui.ask === c ? ' on' : '') + '" data-act="code" data-c="' + c + '" aria-label="' + Who.n(c) + (t ? '，已經有人選了' : '') + '">' + Who.svg(c) + Who.nz(c) + '</button>';
     });
     return h;
   }
@@ -2548,11 +2555,11 @@ var Student = (function () {
     var msg = S.ui.msg ? '<p class="notice">' + esc(S.ui.msg) + '</p>' : '';
     if (!S.ui.ask) return msg;
     if (S.ui.inuse) {
-      return '<div class="askbox"><p><b>' + Who.n(esc(S.ui.ask)) + '</b>現在有另一臺機器正在用，不能換過來。</p>' +
+      return '<div class="askbox"><p><b>' + Who.n(esc(S.ui.ask)) + '</b> 現在有另一臺機器正在用，不能換過來。</p>' +
         '<p>如果那一臺也是你的，先把它的網頁關掉，等 20 秒，再按「再試一次」。不是你的，請重選自己的圖案。</p>' +
         '<button type="button" class="btn" data-act="force">再試一次</button><button type="button" class="btn ghost" data-act="noforce">我重選</button></div>' + msg;
     }
-    return '<div class="askbox"><p><b>' + Who.n(esc(S.ui.ask)) + '</b>已經有人選了。你是不是換了一臺機器，要繼續用 ' + Who.n(esc(S.ui.ask)) + '？</p>' +
+    return '<div class="askbox"><p><b>' + Who.n(esc(S.ui.ask)) + '</b> 已經有人選了。你是不是換了一臺機器，要繼續用 ' + Who.n(esc(S.ui.ask)) + '？</p>' +
       '<button type="button" class="btn" data-act="force">是，我換機器了</button><button type="button" class="btn ghost" data-act="noforce">不是，我重選</button></div>' + msg;
   }
   /** 圖案超過 20 個，一排多放幾個，才不用捲很久。 */
@@ -2569,7 +2576,7 @@ var Student = (function () {
       return '<div class="join"><div class="join-hd">' + Peaks('0 30 840 390') + '<h1>與達駭黑熊走入山林</h1></div>' +
         (S.notice ? '<p class="notice">' + esc(S.notice) + '</p>' : '') +
         '<h2>選你的圖案</h2><div class="' + codesCls() + '" id="codes">' + codesHTML() + '</div><div id="ask">' + askHTML() + '</div>' +
-        '<p class="fine">和同學選不一樣的圖案。不要寫名字。</p><p class="foot"><button type="button" class="link" data-act="teacher">老師</button></p></div>';
+        '<p class="fine">和同學選不一樣的圖案。不要寫名字。圖案的名字是海岸阿美語。</p><p class="foot"><button type="button" class="link" data-act="teacher">老師</button></p></div>';
     },
     update: paintJoin
   };
@@ -3804,7 +3811,7 @@ var Teacher = (function () {
     h += '<div class="mrow"><span class="ml">收回圖案</span><div class="rel">';
     T.taken.slice().sort(byNum).forEach(function (c) { h += '<button type="button" class="chip' + (T.ui.rel === c ? ' on' : '') + '" data-act="relpick" data-c="' + c + '">' + Who.n(c) + '</button>'; });
     h += (T.taken.length ? '' : '<span class="tip">還沒有人加入。</span>') + '</div>';
-    h += T.ui.rel ? '<div class="relask">要收回 ' + Who.n(esc(T.ui.rel)) + '嗎？那臺機器會回到選圖案的畫面。這個圖案寫過的內容要怎麼處理？<br><button type="button" class="btn sm" data-act="rel" data-w="0">留著（同一位學生換機器）</button><button type="button" class="btn sm danger" data-act="rel" data-w="1">清掉（選錯圖案，換別人用）</button><button type="button" class="btn sm ghost" data-act="relno">不要收回</button></div>'
+    h += T.ui.rel ? '<div class="relask">要收回 ' + Who.n(esc(T.ui.rel)) + ' 嗎？那臺機器會回到選圖案的畫面。這個圖案寫過的內容要怎麼處理？<br><button type="button" class="btn sm" data-act="rel" data-w="0">留著（同一位學生換機器）</button><button type="button" class="btn sm danger" data-act="rel" data-w="1">清掉（選錯圖案，換別人用）</button><button type="button" class="btn sm ghost" data-act="relno">不要收回</button></div>'
       : note('rel') + '<p class="tip">學生選錯圖案，或要換一臺機器時，點那個圖案把它收回，學生就能重選。</p>';
     h += '</div><div class="mrow"><button type="button" class="btn sm ghost" data-act="rewt">寫作重新計時</button><button type="button" class="btn sm ghost" data-act="ret0">上課時間重新計時</button><button type="button" class="btn sm ghost" data-act="full">全螢幕</button>' + note('time') + '</div>';
     h += '<div class="mrow">' + (T.ui.sure ? (T.ui.nobk ? '<p>備份沒有成功，資料還沒有清空。可以再試一次；還是不行，再選「不備份，直接清空」。</p><button type="button" class="btn sm danger" data-act="reset">再試一次</button><button type="button" class="btn sm ghost" data-act="resetnb">不備份，直接清空</button>'
@@ -3897,7 +3904,7 @@ var Teacher = (function () {
         relAt[c] = Date.now();
         T.taken = T.taken.filter(function (x) { return x !== c; });
         if (wipe) KINDS.forEach(function (k) { if (T.data[k]) delete T.data[k][c]; });
-        T.ui.msg = Who.n(c) + '收回了，' + (wipe ? '寫過的內容也清掉了。' : '寫過的內容留著。');
+        T.ui.msg = Who.n(c) + ' 收回了，' + (wipe ? '寫過的內容也清掉了。' : '寫過的內容留著。');
         T.ui.at = 'rel';
         live();
       }
@@ -3966,10 +3973,14 @@ var Teacher = (function () {
 })();
 
 /* ── pics.js（代號的圖案） ── */
-/* ========== 代號：八種山裡的動植物。資料裡還是 1 到 8，畫面上只看得到圖案和名字 ========== */
+/* ========== 代號：八種山裡的動植物。資料裡還是 1 到 8，畫面上只看得到圖案和名字 ==========
+   名字是海岸阿美語（n），中文放小字（z）。查不到的先用中文，不自己拼。 */
 var Who = (function () {
-  var ICO = [{"n":"飛鼠","p":[["#C98F55","M32 22L7 11Q13 22 11 33Q9 42 5 52Q18 47 27 52L37 52Q46 47 59 52Q55 42 53 33Q51 22 57 11Z"],["#8A5A2E","M28 46Q22 55 27 62Q32 65 37 62Q42 55 36 46Z"],["#8A5A2E","M22.5 35a9.5 15 0 1 0 19 0a9.5 15 0 1 0 -19 0z"],["#F3DFC0","M26.5 38a5.5 10 0 1 0 11 0a5.5 10 0 1 0 -11 0z"],["#8A5A2E","M20 9.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z"],["#8A5A2E","M36 9.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z"],["#9B6938","M20.5 17a11.5 10 0 1 0 23 0a11.5 10 0 1 0 -23 0z"],["#F3DFC0","M26 21.5a6 4 0 1 0 12 0a6 4 0 1 0 -12 0z"],["#fff","M22.9 16a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0z"],["#fff","M33.9 16a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0z"],["#22181A","M24.3 16.2a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z"],["#22181A","M34.7 16.2a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z"],["#5A2E2A","M30.2 20.3a1.8 1.3 0 1 0 3.6 0a1.8 1.3 0 1 0 -3.6 0z"],["#8A5A2E","M4.2 11a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z"],["#8A5A2E","M54.2 11a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z"],["#8A5A2E","M3.2 52a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z"],["#8A5A2E","M55.2 52a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z"]]},{"n":"山羌","p":[["#A8562A","M22 25Q7 24 3 13Q15 9 26 20Z"],["#A8562A","M42 25Q57 24 61 13Q49 9 38 20Z"],["#F0C3A2","M20 22Q11 21 8 15Q15 14 23 20Z"],["#F0C3A2","M44 22Q53 21 56 15Q49 14 41 20Z"],["#6B4A2B","M24 21L21 9Q21 5 24 4Q25 8 28 12L29 21Z"],["#6B4A2B","M40 21L43 9Q43 5 40 4Q39 8 36 12L35 21Z"],["#C36C32","M18 27Q20 17 32 17Q44 17 46 27Q47 38 41 47Q41 60 32 60Q23 60 23 47Q17 38 18 27Z"],["","M24 19L30 33","#4A2A18",3],["","M40 19L34 33","#4A2A18",3],["#F6E6D0","M24.5 52a7.5 7 0 1 0 15 0a7.5 7 0 1 0 -15 0z"],["#2B1D1A","M28 48.5a4 2.8 0 1 0 8 0a4 2.8 0 1 0 -8 0z"],["#22181A","M21.8 35a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#22181A","M36.2 35a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#fff","M24.7 34a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z"],["#fff","M39.1 34a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z"]]},{"n":"穿山甲","p":[["#D8BE9C","M20 46L18 57Q22 59 26 57L27 46Z"],["#D8BE9C","M36 46L36 57Q40 59 44 57L44 46Z"],["#8B6F4E","M13 47Q9 20 33 18Q54 18 56 38Q57 49 62 56Q49 60 42 49Z"],["#C6AA82","M21.6 20Q22 28 26 29Q30 28 30.4 20Q26 17 21.6 20Z","#6E5438",1.1],["#C6AA82","M29.6 20Q30 28 34 29Q38 28 38.4 20Q34 17 29.6 20Z","#6E5438",1.1],["#C6AA82","M37.6 20Q38 28 42 29Q46 28 46.4 20Q42 17 37.6 20Z","#6E5438",1.1],["#B79A73","M15.6 26Q16 34 20 35Q24 34 24.4 26Q20 23 15.6 26Z","#6E5438",1.1],["#B79A73","M23.6 26Q24 34 28 35Q32 34 32.4 26Q28 23 23.6 26Z","#6E5438",1.1],["#B79A73","M31.6 26Q32 34 36 35Q40 34 40.4 26Q36 23 31.6 26Z","#6E5438",1.1],["#B79A73","M39.6 26Q40 34 44 35Q48 34 48.4 26Q44 23 39.6 26Z","#6E5438",1.1],["#B79A73","M47.6 26Q48 34 52 35Q56 34 56.4 26Q52 23 47.6 26Z","#6E5438",1.1],["#C6AA82","M12.1 32.5Q12.5 40.5 16.5 41.5Q20.5 40.5 20.9 32.5Q16.5 29.5 12.1 32.5Z","#6E5438",1.1],["#C6AA82","M20.1 32.5Q20.5 40.5 24.5 41.5Q28.5 40.5 28.9 32.5Q24.5 29.5 20.1 32.5Z","#6E5438",1.1],["#C6AA82","M28.1 32.5Q28.5 40.5 32.5 41.5Q36.5 40.5 36.9 32.5Q32.5 29.5 28.1 32.5Z","#6E5438",1.1],["#C6AA82","M36.1 32.5Q36.5 40.5 40.5 41.5Q44.5 40.5 44.9 32.5Q40.5 29.5 36.1 32.5Z","#6E5438",1.1],["#C6AA82","M44.1 32.5Q44.5 40.5 48.5 41.5Q52.5 40.5 52.9 32.5Q48.5 29.5 44.1 32.5Z","#6E5438",1.1],["#B79A73","M15.6 39Q16 47 20 48Q24 47 24.4 39Q20 36 15.6 39Z","#6E5438",1.1],["#B79A73","M23.6 39Q24 47 28 48Q32 47 32.4 39Q28 36 23.6 39Z","#6E5438",1.1],["#B79A73","M31.6 39Q32 47 36 48Q40 47 40.4 39Q36 36 31.6 39Z","#6E5438",1.1],["#B79A73","M39.6 39Q40 47 44 48Q48 47 48.4 39Q44 36 39.6 39Z","#6E5438",1.1],["#B79A73","M47.6 39Q48 47 52 48Q56 47 56.4 39Q52 36 47.6 39Z","#6E5438",1.1],["#C6AA82","M44.6 46Q45 54 49 55Q53 54 53.4 46Q49 43 44.6 46Z","#6E5438",1.1],["#C6AA82","M51.6 46Q52 54 56 55Q60 54 60.4 46Q56 43 51.6 46Z","#6E5438",1.1],["#D8BE9C","M17 33Q8 34 2 48Q1 52 5 52Q14 52 19 47Z"],["#22181A","M9.6 43.5a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#4A3524","M2 50a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0z"],["#C6A57C","M14.3 40a2.2 3 0 1 0 4.4 0a2.2 3 0 1 0 -4.4 0z"]]},{"n":"樹蛙","p":[["#4E9A34","M12 44Q2 46 4 57L16 58Q18 50 20 47Z"],["#4E9A34","M52 44Q62 46 60 57L48 58Q46 50 44 47Z"],["#66B545","M9 39Q10 22 32 22Q54 22 55 39Q55 57 32 57Q9 57 9 39Z"],["#F3F5CF","M17 46Q32 54 47 46Q46 57 32 57Q18 57 17 46Z"],["#66B545","M8 20a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"],["#66B545","M36 20a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"],["#FFE38A","M11 19a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"],["#FFE38A","M39 19a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"],["#22181A","M15.4 19a2.6 5 0 1 0 5.2 0a2.6 5 0 1 0 -5.2 0z"],["#22181A","M43.4 19a2.6 5 0 1 0 5.2 0a2.6 5 0 1 0 -5.2 0z"],["","M15 41Q32 51 49 41","#2C6A1D",2.6],["#2C6A1D","M27.3 33a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z"],["#2C6A1D","M34.3 33a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z"],["#F0923B","M1.5 58a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#F0923B","M8 60a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#F0923B","M14.5 59a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#F0923B","M56.5 58a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#F0923B","M50 60a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#F0923B","M43.5 59a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"]]},{"n":"山蘇","p":[["#3F8B3D","M32 57Q18.6 59.4 7 53.4Q1.8 51 -0.6 47.7Q3.2 46 8.9 46.8Q21.9 47.9 32 57Z"],["","M30.8 56.6L3.1 48.7","#2B6630",1.6],["#3F8B3D","M32 57Q42.1 47.9 55.1 46.8Q60.8 46 64.6 47.7Q62.2 51 57 53.4Q45.4 59.4 32 57Z"],["","M33.2 56.6L60.9 48.7","#2B6630",1.6],["#57A64B","M32 57Q16.3 51.9 6 39.3Q1.2 33.9 0 29.2Q4.9 29.7 10.9 33.7Q24.7 42.2 32 57Z"],["","M30.8 56L3.6 32.3","#2B6630",1.6],["#57A64B","M32 57Q39.3 42.2 53.1 33.7Q59.1 29.7 64 29.2Q62.8 33.9 58 39.3Q47.7 51.9 32 57Z"],["","M33.2 56L60.4 32.3","#2B6630",1.6],["#6CBB57","M32 57Q18.1 43.6 12.8 25.1Q10.1 16.9 10.7 11.4Q15.4 14.4 19.9 21.8Q30.6 37.8 32 57Z"],["","M31.2 55.3L13.2 16.6","#2B6630",1.6],["#6CBB57","M32 57Q33.4 37.8 44.1 21.8Q48.6 14.4 53.3 11.4Q53.9 16.9 51.2 25.1Q45.9 43.6 32 57Z"],["","M32.8 55.3L50.8 16.6","#2B6630",1.6],["#86CC69","M32 57Q25 38 28 18Q29 9 32 4Q35 9 36 18Q39 38 32 57Z"],["","M32 55L32 10","#2B6630",1.6],["#6B4A2B","M24 56Q32 50 40 56Q38 62 32 62Q26 62 24 56Z"]]},{"n":"山櫻花","p":[["#EC6FA0","M32 33C17 27 16 9 27 5L32 10L37 5C48 9 47 27 32 33Z"],["#E4588F","M32 33C33.1 16.9 49.9 10.4 57.1 19.6L53.9 25.9L60.2 29.1C59.8 40.8 42.3 45.4 32 33Z"],["#EC6FA0","M32 33C47.7 29 59.1 43 52.5 52.7L45.5 51.6L44.4 58.6C33.2 61.8 23.4 46.7 32 33Z"],["#E4588F","M32 33C40.6 46.7 30.8 61.8 19.6 58.6L18.5 51.6L11.5 52.7C4.9 43 16.3 29 32 33Z"],["#EC6FA0","M32 33C21.7 45.4 4.2 40.8 3.8 29.1L10.1 25.9L6.9 19.6C14.1 10.4 30.9 16.9 32 33Z"],["","M32 30L32 18","#B32A63",1.4],["","M34.9 32.1L46.3 28.4","#B32A63",1.4],["","M33.8 35.4L40.8 45.1","#B32A63",1.4],["","M30.2 35.4L23.2 45.1","#B32A63",1.4],["","M29.1 32.1L17.7 28.4","#B32A63",1.4],["#B32A63","M26.5 33a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0z"],["#FFD75E","M35.7 25.3a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#FFD75E","M39.1 35.9a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#FFD75E","M30.1 42.5a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#FFD75E","M21.1 35.9a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#FFD75E","M24.5 25.3a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#FFD75E","M29.8 33a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0z"]]},{"n":"楓香","p":[["","M32 45L33 62","#9C4A1C",3.4],["#E2702E","M32 47Q24 52 15 50Q18 46 15 41Q8 33 2 24Q13 24 22 28Q24 14 32 3Q40 14 42 28Q51 24 62 24Q56 33 49 41Q46 46 49 50Q40 52 32 47Z"],["#EF8E45","M32 47Q23 30 32 6Q41 30 32 47Z"],["","M32 47L32 12","#A84A18",1.9],["","M32 46L9 28","#A84A18",1.9],["","M32 46L55 28","#A84A18",1.9]]},{"n":"橡實","p":[["#6E4826","M29 14L28 4Q32 2 35 4L35 14Z"],["#CF9450","M14 29Q14 48 32 61Q50 48 50 29Z"],["#E4B679","M20 33Q21 46 30 54Q24 42 25 33Z"],["#8A5C33","M9 28Q8 12 32 11Q56 12 55 28Q55 34 32 34Q9 34 9 28Z"],["","M12 23Q32 29 52 23","#5F3D1F",1.6],["","M17 17Q32 22 47 17","#5F3D1F",1.6],["","M20 14L16 32","#5F3D1F",1.6],["","M28 11.5L26 33.5","#5F3D1F",1.6],["","M36 11.5L38 33.5","#5F3D1F",1.6],["","M44 14L48 32","#5F3D1F",1.6]]}], memo = {};
+  var ICO = [{"n":"lawal","z":"飛鼠","p":[["#C98F55","M32 22L7 11Q13 22 11 33Q9 42 5 52Q18 47 27 52L37 52Q46 47 59 52Q55 42 53 33Q51 22 57 11Z"],["#8A5A2E","M28 46Q22 55 27 62Q32 65 37 62Q42 55 36 46Z"],["#8A5A2E","M22.5 35a9.5 15 0 1 0 19 0a9.5 15 0 1 0 -19 0z"],["#F3DFC0","M26.5 38a5.5 10 0 1 0 11 0a5.5 10 0 1 0 -11 0z"],["#8A5A2E","M20 9.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z"],["#8A5A2E","M36 9.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z"],["#9B6938","M20.5 17a11.5 10 0 1 0 23 0a11.5 10 0 1 0 -23 0z"],["#F3DFC0","M26 21.5a6 4 0 1 0 12 0a6 4 0 1 0 -12 0z"],["#fff","M22.9 16a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0z"],["#fff","M33.9 16a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0z"],["#22181A","M24.3 16.2a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z"],["#22181A","M34.7 16.2a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z"],["#5A2E2A","M30.2 20.3a1.8 1.3 0 1 0 3.6 0a1.8 1.3 0 1 0 -3.6 0z"],["#8A5A2E","M4.2 11a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z"],["#8A5A2E","M54.2 11a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z"],["#8A5A2E","M3.2 52a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z"],["#8A5A2E","M55.2 52a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z"]]},{"n":"mangcel","z":"山羌","p":[["#A8562A","M22 25Q7 24 3 13Q15 9 26 20Z"],["#A8562A","M42 25Q57 24 61 13Q49 9 38 20Z"],["#F0C3A2","M20 22Q11 21 8 15Q15 14 23 20Z"],["#F0C3A2","M44 22Q53 21 56 15Q49 14 41 20Z"],["#6B4A2B","M24 21L21 9Q21 5 24 4Q25 8 28 12L29 21Z"],["#6B4A2B","M40 21L43 9Q43 5 40 4Q39 8 36 12L35 21Z"],["#C36C32","M18 27Q20 17 32 17Q44 17 46 27Q47 38 41 47Q41 60 32 60Q23 60 23 47Q17 38 18 27Z"],["","M24 19L30 33","#4A2A18",3],["","M40 19L34 33","#4A2A18",3],["#F6E6D0","M24.5 52a7.5 7 0 1 0 15 0a7.5 7 0 1 0 -15 0z"],["#2B1D1A","M28 48.5a4 2.8 0 1 0 8 0a4 2.8 0 1 0 -8 0z"],["#22181A","M21.8 35a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#22181A","M36.2 35a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#fff","M24.7 34a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z"],["#fff","M39.1 34a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z"]]},{"n":"'alem","z":"穿山甲","p":[["#D8BE9C","M20 46L18 57Q22 59 26 57L27 46Z"],["#D8BE9C","M36 46L36 57Q40 59 44 57L44 46Z"],["#8B6F4E","M13 47Q9 20 33 18Q54 18 56 38Q57 49 62 56Q49 60 42 49Z"],["#C6AA82","M21.6 20Q22 28 26 29Q30 28 30.4 20Q26 17 21.6 20Z","#6E5438",1.1],["#C6AA82","M29.6 20Q30 28 34 29Q38 28 38.4 20Q34 17 29.6 20Z","#6E5438",1.1],["#C6AA82","M37.6 20Q38 28 42 29Q46 28 46.4 20Q42 17 37.6 20Z","#6E5438",1.1],["#B79A73","M15.6 26Q16 34 20 35Q24 34 24.4 26Q20 23 15.6 26Z","#6E5438",1.1],["#B79A73","M23.6 26Q24 34 28 35Q32 34 32.4 26Q28 23 23.6 26Z","#6E5438",1.1],["#B79A73","M31.6 26Q32 34 36 35Q40 34 40.4 26Q36 23 31.6 26Z","#6E5438",1.1],["#B79A73","M39.6 26Q40 34 44 35Q48 34 48.4 26Q44 23 39.6 26Z","#6E5438",1.1],["#B79A73","M47.6 26Q48 34 52 35Q56 34 56.4 26Q52 23 47.6 26Z","#6E5438",1.1],["#C6AA82","M12.1 32.5Q12.5 40.5 16.5 41.5Q20.5 40.5 20.9 32.5Q16.5 29.5 12.1 32.5Z","#6E5438",1.1],["#C6AA82","M20.1 32.5Q20.5 40.5 24.5 41.5Q28.5 40.5 28.9 32.5Q24.5 29.5 20.1 32.5Z","#6E5438",1.1],["#C6AA82","M28.1 32.5Q28.5 40.5 32.5 41.5Q36.5 40.5 36.9 32.5Q32.5 29.5 28.1 32.5Z","#6E5438",1.1],["#C6AA82","M36.1 32.5Q36.5 40.5 40.5 41.5Q44.5 40.5 44.9 32.5Q40.5 29.5 36.1 32.5Z","#6E5438",1.1],["#C6AA82","M44.1 32.5Q44.5 40.5 48.5 41.5Q52.5 40.5 52.9 32.5Q48.5 29.5 44.1 32.5Z","#6E5438",1.1],["#B79A73","M15.6 39Q16 47 20 48Q24 47 24.4 39Q20 36 15.6 39Z","#6E5438",1.1],["#B79A73","M23.6 39Q24 47 28 48Q32 47 32.4 39Q28 36 23.6 39Z","#6E5438",1.1],["#B79A73","M31.6 39Q32 47 36 48Q40 47 40.4 39Q36 36 31.6 39Z","#6E5438",1.1],["#B79A73","M39.6 39Q40 47 44 48Q48 47 48.4 39Q44 36 39.6 39Z","#6E5438",1.1],["#B79A73","M47.6 39Q48 47 52 48Q56 47 56.4 39Q52 36 47.6 39Z","#6E5438",1.1],["#C6AA82","M44.6 46Q45 54 49 55Q53 54 53.4 46Q49 43 44.6 46Z","#6E5438",1.1],["#C6AA82","M51.6 46Q52 54 56 55Q60 54 60.4 46Q56 43 51.6 46Z","#6E5438",1.1],["#D8BE9C","M17 33Q8 34 2 48Q1 52 5 52Q14 52 19 47Z"],["#22181A","M9.6 43.5a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#4A3524","M2 50a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0z"],["#C6A57C","M14.3 40a2.2 3 0 1 0 4.4 0a2.2 3 0 1 0 -4.4 0z"]]},{"n":"rakorako","z":"樹蛙","p":[["#4E9A34","M12 44Q2 46 4 57L16 58Q18 50 20 47Z"],["#4E9A34","M52 44Q62 46 60 57L48 58Q46 50 44 47Z"],["#66B545","M9 39Q10 22 32 22Q54 22 55 39Q55 57 32 57Q9 57 9 39Z"],["#F3F5CF","M17 46Q32 54 47 46Q46 57 32 57Q18 57 17 46Z"],["#66B545","M8 20a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"],["#66B545","M36 20a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"],["#FFE38A","M11 19a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"],["#FFE38A","M39 19a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"],["#22181A","M15.4 19a2.6 5 0 1 0 5.2 0a2.6 5 0 1 0 -5.2 0z"],["#22181A","M43.4 19a2.6 5 0 1 0 5.2 0a2.6 5 0 1 0 -5.2 0z"],["","M15 41Q32 51 49 41","#2C6A1D",2.6],["#2C6A1D","M27.3 33a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z"],["#2C6A1D","M34.3 33a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z"],["#F0923B","M1.5 58a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#F0923B","M8 60a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#F0923B","M14.5 59a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#F0923B","M56.5 58a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#F0923B","M50 60a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#F0923B","M43.5 59a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"]]},{"n":"lokot","z":"山蘇","p":[["#3F8B3D","M32 57Q18.6 59.4 7 53.4Q1.8 51 -0.6 47.7Q3.2 46 8.9 46.8Q21.9 47.9 32 57Z"],["","M30.8 56.6L3.1 48.7","#2B6630",1.6],["#3F8B3D","M32 57Q42.1 47.9 55.1 46.8Q60.8 46 64.6 47.7Q62.2 51 57 53.4Q45.4 59.4 32 57Z"],["","M33.2 56.6L60.9 48.7","#2B6630",1.6],["#57A64B","M32 57Q16.3 51.9 6 39.3Q1.2 33.9 0 29.2Q4.9 29.7 10.9 33.7Q24.7 42.2 32 57Z"],["","M30.8 56L3.6 32.3","#2B6630",1.6],["#57A64B","M32 57Q39.3 42.2 53.1 33.7Q59.1 29.7 64 29.2Q62.8 33.9 58 39.3Q47.7 51.9 32 57Z"],["","M33.2 56L60.4 32.3","#2B6630",1.6],["#6CBB57","M32 57Q18.1 43.6 12.8 25.1Q10.1 16.9 10.7 11.4Q15.4 14.4 19.9 21.8Q30.6 37.8 32 57Z"],["","M31.2 55.3L13.2 16.6","#2B6630",1.6],["#6CBB57","M32 57Q33.4 37.8 44.1 21.8Q48.6 14.4 53.3 11.4Q53.9 16.9 51.2 25.1Q45.9 43.6 32 57Z"],["","M32.8 55.3L50.8 16.6","#2B6630",1.6],["#86CC69","M32 57Q25 38 28 18Q29 9 32 4Q35 9 36 18Q39 38 32 57Z"],["","M32 55L32 10","#2B6630",1.6],["#6B4A2B","M24 56Q32 50 40 56Q38 62 32 62Q26 62 24 56Z"]]},{"n":"sakola","z":"山櫻花","p":[["#EC6FA0","M32 33C17 27 16 9 27 5L32 10L37 5C48 9 47 27 32 33Z"],["#E4588F","M32 33C33.1 16.9 49.9 10.4 57.1 19.6L53.9 25.9L60.2 29.1C59.8 40.8 42.3 45.4 32 33Z"],["#EC6FA0","M32 33C47.7 29 59.1 43 52.5 52.7L45.5 51.6L44.4 58.6C33.2 61.8 23.4 46.7 32 33Z"],["#E4588F","M32 33C40.6 46.7 30.8 61.8 19.6 58.6L18.5 51.6L11.5 52.7C4.9 43 16.3 29 32 33Z"],["#EC6FA0","M32 33C21.7 45.4 4.2 40.8 3.8 29.1L10.1 25.9L6.9 19.6C14.1 10.4 30.9 16.9 32 33Z"],["","M32 30L32 18","#B32A63",1.4],["","M34.9 32.1L46.3 28.4","#B32A63",1.4],["","M33.8 35.4L40.8 45.1","#B32A63",1.4],["","M30.2 35.4L23.2 45.1","#B32A63",1.4],["","M29.1 32.1L17.7 28.4","#B32A63",1.4],["#B32A63","M26.5 33a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0z"],["#FFD75E","M35.7 25.3a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#FFD75E","M39.1 35.9a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#FFD75E","M30.1 42.5a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#FFD75E","M21.1 35.9a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#FFD75E","M24.5 25.3a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#FFD75E","M29.8 33a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0z"]]},{"n":"senger","z":"楓香","p":[["","M32 45L33 62","#9C4A1C",3.4],["#E2702E","M32 47Q24 52 15 50Q18 46 15 41Q8 33 2 24Q13 24 22 28Q24 14 32 3Q40 14 42 28Q51 24 62 24Q56 33 49 41Q46 46 49 50Q40 52 32 47Z"],["#EF8E45","M32 47Q23 30 32 6Q41 30 32 47Z"],["","M32 47L32 12","#A84A18",1.9],["","M32 46L9 28","#A84A18",1.9],["","M32 46L55 28","#A84A18",1.9]]},{"n":"橡實","z":"","p":[["#6E4826","M29 14L28 4Q32 2 35 4L35 14Z"],["#CF9450","M14 29Q14 48 32 61Q50 48 50 29Z"],["#E4B679","M20 33Q21 46 30 54Q24 42 25 33Z"],["#8A5C33","M9 28Q8 12 32 11Q56 12 55 28Q55 34 32 34Q9 34 9 28Z"],["","M12 23Q32 29 52 23","#5F3D1F",1.6],["","M17 17Q32 22 47 17","#5F3D1F",1.6],["","M20 14L16 32","#5F3D1F",1.6],["","M28 11.5L26 33.5","#5F3D1F",1.6],["","M36 11.5L38 33.5","#5F3D1F",1.6],["","M44 14L48 32","#5F3D1F",1.6]]}], memo = {};
   function n(c) { var x = ICO[c - 1]; return x ? x.n : c + ' 號'; }
+  function z(c) { var x = ICO[c - 1]; return x && x.z || ''; }
+  /** 名字大、中文小。 */
+  function nz(c) { return '<b>' + n(c) + '</b>' + (z(c) ? '<small class="wz">' + z(c) + '</small>' : ''); }
   function svg(c) {
     var x = ICO[c - 1];
     if (!x) return String(c);
@@ -3994,7 +4005,7 @@ var Who = (function () {
     });
     g.restore();
   }
-  return { N: ICO.length, n: n, svg: svg, h: h, draw: draw };
+  return { N: ICO.length, n: n, z: z, nz: nz, svg: svg, h: h, draw: draw };
 })();
 /* ── stick.js ── */
 /* ========== 長在動植物身上的 QR Code：碼的小點也跟著換形狀 ========== */
@@ -4029,12 +4040,14 @@ var Stick = (function () {
       return '<path d="' + s[1] + '" fill="' + (s[0] ? (white ? '#fff' : s[0]) : 'none') + '"' + (w ? ' stroke="' + (white ? '#fff' : s[2]) + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"' : '') + '/>';
     }).join('');
   }
+  /** 字大概多寬（以字高為 1）。 */
+  function wide(s) { var w = 0, i; for (i = 0; i < s.length; i++) w += /[\u4e00-\u9fff]/.test(s[i]) ? 1 : (/[mw]/.test(s[i]) ? .9 : (/[iltrfj']/.test(s[i]) ? .4 : .62)); return w; }
   function svg(c, text) {
-    var a = ART[c - 1], q = text ? code(text, a) : '';
+    var a = ART[c - 1], q = text ? code(text, a) : '', n = Who.n(c), z = Who.z(c), w = Math.round(wide(n) * 30 + (z ? wide(z) * 18 + 9 : 0)) + 32;
     if (text && !q) return '';
-    return '<svg class="stk" viewBox="-6 -8 312 334" role="img" aria-label="' + a.n + (text ? '的 QR Code' : '') + '">' + draw(a.b, true) + draw(a.f, true) + draw(a.b) +
+    return '<svg class="stk" viewBox="-6 -8 312 334" role="img" aria-label="' + n + z + (text ? '的 QR Code' : '') + '">' + draw(a.b, true) + draw(a.f, true) + draw(a.b) +
       '<rect x="50" y="68" width="200" height="200" rx="21" fill="#FFFEFA"/>' + (q || Who.svg(c).replace('class="wi"', 'x="76" y="90" width="148" height="148"')) + draw(a.f) +
-      '<rect x="' + (150 - a.n.length * 15 - 15) + '" y="268" width="' + (a.n.length * 30 + 30) + '" height="42" rx="21" fill="#fff" stroke="' + a.c + '" stroke-width="3"/><text x="150" y="299" text-anchor="middle" font-size="28" font-weight="800" fill="' + a.c + '">' + a.n + '</text></svg>';
+      '<rect x="' + (150 - w / 2) + '" y="268" width="' + w + '" height="42" rx="21" fill="#fff" stroke="' + a.c + '" stroke-width="3"/><text x="150" y="299" text-anchor="middle" font-size="30" font-weight="800" fill="' + a.c + '">' + n + (z ? '<tspan dx="9" dy="-1" font-size="18" font-weight="700">' + z + '</tspan>' : '') + '</text></svg>';
   }
   return { svg: svg };
 })();
@@ -4417,7 +4430,7 @@ var Solo = DAHAI_ROLE === 'teacher' ? (function () {
       h += '</tbody></table></div><div class="ent-k"><p class="ent-w"><b>' + Who.h(E.c) + '</b>' + EVENTS[E.i].n + '</p>';
       for (i = 5; i >= 1; i--) h += '<button type="button" class="ek s' + i + '" data-act="entnum" data-v="' + i + '"><b>' + i + '</b>' + SCALE[i].t + '</button>';
       h += '<button type="button" class="btn sm ghost" data-act="entnum" data-v="0">擦掉這一格</button>';
-      if (r === 2) h += '<button type="button" class="btn sm ghost" data-act="entsame">' + Who.n(E.c) + '其他照第一次</button><button type="button" class="btn sm ghost" data-act="entall">全班空格照第一次</button>';
+      if (r === 2) h += '<button type="button" class="btn sm ghost" data-act="entsame">' + Who.n(E.c) + ' 其他照第一次</button><button type="button" class="btn sm ghost" data-act="entall">全班空格照第一次</button>';
       h += '<p class="ent-t">也可以按鍵盤 1 到 5。' + (r === 1 ? '填完會跳到下一格、下一個人。' : '') + '</p></div></div></div>';
       var g = $('#entg'), top = g ? g.scrollTop : 0;
       setHTML(el, h);
@@ -4481,7 +4494,7 @@ var Solo = DAHAI_ROLE === 'teacher' ? (function () {
   function parse(t) {
     var out = [], at = 0;
     String(t || '').replace(/[０-９]/g, function (x) { return String.fromCharCode(x.charCodeAt(0) - 65248); }).split(/\r?\n/).forEach(function (line) {
-      for (var w = 1; w <= Who.N; w++) if (line.indexOf(Who.n(w)) === 0) line = w + line.slice(Who.n(w).length);
+      for (var w = 1; w <= Who.N; w++) [Who.n(w), Who.z(w)].forEach(function (k) { if (k && line.replace(/^[‘’ʼ`]/, "'").toLowerCase().indexOf(k) === 0) line = w + line.slice(k.length); });
       if (!line || /[\u4e00-\u9fff]/.test(line)) return;
       var cells = line.indexOf('\t') >= 0 ? line.split('\t') : (/^\s*[1-5]{7}\s*$/.test(line) ? line.trim().split('') : line.trim().split(/[,，、\s]+/));
       cells = cells.map(function (x) { return x.trim(); });
@@ -4502,7 +4515,7 @@ var Solo = DAHAI_ROLE === 'teacher' ? (function () {
   ACT.entnum = function (el, d) { number(parseInt(d('v'), 10)); };
   ACT.entsame = function () {
     var c = E.c;
-    E.msg = same(c) ? Who.n(c) + '其他的分數照第一次。' : Who.n(c) + '沒有空格，或第一次還沒填。';
+    E.msg = same(c) ? Who.n(c) + ' 其他的分數照第一次。' : Who.n(c) + ' 沒有空格，或第一次還沒填。';
     if (countOf(scores(2, c)) === 7 && c < people()) { E.c = c + 1; E.i = 0; }
     paint();
   };
@@ -4671,7 +4684,7 @@ if (DAHAI_ROLE === 'teacher') (function () {
         return '<button type="button" class="cq" style="left:' + SPOT[i][0] + 'px;top:' + SPOT[i][1] + 'px"' + (can ? ' data-act="bigqr" data-c="' + c + '"' : ' disabled') + ' aria-label="' + Who.n(c) + (can ? '的 QR Code，按一下放大' : '') + '">' + Stick.svg(c, can ? one(c) : '') + '</button>';
       }).join(''));
       setHTML($('#cvhow'), can ? '掃自己的圖案，就可以開始<button type="button" class="tiny" data-act="bigqr" data-c="0">掃不到？</button>' : '還沒有孩子的網址');
-      setHTML($('#cvurl'), can ? (Book.key() ? '' : '<b class="nokey">孩子還沒有課文：這是舊網址，請改開結尾有「#k=」的那一個。</b>') : (u ? '網址太長，畫不出 QR Code。請到選單換一個短一點的網址。' : '放上網路以後，這裡會自己出現 QR Code。也可以到選單，貼上孩子的網址。'));
+      setHTML($('#cvurl'), can ? (Book.key() ? '圖案的名字是海岸阿美語' : '<b class="nokey">孩子還沒有課文：這是舊網址，請改開結尾有「#k=」的那一個。</b>') : (u ? '網址太長，畫不出 QR Code。請到選單換一個短一點的網址。' : '放上網路以後，這裡會自己出現 QR Code。也可以到選單，貼上孩子的網址。'));
       $('#cvurl').className = 'cv-url' + (can ? '' : ' warn');
     }
   };
@@ -4770,7 +4783,7 @@ if (DAHAI_ROLE === 'teacher') (function () {
   window.GhPic = function (z) {
     if (z.c) {
       return '<div class="zoom gh-z"><div class="zoom-in cq-big">' + (z.sq ? QR.svg(z.c === '0' ? kidUrl() : one(z.c), 620) : Stick.svg(z.c, one(z.c))) + '<div class="cq-n">' +
-        (z.c === '0' ? '<b>大家都可以掃</b><p>掃進去，再選自己的圖案。</p>' : (z.sq ? Who.svg(z.c) : '') + '<b>' + Who.n(z.c) + '</b>') +
+        (z.c === '0' ? '<b>大家都可以掃</b><p>掃進去，再選自己的圖案。</p>' : (z.sq ? Who.svg(z.c) : '') + Who.nz(z.c)) +
         (z.c === '0' ? '' : '<button type="button" class="btn ghost" data-act="bigqr" data-c="' + z.c + '" data-v="' + (z.sq ? '' : 'sq') + '">' + (z.sq ? '換回圖案' : '掃不到？換成方塊碼') + '</button>') + '<button type="button" class="btn" data-act="unzoom">關閉</button></div></div></div>';
     }
     return '<div class="zoom gh-z"><div class="zoom-in"><div class="zb"><img src="' + pics[z.i] + '" alt="孩子的作品"></div><div class="zf"><span class="grow">第 ' + (z.i + 1) + ' 張，共 ' + pics.length + ' 張　往下捲，看全部</span>' +
@@ -4967,7 +4980,7 @@ var Sheet = (function () {
     } }, para(has(t) ? t : '（短文還沒有寫）', 30, IN - 52, { lh: 1.72, color: has(t) ? C.ink : C.ink2 })];
     CHECKS.forEach(function (c, n) { if (w.ck[n]) ck.push('✓ ' + c); });
     if (has(t)) a.push(gap(8), para(countChars(t) + ' 個字' + (ck.length ? '　' + ck.join('　') : ''), 21, IN - 52, { color: C.ink2 }));
-    Object.keys(got).sort(byNum).forEach(function (c) { RXS.forEach(function (r) { if (r.id === got[c]) a.push(para(Who.n(c) + '讀了，覺得寫得清楚的地方：' + r.n, 22, IN - 52, { bold: true, color: C.moss })); }); });
+    Object.keys(got).sort(byNum).forEach(function (c) { RXS.forEach(function (r) { if (r.id === got[c]) a.push(para(Who.n(c) + ' 讀了，覺得寫得清楚的地方：' + r.n, 22, IN - 52, { bold: true, color: C.moss })); }); });
     out.push(card(stack(a), IN, C.mist), gap(28));
 
     // 文化鑰匙｜改變和安心下來
@@ -4975,7 +4988,7 @@ var Sheet = (function () {
     if (kk) a.push(para(kk.n, 27, iw, { bold: true, color: C.forest }));
     if (k.ev >= 0) a.push(scoreRow(EVENTS[k.ev].n, k.from, k.to));
     if (has(k.e)) a.push(para(k.e, 24, iw));
-    if (rec.rep.to && has(rec.rep.t)) a.push(gap(12), para('我回應 ' + Who.n(rec.rep.to) + '' + (rec.rep.st === 'differ' ? '：有不同想法' : (rec.rep.st === 'agree' ? '：我同意' : '')), 22, iw, { bold: true, color: C.moss }), para(rec.rep.t, 24, iw));
+    if (rec.rep.to && has(rec.rep.t)) a.push(gap(12), para('我回應 ' + Who.n(rec.rep.to) + (rec.rep.st === 'differ' ? '：有不同想法' : (rec.rep.st === 'agree' ? '：我同意' : '')), 22, iw, { bold: true, color: C.moss }), para(rec.rep.t, 24, iw));
     if (a.length === 1) a.push(para('（還沒有寫）', 24, iw, { color: C.ink2 }));
     b = [title('分數的改變')];
     for (i = 0; i < 7; i++) if (r1.s[i] && r2[i] && r1.s[i] !== r2[i]) b.push(scoreRow(EVENTS[i].n, r1.s[i], r2[i]));
@@ -5212,13 +5225,13 @@ var Scan = DAHAI_ROLE === 'teacher' ? (function () {
     W.clash = '';
     if (!sure && o.tag && [1, 2].some(function (r) { var p = Pass.read(a[r + '_' + o.c]); return p && p.tag && p.tag !== o.tag && hasAny(Solo.scores(r, o.c)); })) {
       W.clash = text;
-      tell('已經收過另一個' + Who.n(o.c) + '了。請後來的人換一個圖案，再給鏡頭看一次。', true, o.c);
+      tell('已經收過另一個 ' + Who.n(o.c) + ' 了。請後來的人換一個圖案，再給鏡頭看一次。', true, o.c);
       return;
     }
     if (sure) { delete a[(3 - o.r) + '_' + o.c]; store.setJ('raw', a); }
-    if (!keep(o, text)) { tell(Who.n(o.c) + '沒有存進去，請再給鏡頭看一次。', true, o.c); W.last = ''; return; }
+    if (!keep(o, text)) { tell(Who.n(o.c) + ' 沒有存進去，請再給鏡頭看一次。', true, o.c); W.last = ''; return; }
     beep();
-    tell(countOf(was) && was.join('') !== o.s.join('') ? Who.n(o.c) + '更新了' : Who.n(o.c) + '收到了', false, o.c);
+    tell(countOf(was) && was.join('') !== o.s.join('') ? Who.n(o.c) + ' 更新了' : Who.n(o.c) + ' 收到了', false, o.c);
     X.live();
   }
 
@@ -5382,7 +5395,7 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
 
   VIEWS.watch = {
     html: function () {
-      return '<section class="ridge" id="ridge"></section><section class="task center"><div class="look">' + Who.svg(S().me.c) + '<h2>你是' + Who.n(S().me.c) + '</h2><p>請看大螢幕，聽老師說，也聽同學說。</p></div>' +
+      return '<section class="ridge" id="ridge"></section><section class="task center"><div class="look">' + Who.svg(S().me.c) + '<h2>你是 ' + Who.n(S().me.c) + (Who.z(S().me.c) ? '<small class="wz">' + Who.z(S().me.c) + '</small>' : '') + '</h2><p>請看大螢幕，聽老師說，也聽同學說。</p></div>' +
         '<p class="kstart"><button type="button" class="btn big" data-act="go" data-v="sort">老師說開始了，進入第一關</button></p></section>';
     }
   };
@@ -5523,7 +5536,7 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
     try { P.file = new File([P.blob], name, { type: 'image/png' }); } catch (e) {}
     return P;
   }
-  function showPic() { X.soft('ridge', '<button type="button" class="kpicbtn" data-act="bigpic" aria-label="看大圖"><img src="' + P.url + '" alt="' + Who.n(S().me.c) + '的作品"></button>'); }
+  function showPic() { X.soft('ridge', '<button type="button" class="kpicbtn" data-act="bigpic" aria-label="看大圖"><img src="' + P.url + '" alt="' + Who.n(S().me.c) + ' 的作品"></button>'); }
   ACT.export = function () {
     var p = make(), d = { files: [p.file] }, can = false;
     try { can = !!(p.file && navigator.share && navigator.canShare && navigator.canShare(d)); } catch (e) {}
@@ -5540,7 +5553,7 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
   };
   ACT.bigpic = function () {
     var p = make();
-    pop('<div class="kbig"><div class="kbar"><p>長按圖片，選「加入照片」或「分享」。</p><a class="btn" data-act="saved" href="' + (window.URL && URL.createObjectURL ? URL.createObjectURL(p.blob) : p.url) + '" download="' + p.name + '">下載圖片</a><button type="button" class="btn ghost" data-act="unpop">關閉</button></div><img src="' + p.url + '" alt="' + Who.n(S().me.c) + '的作品"></div>');
+    pop('<div class="kbig"><div class="kbar"><p>長按圖片，選「加入照片」或「分享」。</p><a class="btn" data-act="saved" href="' + (window.URL && URL.createObjectURL ? URL.createObjectURL(p.blob) : p.url) + '" download="' + p.name + '">下載圖片</a><button type="button" class="btn ghost" data-act="unpop">關閉</button></div><img src="' + p.url + '" alt="' + Who.n(S().me.c) + ' 的作品"></div>');
   };
   ACT.saved = function () { store.set('out', '1'); };
 
@@ -5556,7 +5569,7 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
   ACT.askwipe = function () {
     var c = esc(S().me.c), w = wrote();
     pop('<div class="kask"><h2>' + (w ? '要清空這臺 iPad 嗎？' : '重新選圖案嗎？') + '</h2>' +
-      (w ? '<p><b>' + Who.n(c) + '</b>的分數、卡片和短文都會清掉，救不回來。</p>' + (store.get('out') === '1' ? '' : '<p class="notice">' + Who.n(c) + '還沒有輸出作品。</p>') : '<p>現在是 <b>' + Who.n(c) + '</b>，還沒有寫東西。</p>') +
+      (w ? '<p><b>' + Who.n(c) + '</b> 的分數、卡片和短文都會清掉，救不回來。</p>' + (store.get('out') === '1' ? '' : '<p class="notice">' + Who.n(c) + ' 還沒有輸出作品。</p>') : '<p>現在是 <b>' + Who.n(c) + '</b>，還沒有寫東西。</p>') +
       (w ? '<p class="kkeep"><button type="button" class="btn ghost" data-act="asknew">只換圖案，寫的都留著</button></p>' : '') +
       '<p class="kbtns"><button type="button" class="btn ghost" data-act="unpop">不要，回去</button><button type="button" class="btn' + (w ? ' danger' : '') + '" data-act="wipe">' + (w ? '清空，換下一位' : '重新選') + '</button></p></div>');
   };
@@ -5564,7 +5577,7 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
   /* 兩個人選到同一個圖案：換一個，寫過的都留著 */
   ACT.asknew = function () {
     var h = '';
-    codesList(shown).forEach(function (c) { if (c !== S().me.c) h += '<button type="button" class="code" data-act="newme" data-c="' + c + '">' + Who.svg(c) + '<b>' + Who.n(c) + '</b></button>'; });
+    codesList(shown).forEach(function (c) { if (c !== S().me.c) h += '<button type="button" class="code" data-act="newme" data-c="' + c + '">' + Who.svg(c) + Who.nz(c) + '</button>'; });
     pop('<div class="kask"><h2>換成哪一個圖案？</h2><p>寫過的都會留著。</p><div class="codes">' + h + '</div><p class="kbtns"><button type="button" class="btn ghost" data-act="unpop">不換了</button></p></div>');
   };
   /** 這臺 iPad 改用這個圖案，存進去。 */
@@ -5602,8 +5615,8 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
     if (!c || !me) return;
     next = '';
     if (!wrote() && at() < 0) { become(c); return; }
-    pop('<div class="kask"><h2>要換成' + Who.h(c) + '嗎？</h2><p>這臺 iPad 上有<b>' + Who.n(me.c) + '</b>做過的東西。</p>' + (store.get('out') === '1' ? '' : '<p class="notice">' + Who.n(me.c) + '還沒有輸出作品。</p>') +
-      '<p class="kkeep"><button type="button" class="btn ghost" data-act="unpop">不換，繼續用' + Who.n(me.c) + '</button></p>' +
+    pop('<div class="kask"><h2>要換成 ' + Who.h(c) + ' 嗎？</h2><p>這臺 iPad 上有 <b>' + Who.n(me.c) + '</b> 做過的東西。</p>' + (store.get('out') === '1' ? '' : '<p class="notice">' + Who.n(me.c) + ' 還沒有輸出作品。</p>') +
+      '<p class="kkeep"><button type="button" class="btn ghost" data-act="unpop">不換，繼續用 ' + Who.n(me.c) + '</button></p>' +
       '<p class="kkeep"><button type="button" class="btn ghost" data-act="newme" data-c="' + c + '">是同一個人，換圖案，做過的留著</button></p>' +
       '<p class="kkeep"><button type="button" class="btn danger" data-act="wipe" data-c="' + c + '">換下一位，清空重新開始</button></p></div>');
   }
