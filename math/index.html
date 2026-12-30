@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>展開圖和球 闖關</title>
+<meta name="claude:search" content="國小五年級數學闖關網頁，主題是展開圖和球。一共十關：剪開盒子、判斷摺不摺得成正方體、找相對的面、展開柱體和錐體、圍圓柱側面、找出畫錯的展開圖、從三個方向看球、切柳丁、量直徑，最後輸出一張成果圖。每個孩子用自己的 iPad，過關才開下一關。畫面是黃色封面、深藍色關卡列和藍綠色方格墊。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:,">
+<style>
+/* 尺寸用 rem。1rem 多大由 app.js 的 fit() 看畫面決定，讓一關剛好放進一個畫面，投影時也會跟著放大 */
+:root{--ink:#16324f;--paper:#fffdf7;--mat:#1f5f7a;--sun:#ffc24a;--orange:#b9500a;--bad:#c62f35;--good:#1d7a46;--line:#c4d0d6;color-scheme:light}
+*{box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%;touch-action:manipulation}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Heiti TC","Microsoft JhengHei",sans-serif;font-size:1.125rem;line-height:1.5}
+h1,h2,p,table,ul{margin:0;padding:0}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.35rem;line-height:1.3}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #f0761c;outline-offset:2px}
+[hidden]{display:none!important}
+
+/* 關卡列 */
+header{background:var(--ink);color:#fff;padding:.4rem 1rem .55rem;position:sticky;top:0;z-index:9}
+.hd{display:flex;align-items:center;justify-content:space-between;font-size:1rem;margin-bottom:.3rem}
+.who{border:0;border-radius:1.2rem;background:var(--sun);color:var(--ink);font-weight:700;padding:.2rem 1rem;min-height:2.75rem}
+.tabs{display:flex;margin:0 -.15rem}
+.tabs button{flex:1;min-width:0;margin:0 .15rem;min-height:3.2rem;border:0;border-radius:.6rem;background:#fff;color:var(--ink);font-size:.85rem;line-height:1.25;padding:.2rem 0;white-space:nowrap}
+.tabs b{display:block;font-size:1.1rem;line-height:1.3}
+.tabs svg{vertical-align:-.1em}
+.tabs .ok{background:#cfe9d8;color:#0f5a31}
+.tabs .sk{background:#dfe6ea}
+.tabs .on{background:var(--sun);color:var(--ink);font-weight:700}
+.tabs button:disabled{background:#2c4a68;color:#a9bccd}
+
+#app{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1 0 auto;width:100%;max-width:80rem;margin:0 auto;padding:.7rem 1.25rem .6rem}
+.ttl{display:flex;align-items:baseline;justify-content:space-between}
+.time{font-weight:700;background:#ffe3a6;border-radius:.5rem;padding:.1rem .8rem;white-space:nowrap}
+.lead{margin-top:.15rem}
+.tea .lead{font-weight:700;font-size:1.3rem}
+.act{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-column-gap:1.75rem;align-items:start;margin-top:.6rem}
+.R>*+*,.L>*+*{margin-top:.65rem}
+.stage{position:relative;height:22.5rem;border-radius:.9rem;background-color:var(--mat);background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:2rem 2rem;touch-action:none;cursor:grab;overflow:hidden}
+.stage canvas{position:absolute;left:0;top:0;display:block;width:100%;height:100%}
+.stage.mid{height:19.5rem}
+.nog{color:#fff;padding:1.5rem;font-weight:700}
+.stage.bare{background:none}
+.stage.white{background:#fff;border:2px solid var(--line);touch-action:auto;cursor:default;text-align:center}
+.cap{text-align:center;font-weight:700}
+
+/* 按鈕、滑桿 */
+.btn{display:inline-block;border:2px solid var(--orange);border-radius:.75rem;background:var(--orange);color:#fff;font-weight:700;padding:.5rem 1.3rem;min-height:3rem;font-size:1.125rem;line-height:1.3;text-decoration:none;text-align:center}
+.btn.ghost{background:#fff;border-color:var(--ink);color:var(--ink)}
+.btn.danger{background:var(--bad);border-color:var(--bad)}
+.btn.big{width:100%;font-size:1.3rem;min-height:3.5rem}
+.btn:disabled{background:#dfe6ea;border-color:#dfe6ea;color:#5b6b75}
+.btn.ghost:disabled{background:#fff;color:#8595a0}
+.link{border:0;background:none;text-decoration:underline;min-height:2.75rem;padding:.4rem .8rem;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;margin:-.3rem}.R>.row{margin:.35rem -.3rem -.3rem}.row>*{margin:.3rem}
+.sl{display:flex;align-items:center;font-weight:700;font-size:1rem}
+.sl span{flex:none}.sl input{flex:1;min-width:0;margin:0 .7rem}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2.75rem;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:.7rem;border-radius:.35rem;background:var(--line)}
+input[type=range]::-moz-range-track{height:.7rem;border-radius:.35rem;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:2.1rem;height:2.1rem;margin-top:-.7rem;border-radius:50%;background:var(--orange);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;background:var(--orange);border:3px solid #fff}
+input[type=range]:disabled{opacity:.35}
+.say{min-height:3.6rem;padding:.65rem 1rem;border-radius:.7rem;background:#e6f2f8;font-weight:700}
+.say.good{background:#dcf2e2;color:#0f5a31}.say.bad{background:#fde4e2;color:#96191f}
+.say .paper{color:var(--orange)}
+
+/* 選擇題 */
+.q{font-weight:700;font-size:1.2rem;display:block}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:.6rem;margin-top:.45rem}
+.R>.opts{margin-top:.65rem}
+.opts.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.n1{grid-template-columns:minmax(0,1fr)}
+.opt{border:2px solid var(--ink);border-radius:.75rem;background:#fff;color:var(--ink);font-weight:700;min-height:3rem;padding:.35rem .4rem;font-size:1.125rem;line-height:1.3}
+.opt.pick{background:var(--ink);color:#fff}
+.opt.yes{background:#1d7a46;border-color:#1d7a46;color:#fff}
+.opt.no{background:#fde4e2;border-color:#e0a4a4;color:#96191f}
+.opt:disabled:not(.yes):not(.no):not(.pick){border-color:var(--line);color:#5b6b75}
+.ox{min-height:5rem;font-size:1.25rem}.ox i{display:block;font-style:normal;font-size:1.9rem;line-height:1.1}
+.cnt b{font-size:2.6rem;line-height:1;margin:0 .2rem}
+.pics{display:flex;align-items:center}
+.pics span{width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid var(--line);margin-right:.5rem;display:flex;align-items:center;justify-content:center;font-weight:700}
+.pics .ok{background:#1d7a46;border-color:#1d7a46;color:#fff}.pics .now{border-color:var(--ink);background:var(--sun)}
+.pics em{font-style:normal;font-weight:700}
+.faces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-gap:.5rem}.faces .opt{font-size:1.35rem}
+.opt.h0,.pairs .h0{background:#ffb066}.opt.h1,.pairs .h1{background:#7cc4ec}.opt.h2,.pairs .h2{background:#93d3a2}
+.faces .opt:disabled:not(.pick){color:var(--ink);border-color:var(--ink)}
+.pairs{list-style:none;display:flex;flex-wrap:wrap;margin:.65rem -.3rem -.3rem}.pairs li{margin:.3rem;border-radius:.6rem;padding:.25rem .9rem}.pairs b{font-size:1.2rem;margin:0 .15rem}
+.qs>*+*{margin-top:.6rem}
+.tb{width:100%;border-collapse:collapse;font-size:1rem}.tb th,.tb td{border:1px solid var(--line);padding:.1rem .6rem;text-align:left;height:1.85rem}
+.tb th{background:#eaf1f4}.tb .now td:first-child{background:var(--sun);font-weight:700}.tb .ok td{font-weight:700}
+.chip{display:inline-block;width:1rem;height:1rem;border:2px solid var(--ink);border-radius:.2rem;vertical-align:-.12rem;margin-right:.3rem}.chip.base{background:#ffd58a}.chip.side{background:#9bd0ee}
+.num{display:flex;align-items:center;justify-content:space-between}.num p{text-align:center;font-weight:700}.num b{display:block;font-size:1.9rem;line-height:1.15}.num .btn{min-width:3.6rem;font-size:1.4rem;padding:.3rem}
+.num.wide input{margin:0 .8rem}
+.look{width:100%;border-collapse:collapse;text-align:center}.look td,.look th{border:2px solid var(--line);padding:.25rem}.look th{font-weight:700}
+.see{width:100%;height:4.8rem;border:0;border-radius:.5rem;background:#fff1cc;font-weight:700;font-size:1.2rem}
+.see svg{display:block;height:100%;margin:0 auto}
+.slice{display:flex;align-items:center;font-weight:700}.slice svg{width:10rem;height:10rem;flex:none;margin-right:1rem}
+.slice span{font-weight:400;font-size:1rem}
+.rul{display:block;width:100%;height:100%;touch-action:none}.rul text{font-size:20px;fill:currentColor}.rul #rd{font-size:22px;font-weight:700;fill:#ab4a19}.rul .lb text{font-weight:700;font-size:19px;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.rul #hd{cursor:ew-resize}
+textarea{width:100%;border:2px solid var(--ink);border-radius:.75rem;padding:.6rem .8rem;background:#fff;font-size:1.2rem;resize:none;display:block}
+.prev{display:block;border:0;background:none;padding:0;width:100%}.prev img{display:block;margin:0 auto;height:26rem;max-width:100%;box-shadow:0 2px 14px rgba(22,50,79,.28);background:#fff}
+
+/* 下面那一排 */
+footer{position:sticky;bottom:0;z-index:8;background:#fff;border-top:2px solid var(--line);padding:.45rem 1.25rem;padding-bottom:calc(.45rem + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center}
+footer .none{min-width:6rem}
+.next.ready{animation:nudge 1.1s ease-in-out 3}
+@keyframes nudge{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.next.ready{animation:none}}
+
+/* 封面 */
+.cover{background:var(--sun)}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-column-gap:2rem;align-items:center;min-height:92vh}
+.cv h1{font-size:3rem;line-height:1.1}.cv .big{font-size:1.3rem;margin:.8rem 0 1.2rem}
+.cv .stage{height:32rem}
+.codes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-gap:.6rem;margin-bottom:.6rem}
+.code{border:2px solid var(--ink);border-radius:.8rem;background:#fff;font-weight:700;font-size:1.5rem;min-height:3.8rem;padding:0}
+.qr{background:#fff;border-radius:1rem;padding:1rem;width:17rem}.qr svg{display:block;width:100%;height:auto}
+.url{font-size:1rem;margin:.5rem 0 1rem;overflow-wrap:anywhere}.tip{margin-top:.8rem}
+
+/* 小視窗 */
+.pop{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(10,26,42,.6);z-index:30;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:1rem}
+.card{max-width:32rem;margin:12vh auto 0;background:#fff;border-radius:1.2rem;padding:1.5rem 1.7rem}
+.card p{margin-top:.7rem}.warn{color:var(--bad);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:.7rem}.card .two{margin-top:1.2rem}
+.bigpic{display:block;width:100%;margin-top:1rem;border:1px solid var(--line);-webkit-touch-callout:default}
+
+/* 直放的 iPad、手機 */
+@media (max-width:699px){.act{grid-template-columns:minmax(0,1fr);grid-row-gap:.8rem}.stage{height:21rem}.stage.mid{height:18rem}.tabs button{font-size:.8rem}.cv{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:2rem}.cv .stage{height:22rem}.prev img{height:20rem}}
+@media (max-width:620px){.tabs span{display:none}.tabs button{min-height:2.75rem}.stage,.stage.mid{height:17rem}.codes{grid-template-columns:repeat(4,minmax(0,1fr))}h1{font-size:1.35rem}.slice svg{width:7rem;height:7rem}main{padding-left:.8rem;padding-right:.8rem}footer{padding-left:.6rem;padding-right:.6rem}footer .none{min-width:0}footer .btn{padding:.4rem .7rem;font-size:1rem}.link{font-size:1rem;padding:.4rem}}
+</style></head><body>
+<div id="app"></div><div id="pop"></div>
+<noscript>這個網頁要打開 JavaScript 才能玩。</noscript>
+<script>
+'use strict';
+/* ========== 展開圖的資料和摺疊計算（從「展開圖和球互動教室」的 nets.js 改寫，不碰畫面） ==========
+   一個面 = {poly:[[x,y,z]…] 從外面看逆時針, parent, hinge:[a,b], angle, kind}
+   ref=0：poly 是攤平的樣子；ref=1：poly 是摺好的樣子 */
+var Geo = (function () {
+  function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+  function add(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function len(a) { return Math.sqrt(dot(a, a)); }
+  function unit(a) { var l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+  function mid(p) { return p.reduce(add).map(function (v) { return v / p.length; }); }
+  function normal(p) { return unit(cross(sub(p[1], p[0]), sub(p[2], p[1]))); }
+
+  // 剛體變換 {r:3x3, t}
+  var I = { r: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], t: [0, 0, 0] };
+  function rot(m, p) { return [dot(m.r[0], p), dot(m.r[1], p), dot(m.r[2], p)]; }
+  function app(m, p) { return add(rot(m, p), m.t); }
+  function mul(a, b) {
+    return { r: a.r.map(function (v) { return [0, 1, 2].map(function (j) { return v[0] * b.r[0][j] + v[1] * b.r[1][j] + v[2] * b.r[2][j]; }); }), t: app(a, b.t) };
+  }
+  function about(a, b, th) { // 繞著 a→b 這條線轉 th
+    var u = unit(sub(b, a)), x = u[0], y = u[1], z = u[2], c = Math.cos(th), s = Math.sin(th), k = 1 - c;
+    var r = [[c + x * x * k, x * y * k - z * s, x * z * k + y * s], [y * x * k + z * s, c + y * y * k, y * z * k - x * s], [z * x * k - y * s, z * y * k + x * s, c + z * z * k]];
+    return { r: r, t: sub(a, [dot(r[0], a), dot(r[1], a), dot(r[2], a)]) };
+  }
+  /** f：0 攤平 → 1 摺好。回傳每個面的變換。 */
+  function pose(net, f) {
+    var out = [];
+    net.faces.forEach(function (c) { out.push(c.parent == null ? I : mul(out[c.parent], about(c.hinge[0], c.hinge[1], c.angle * (f - (net.ref || 0))))); });
+    return out;
+  }
+
+  var R = Math.PI / 2;
+  function P(x, y) { return [x, y, 0]; }
+  function rect(x, y, w, h) { return [P(x, y), P(x + w, y), P(x + w, y + h), P(x, y + h)]; }
+  function ngon(a, b, n) { // 正 n 邊形，長在 a→b 的左邊
+    var p = [a, b], d = Math.atan2(b[1] - a[1], b[0] - a[0]), l = len(sub(b, a)), q;
+    while (p.length < n) { d += 2 * Math.PI / n; q = p[p.length - 1]; p.push(P(q[0] + l * Math.cos(d), q[1] + l * Math.sin(d))); }
+    return p;
+  }
+  function spread(sides) { // 從中間往兩邊排，父面一定先出現
+    var m = sides >> 1, o = [m], d;
+    for (d = 1; d < sides; d++) { if (m + d < sides) o.push(m + d); if (m - d >= 0) o.push(m - d); }
+    return o;
+  }
+  function over(i, m, n, sides) { return sides > n && Math.abs(i - m) >= n / 2 + (i > m ? -0.5 : 0.5); }
+
+  /** 角柱、圓柱：sides 個側面排成一排，正確是 n 個。bases：底面貼在上(1)或下(-1)，at：貼在第幾個側面。 */
+  function prism(n, o) {
+    o = o || {};
+    var a = o.a || 1, h = o.h || 1.6, sides = o.sides || n, bases = o.bases || [1, -1], m = sides >> 1, at = o.at || [m, m], faces = [], idx = {};
+    function x(i) { return (i - m - 0.5) * a; }
+    spread(sides).forEach(function (i) {
+      var s = i > m ? 1 : (i < m ? -1 : 0);
+      idx[i] = faces.length;
+      faces.push({ poly: rect(x(i), -h / 2, a, h), kind: 'side', extra: over(i, m, n, sides), parent: s ? idx[i - s] : null, angle: 2 * Math.PI / n,
+        hinge: s > 0 ? [P(x(i), -h / 2), P(x(i), h / 2)] : [P(x(i + 1), h / 2), P(x(i + 1), -h / 2)] });
+    });
+    bases.forEach(function (s, k) {
+      var L = P(x(at[k]), s * h / 2), Q = P(x(at[k] + 1), s * h / 2), e = s > 0 ? [L, Q] : [Q, L];
+      faces.push({ poly: ngon(e[0], e[1], n), kind: 'base', parent: idx[at[k]], angle: R, hinge: [e[1], e[0]] });
+    });
+    return { faces: faces, round: !!o.round, n: n };
+  }
+  /** 角錐：底面在中間，側面往外長。 */
+  function pyramid(n, o) {
+    o = o || {};
+    var a = o.a || 1.3, slant = o.slant || 1.7, sides = o.sides || n, b = ngon(P(-a / 2, 0), P(a / 2, 0), n), c = mid(b), ap = a / 2 / Math.tan(Math.PI / n), sh = Math.sqrt(slant * slant - a * a / 4);
+    var faces = [{ poly: b, kind: 'base', parent: null }], i, p, q, m, u;
+    for (i = 0; i < sides; i++) {
+      p = b[i]; q = b[(i + 1) % n]; m = mid([p, q]); u = unit(sub(m, c));
+      faces.push({ poly: [q, p, add(m, [u[0] * sh, u[1] * sh, 0])], kind: 'side', parent: 0, hinge: [p, q], angle: Math.PI - Math.acos(ap / sh) });
+    }
+    return { faces: faces, n: n };
+  }
+  /** 圓錐：扇形切成很多細三角形，正確是 n 片。 */
+  function cone(n, o) {
+    o = o || {};
+    var r = o.r || 0.7, l = o.l || 2.1, sides = o.sides || n, e = 2 * r * Math.sin(Math.PI / n), w = 2 * Math.asin(e / 2 / l), sh = Math.sqrt(l * l - e * e / 4), ap = r * Math.cos(Math.PI / n), H = Math.sqrt(sh * sh - ap * ap);
+    function nn(t) { return [Math.cos(t) * H / sh, Math.sin(t) * H / sh, ap / sh]; }
+    var th = Math.acos(dot(nn(0), nn(2 * Math.PI / n))), m = sides >> 1, O = P(0, 0), faces = [], idx = {}, b;
+    function pt(i) { return P(l * Math.sin((i - m - 0.5) * w), -l * Math.cos((i - m - 0.5) * w)); }
+    spread(sides).forEach(function (i) {
+      var s = i > m ? 1 : (i < m ? -1 : 0);
+      idx[i] = faces.length;
+      faces.push({ poly: [O, pt(i), pt(i + 1)], kind: 'side', extra: over(i, m, n, sides), parent: s ? idx[i - s] : null, angle: th, hinge: s > 0 ? [pt(i), O] : [O, pt(i + 1)] });
+    });
+    b = [pt(m + 1), pt(m)];
+    faces.push({ poly: ngon(b[0], b[1], n), kind: 'base', parent: 0, angle: Math.PI - Math.acos(ap / sh), hinge: [b[1], b[0]] });
+    return { faces: faces, round: true, n: n };
+  }
+
+  /** 六格圖形（格子座標，y 往下）。 */
+  function cellNet(cells) {
+    function far(x) { return cells.reduce(function (s, y) { return s + Math.abs(x[0] - y[0]) + Math.abs(x[1] - y[1]); }, 0); }
+    var has = {}, seen = {}, start = cells.reduce(function (b, c) { return far(c) < far(b) ? c : b; }), q = [start], faces = [{ poly: rect(start[0], -start[1] - 1, 1, 1), parent: null, kind: 'base', cell: start }];
+    cells.forEach(function (c) { has[c] = 1; });
+    seen[start] = 0;
+    while (q.length) {
+      var c = q.shift(), x = c[0], y = c[1], b = rect(x, -y - 1, 1, 1);
+      [[0, 1, b[0], b[1]], [1, 0, b[1], b[2]], [0, -1, b[2], b[3]], [-1, 0, b[3], b[0]]].forEach(function (d) {
+        var e = [x + d[0], y + d[1]];
+        if (!has[e] || seen[e] != null) return;
+        seen[e] = faces.length;
+        q.push(e);
+        faces.push({ poly: rect(e[0], -e[1] - 1, 1, 1), parent: seen[c], hinge: [d[2], d[3]], angle: R, kind: 'base', cell: e });
+      });
+    }
+    return { faces: faces };
+  }
+  /** 摺起來以後，哪些面疊在一起。 */
+  function checkCells(cells) {
+    var net = cellNet(cells), ms = pose(net, 1), by = {}, dup = {};
+    net.faces.forEach(function (f, i) {
+      var k = rot(ms[i], [0, 0, 1]).map(function (v) { return Math.round(v) + 0; }).join();
+      if (by[k] != null) { dup[i] = 1; dup[by[k]] = 1; } else by[k] = i;
+    });
+    dup = Object.keys(dup).map(Number);
+    return { ok: cells.length === 6 && net.faces.length === 6 && !dup.length, dup: dup };
+  }
+  function parse(s) { return s.split(' ').map(function (v) { return v.split(',').map(Number); }); }
+
+  // 長方體：0 上 1 下 2 前 3 後 4 左 5 右；相對的面編號只差最後一位
+  var BOXN = ['上', '下', '前', '後', '左', '右'], BOXE = [], i, j;
+  for (i = 0; i < 6; i++) for (j = i + 1; j < 6; j++) if (i >> 1 !== j >> 1) BOXE.push([i, j]);
+  function boxFaces(l, w, h) {
+    var x = l / 2, y = w / 2, z = h / 2;
+    return [[[-x, -y, z], [x, -y, z], [x, y, z], [-x, y, z]], [[-x, y, -z], [x, y, -z], [x, -y, -z], [-x, -y, -z]], [[-x, -y, -z], [x, -y, -z], [x, -y, z], [-x, -y, z]],
+      [[x, y, -z], [-x, y, -z], [-x, y, z], [x, y, z]], [[-x, y, -z], [-x, -y, -z], [-x, -y, z], [-x, y, z]], [[x, -y, -z], [x, y, -z], [x, y, z], [x, -y, z]]];
+  }
+  function edgeOf(polys, i, j) {
+    function eq(a, b) { return len(sub(a, b)) < 1e-9; }
+    var p = polys[i], k, a, b;
+    for (k = 0; k < p.length; k++) {
+      a = p[k]; b = p[(k + 1) % p.length];
+      if (polys[j].some(function (v) { return eq(v, a); }) && polys[j].some(function (v) { return eq(v, b); })) return [a, b];
+    }
+  }
+  function connected(edges) {
+    var s = { 0: 1 }, n = 0, k = 1;
+    while (k > n) { n = k; edges.forEach(function (e) { if (s[e[0]]) s[e[1]] = 1; if (s[e[1]]) s[e[0]] = 1; }); k = Object.keys(s).length; }
+    return k === 6;
+  }
+  /** tree：沒有剪開、還連在一起的 5 條邊。 */
+  function boxNet(l, w, h, tree) {
+    var polys = boxFaces(l, w, h), faces = [{ poly: polys[0], parent: null, id: 0 }], at = { 0: 0 }, left = tree.slice(), k, e, p, c;
+    while (left.length) {
+      for (k = 0; k < left.length; k++) if ((left[k][0] in at) !== (left[k][1] in at)) break;
+      if (k === left.length) break;
+      e = left.splice(k, 1)[0];
+      p = e[0] in at ? e[0] : e[1]; c = p === e[0] ? e[1] : e[0];
+      at[c] = faces.length;
+      faces.push({ poly: polys[c], parent: at[p], id: c, hinge: edgeOf(polys, p, c), angle: R });
+    }
+    faces.forEach(function (f) { f.kind = ['base', 'side', 'side2'][f.id >> 1]; });
+    return { faces: faces, ref: 1 };
+  }
+  function randomTree() {
+    var e = BOXE.slice(), k, t;
+    while (e.length > 5) { k = Math.floor(Math.random() * e.length); t = e.filter(function (_, i) { return i !== k; }); if (connected(t)) e = t; }
+    return e;
+  }
+
+  // 正方體的 11 種展開圖，和幾個摺不成的
+  var NETS11 = ['1,0 0,1 1,1 2,1 3,1 1,2', '0,0 0,1 1,1 2,1 3,1 0,2', '0,0 0,1 1,1 2,1 3,1 1,2', '0,0 0,1 1,1 2,1 3,1 2,2', '0,0 0,1 1,1 2,1 3,1 3,2', '1,0 0,1 1,1 2,1 3,1 2,2', '0,0 0,1 1,1 2,1 2,2 3,2', '1,0 0,1 1,1 2,1 2,2 3,2', '2,0 0,1 1,1 2,1 2,2 3,2', '0,0 1,0 1,1 2,1 2,2 3,2', '0,0 1,0 2,0 2,1 3,1 4,1'].map(parse);
+  var BAD = ['0,0 2,0 0,1 1,1 2,1 3,1', '1,0 0,1 1,1 2,1 3,1 4,1', '1,0 3,0 0,1 1,1 2,1 3,1', '0,0 0,1 0,2 1,2 2,2 2,1'].map(parse);
+
+  // 課堂會用到的形體：t='p' 柱體、'c' 錐體；n=0 是圓形底面
+  function solid(t, n) {
+    if (n === 0) return t === 'p' ? prism(48, { a: 0.092, h: 1.9, round: true }) : cone(48);
+    return t === 'p' ? prism(n, { a: n > 4 ? 0.85 : 1.1, h: 1.7 }) : pyramid(n, { a: n > 4 ? 1 : 1.35, slant: 1.8 });
+  }
+  function cutRadius(d) { return Math.sqrt(1 - d * d); } // 球的半徑是 1，離球心 d 的切面半徑
+
+  return { sub: sub, add: add, dot: dot, cross: cross, len: len, unit: unit, mid: mid, normal: normal, rot: rot, app: app, pose: pose, prism: prism, pyramid: pyramid, cone: cone, solid: solid,
+    cellNet: cellNet, checkCells: checkCells, boxFaces: boxFaces, boxNet: boxNet, edgeOf: edgeOf, connected: connected, randomTree: randomTree, BOXN: BOXN, BOXE: BOXE, NETS11: NETS11, BAD: BAD, cutRadius: cutRadius };
+})();
+
+/* ========== 立體圖：用一般的 2D 畫布畫，不用 WebGL，舊的 iPad 也畫得出來 ========== */
+var FONT = '"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Heiti TC","Microsoft JhengHei",sans-serif';
+var COL = { base: '#ffd58a', side: '#9bd0ee', side2: '#b9e3c0', bad: '#e5484d', ink: '#16324f' };
+var calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+var raf = window.requestAnimationFrame ? function (f) { return window.requestAnimationFrame(f); } : function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+
+/** 從 a 慢慢變到 b。回傳「停下來」的函式。 */
+function tween(a, b, ms, step, done) {
+  var t0 = 0, stop = false;
+  if (calm || ms <= 0) { step(b); if (done) done(); return function () {}; }
+  function f(t) {
+    if (stop) return;
+    if (!t0) t0 = t;
+    var k = Math.min(1, (t - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(2 - 2 * k, 2) / 2;
+    step(a + (b - a) * e);
+    if (k < 1) raf(f); else if (done) done();
+  }
+  raf(f);
+  return function () { stop = true; };
+}
+function shade(hex, k) { // k<1 變暗，k>1 變亮
+  var n = parseInt(hex.slice(1), 16);
+  return 'rgb(' + [n >> 16, n >> 8 & 255, n & 255].map(function (v) { return Math.round(k <= 1 ? v * k : v + (255 - v) * (k - 1)); }).join() + ')';
+}
+
+/** 先繞 z 軸，再左右轉，再前後傾。 */
+function spin(p, rx, ry, rz) {
+  var a = Math.cos(rz), b = Math.sin(rz), X = p[0] * a - p[1] * b, Y = p[0] * b + p[1] * a, c = Math.cos(ry), n = Math.sin(ry), x = X * c + p[2] * n, z = p[2] * c - X * n, C = Math.cos(rx), N = Math.sin(rx);
+  return [x, Y * C - z * N, Y * N + z * C];
+}
+/** 一塊可以拖著轉的畫布。o.paint(g, B) 負責畫；B.v 把模型座標換成眼睛座標，B.s 換成畫面座標。 */
+function Board(el, o) {
+  var cv = document.createElement('canvas'), g = null, queued = false, dead = false, W = 0, H = 0, drag = null, moved = 0, B, stopTurn = function () {};
+  try { g = cv.getContext('2d'); } catch (e) {}
+  el.setAttribute('role', 'img');
+  el.setAttribute('aria-label', o.label || '立體圖，可以拖著轉');
+  el.appendChild(cv);
+  // rx 前後傾、ry 繞著 y 軸轉、rz 繞著 z 軸轉；ox、oy 是手指多轉的；zs＝1 時手指左右拖是繞 z 軸轉
+  B = { el: el, rx: o.rx || 0, ry: o.ry || 0, rz: 0, ox: 0, oy: 0, zs: 0, D: 10, S: 40, cx: 0, cy: 0, w: 0, h: 0, draw: draw, turn: turn, v: v, s: s, free: free, paint: o.paint, onTap: null, now: now };
+  if (!g) el.insertAdjacentHTML && el.insertAdjacentHTML('beforeend', '<p class="nog">這臺裝置畫不出立體圖。看老師的大螢幕，一樣可以作答。</p>');
+  function v(p) { return spin(p, B.rx + B.ox, B.ry + B.oy * (1 - B.zs), B.rz + B.oy * B.zs); }
+  function s(q) { var k = B.S * B.D / (B.D - q[2]); return [W / 2 + B.cx + q[0] * k, H / 2 + B.cy - q[1] * k]; }
+  function size() {
+    var w = el.clientWidth, h = el.clientHeight, r = Math.min(window.devicePixelRatio || 1, 2);
+    if (!w || !h || !g) return false;
+    if (w !== W || h !== H) { W = B.w = w; H = B.h = h; cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+    g.setTransform(cv.width / w, 0, 0, cv.height / h, 0, 0);
+    return true;
+  }
+  function now() { queued = false; if (dead || !size()) return; g.clearRect(0, 0, W, H); g.lineJoin = 'round'; g.lineCap = 'round'; if (B.paint) B.paint(g, B); }
+  function draw() { if (!queued) { queued = true; raf(now); } }
+  /** 轉到 (rx, ry)，手指多轉的也慢慢轉回來。 */
+  function turn(rx, ry, ms) {
+    var a = B.rx, b = B.ry, c = B.ox, d = B.oy;
+    stopTurn();
+    stopTurn = tween(0, 1, ms || 0, function (k) { B.rx = a + (rx - a) * k; B.ry = b + (ry - b) * k; B.ox = c * (1 - k); B.oy = d * (1 - k); draw(); });
+  }
+  function at(e) { var b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * (W / (b.width || 1)), (e.clientY - b.top) * (H / (b.height || 1))]; }
+  if (o.still) el.style.touchAction = 'auto';
+  el.addEventListener('pointerdown', function (e) { moved = 0; if (o.still) return; stopTurn(); drag = [e.clientX, e.clientY]; try { el.setPointerCapture(e.pointerId); } catch (x) {} });
+  el.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag[0], dy = e.clientY - drag[1];
+    drag = [e.clientX, e.clientY];
+    moved += Math.abs(dx) + Math.abs(dy);
+    if (moved > 8) { B.oy += dx * 0.01; B.ox = Math.max(-1.6, Math.min(1.6, B.ox + dy * 0.01)); draw(); }
+  });
+  ['pointerup', 'pointercancel'].forEach(function (t) { el.addEventListener(t, function () { drag = null; }); });
+  el.addEventListener('click', function (e) { if (moved <= 8 && B.onTap) { var p = at(e); B.onTap(p[0], p[1]); } });
+  function resize() { if (dead) return; if (el.clientWidth !== W || el.clientHeight !== H) draw(); }
+  var ro = window.ResizeObserver ? new ResizeObserver(resize) : null;
+  if (ro) ro.observe(el);
+  window.addEventListener('resize', resize);
+  function free() { dead = true; stopTurn(); if (ro) ro.disconnect(); window.removeEventListener('resize', resize); cv.width = cv.height = 1; }
+  draw();
+  return B;
+}
+
+/** 兩個面誰在前面：1 是 a 在前，-1 是 a 在後，0 沒關係。eye 是眼睛的位置。 */
+function inFront(a, b, eye, eps) {
+  function side(p, q) { // q 的每一點，在 p 這個平面的眼睛那一側多遠
+    var e = Geo.dot(p.n, Geo.sub(eye, p.v[0])), lo = Infinity, hi = -Infinity;
+    if (Math.abs(e) < eps * 4) return null;
+    q.v.forEach(function (x) { var d = Geo.dot(p.n, Geo.sub(x, p.v[0])) * (e < 0 ? -1 : 1); if (d < lo) lo = d; if (d > hi) hi = d; });
+    return [lo, hi];
+  }
+  var r = side(b, a);
+  if (r) {
+    if (r[0] >= -eps && r[1] <= eps) return a.top === b.top ? 0 : (a.top > b.top ? 1 : -1); // 疊在一起
+    if (r[0] >= -eps) return 1;
+    if (r[1] <= eps) return -1;
+  }
+  r = side(a, b);
+  if (r) {
+    if (r[0] >= -eps && r[1] <= eps) return a.top === b.top ? 0 : (a.top > b.top ? 1 : -1);
+    if (r[0] >= -eps) return -1;
+    if (r[1] <= eps) return 1;
+  }
+  return a.z > b.z ? 1 : -1;
+}
+/** 由遠到近排好，近的後畫。 */
+function sortFaces(F, eye, eps) {
+  var n = F.length, wait = [], over = [], out = [], used = [], i, j, r, k;
+  for (i = 0; i < n; i++) { wait[i] = 0; over[i] = []; }
+  for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+    var a = F[i].b, b = F[j].b;
+    if (a[0] > b[2] - 0.5 || b[0] > a[2] - 0.5 || a[1] > b[3] - 0.5 || b[1] > a[3] - 0.5) continue; // 畫面上沒有碰到
+    r = inFront(F[i], F[j], eye, eps);
+    if (r > 0) { over[j].push(i); wait[i]++; } else if (r < 0) { over[i].push(j); wait[j]++; }
+  }
+  while (out.length < n) {
+    k = -1;
+    for (i = 0; i < n; i++) if (!used[i] && !wait[i] && (k < 0 || F[i].z < F[k].z)) k = i;
+    if (k < 0) for (i = 0; i < n; i++) if (!used[i] && (k < 0 || F[i].z < F[k].z)) k = i; // 互相擋住時，先畫最遠的
+    used[k] = 1;
+    out.push(F[k]);
+    over[k].forEach(function (m) { wait[m]--; });
+  }
+  return out;
+}
+var SUN = Geo.unit([0.35, 0.55, 0.8]);
+
+// 站好的樣子 [rx, ry, rz]：0 柱體、1 角錐、2 圓錐、3 正方體和長方體。攤平的時候都用 FLAT
+var STAND = [[0.42, 0.5, 0], [1.99, 0, 0.45], [0.08, 0, 0], [-1.12, 0, 0.55]], FLAT = [-0.2, 0, 0];
+
+/** 展開圖：可以摺、可以攤、可以點面。摺起來的時候會一邊轉成站好的樣子。 */
+function FoldView(el, o) {
+  var net = null, labels = [], fill = [], f = 0, stop = function () {}, fits = null, last = [], stand = o.stand || STAND[0], V, B;
+  B = Board(el, { label: o.label, still: o.still, paint: paint });
+  V = { B: B, onFace: null, onSet: null, show: show, set: set, to: to, stand: function (s) { stand = s; set(f); }, color: color, halt: function () { stop(); }, free: function () { stop(); B.free(); }, at: function () { return f; }, over: null };
+  B.onTap = function (x, y) {
+    if (V.onTap && V.onTap(x, y)) return;
+    for (var i = last.length - 1; i >= 0; i--) if (inside(last[i].s, x, y)) { if (V.onFace) V.onFace(last[i].i); return; }
+  };
+  function inside(p, x, y) {
+    var r = false, i, j;
+    for (i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) r = !r;
+    return r;
+  }
+  function box(ff) { // 摺到 ff 時，每個點的位置、中心和半徑
+    var ms = Geo.pose(net, ff), w = net.faces.map(function (c, i) { return c.poly.map(function (p) { return Geo.app(ms[i], p); }); }), lo = [9e9, 9e9, 9e9], hi = [-9e9, -9e9, -9e9], r = 0, c;
+    w.forEach(function (q) { q.forEach(function (p) { for (var k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], p[k]); hi[k] = Math.max(hi[k], p[k]); } }); });
+    c = [0, 1, 2].map(function (k) { return (lo[k] + hi[k]) / 2; });
+    w = w.map(function (q) { return q.map(function (p) { p = Geo.sub(p, c); r = Math.max(r, Geo.len(p)); return p; }); });
+    return { ms: ms, w: w, c: c, r: r };
+  }
+  function show(n, p) {
+    p = p || {};
+    stop();
+    net = n; labels = p.labels || []; fill = (p.colors || []).slice(); f = p.f || 0; fits = null; if (p.stand) stand = p.stand;
+    net.flat = Geo.pose(net, 0);
+    var hs = [];
+    if (net.round) net.faces.forEach(function (c) { if (c.hinge && c.kind === 'side') hs.push(Geo.mid(c.hinge)); });
+    net.faces.forEach(function (c) { // 圓柱、圓錐側面中間的線不用畫
+      c.line = c.poly.map(function (a, k) { var m = Geo.mid([a, c.poly[(k + 1) % c.poly.length]]); return !(net.round && c.kind === 'side' && hs.some(function (h) { return Geo.len(Geo.sub(h, m)) < 1e-6; })); });
+    });
+    set(f);
+  }
+  function set(x) {
+    f = x;
+    ['rx', 'ry', 'rz'].forEach(function (k, i) { B[k] = FLAT[i] + (stand[i] - FLAT[i]) * f; });
+    B.zs = stand[2] ? f : 0;
+    if (V.onSet) V.onSet(f);
+    B.draw();
+  }
+  function to(x, ms, done) { // 自動摺的時候，手指多轉的也慢慢轉回來
+    var a = f, c = B.ox, d = B.oy;
+    stop();
+    stop = tween(0, 1, ms, function (k) { if (ms) { B.ox = c * (1 - k); B.oy = d * (1 - k); } set(a + (x - a) * k); }, done);
+  }
+  function color(i, c) { fill[i] = c; B.draw(); }
+
+  function paint(g) {
+    if (!net) return;
+    var b = box(f), k, r0, e, q, F, eye, lw;
+    if (!fits || fits.w !== B.w || fits.h !== B.h) { // 攤平時盡量放大，摺起來時用固定大小
+      r0 = box(0); e = [0, 0];
+      r0.w.forEach(function (p) { p.forEach(function (x) { e[0] = Math.max(e[0], Math.abs(x[0])); e[1] = Math.max(e[1], Math.abs(x[1])); }); });
+      fits = { w: B.w, h: B.h, flat: Math.min(B.w / 2 / e[0], B.h / 2 / e[1]) * 0.86, solid: Math.min(B.w, B.h) / 2 / box(1).r * 0.95 };
+    }
+    B.D = b.r * 4.4; B.cx = B.cy = 0;
+    B.S = Math.exp(Math.log(fits.flat) * (1 - f) + Math.log(fits.solid) * f);
+    q = b.w.map(function (p) { return p.map(B.v); });
+    k = [9e9, 9e9, -9e9, -9e9];
+    q.forEach(function (p) { p.forEach(function (x) { x = B.s(x); k = [Math.min(k[0], x[0]), Math.min(k[1], x[1]), Math.max(k[2], x[0]), Math.max(k[3], x[1])]; }); });
+    e = Math.min(1, B.w * 0.93 / (k[2] - k[0]), B.h * 0.93 / (k[3] - k[1])); // 不超出畫面，也放在正中間
+    B.cx = (B.w / 2 - (k[0] + k[2]) / 2) * e; B.cy = (B.h / 2 - (k[1] + k[3]) / 2) * e; B.S *= e;
+    eye = [0, 0, B.D]; lw = Math.max(1.4, Math.min(3, B.S * 0.03));
+    F = q.map(function (v, i) {
+      var s = v.map(B.s), n = Geo.normal(v), m = Geo.mid(v), xs = s.map(function (p) { return p[0]; }), ys = s.map(function (p) { return p[1]; }), c = net.faces[i], col = fill[i] || (c.extra ? COL.bad : COL[c.kind]), front = Geo.dot(n, Geo.sub(eye, m)) > 0, l = Geo.dot(n, SUN) * (front ? 1 : -1);
+      return { i: i, v: v, s: s, n: n, z: m[2], front: front, b: [Math.min.apply(0, xs), Math.min.apply(0, ys), Math.max.apply(0, xs), Math.max.apply(0, ys)], top: col === COL.bad ? 1 : 0, fill: shade(col, (front ? 0.8 : 0.7) + 0.2 * Math.max(0, l)), line: c.line };
+    });
+    if (net.round) net.faces.forEach(function (c, i) { // 看得到和看不到的交界，就是外側的輪廓線
+      if (c.kind !== 'side' || c.parent == null || F[i].front === F[c.parent].front) return;
+      var h = c.hinge.map(function (p) { return B.s(B.v(Geo.sub(Geo.app(b.ms[i], p), b.c))); });
+      F[i].rim = F[c.parent].rim = h;
+    });
+    last = sortFaces(F, eye, b.r * 1e-4);
+    last.forEach(function (c) {
+      g.beginPath();
+      c.s.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
+      g.closePath();
+      g.fillStyle = g.strokeStyle = c.fill;
+      g.fill();
+      if (net.round) { g.lineWidth = 0.8; g.stroke(); } // 蓋住細縫
+      g.strokeStyle = COL.ink; g.lineWidth = lw; g.beginPath();
+      c.s.forEach(function (p, i) { var t = c.s[(i + 1) % c.s.length]; if (c.line[i]) { g.moveTo(p[0], p[1]); g.lineTo(t[0], t[1]); } });
+      if (c.rim) { g.moveTo(c.rim[0][0], c.rim[0][1]); g.lineTo(c.rim[1][0], c.rim[1][1]); }
+      g.stroke();
+      if (labels[c.i] && c.front) word(g, c, b.ms[c.i]);
+    });
+    if (V.over) V.over(g, B, b);
+  }
+  function word(g, c, m) { // 字貼在面上，跟著面一起轉
+    var p = net.faces[c.i].poly, r = net.flat[c.i].r, h = 9e9, mv = Geo.mid(c.v), o = B.s(mv), x, y;
+    p.forEach(function (a, k) { h = Math.min(h, Geo.len(Geo.sub(a, p[(k + 1) % p.length]))); });
+    h = Math.min(0.62, 0.5 * h);
+    // 攤平時的右邊和上面，轉到現在的方向
+    x = B.v(Geo.rot(m, [r[0][0], r[0][1], r[0][2]])); y = B.v(Geo.rot(m, [r[1][0], r[1][1], r[1][2]]));
+    x = B.s(Geo.add(mv, x.map(function (t) { return t * 0.01; }))); y = B.s(Geo.add(mv, y.map(function (t) { return t * -0.01; })));
+    g.save();
+    g.transform((x[0] - o[0]) * h, (x[1] - o[1]) * h, (y[0] - o[0]) * h, (y[1] - o[1]) * h, o[0], o[1]);
+    g.font = '700 100px ' + FONT; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = COL.ink;
+    g.fillText(labels[c.i], 0, 4);
+    g.restore();
+  }
+  return V;
+}
+
+/* ───── 彎彎的形體：球、雞蛋、切開的柳丁 ───── */
+function hull(p) { // 外圍的輪廓
+  p = p.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+  function half(q) { var h = []; q.forEach(function (c) { while (h.length > 1) { var a = h[h.length - 2], b = h[h.length - 1]; if ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) <= 0) h.pop(); else break; } h.push(c); }); h.pop(); return h; }
+  return half(p).concat(half(p.slice().reverse()));
+}
+function lathe(prof, n) { // 輪廓線繞一圈
+  var out = [];
+  prof.forEach(function (p) { for (var i = 0; i < n; i++) { var t = i / n * 2 * Math.PI; out.push([p[0] * Math.cos(t), p[1], p[0] * Math.sin(t)]); } });
+  return out;
+}
+function blob(g, B, pts, col, c, r) { // 用漸層塗出圓圓的感覺
+  var h = hull(pts.map(function (p) { return B.s(B.v(p)); })), o = B.s(B.v(c)), R = r * B.S, gr;
+  gr = g.createRadialGradient(o[0] - R * 0.35, o[1] - R * 0.45, R * 0.05, o[0], o[1], R * 1.12);
+  gr.addColorStop(0, shade(col, 1.55)); gr.addColorStop(0.45, col); gr.addColorStop(1, shade(col, 0.68));
+  g.beginPath();
+  h.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
+  g.closePath();
+  g.fillStyle = gr; g.fill();
+  g.strokeStyle = COL.ink; g.lineWidth = Math.max(1.4, B.S * 0.018); g.stroke();
+}
+
+/** 不放在網頁上，直接畫一張小圖：fn(el) 要回傳有 B 的東西。 */
+function picture(w, h, fn) {
+  var cv = null, el = { clientWidth: w, clientHeight: h, style: {}, setAttribute: function () {}, addEventListener: function () {}, appendChild: function (x) { cv = x; } }, keep = window.ResizeObserver, B;
+  window.ResizeObserver = null;
+  try { B = fn(el); (B.B || B).now(); } finally { window.ResizeObserver = keep; }
+  return cv;
+}
+
+var EGG = (function () { var p = [], i, t, y; for (i = 0; i <= 48; i++) { t = Math.PI * (1 - i / 48); y = Math.cos(t); p.push([0.79 * Math.sin(t) * (1 - 0.24 * y), 1.18 * y]); } return p; })();
+function orange(g, B, d, a, cut) { // d 是下刀的地方，a 是斜斜切的角度
+  var i, k, t, r, up = [], down = [], rim, T = a * Math.PI / 180, C = Math.cos(T), N = Math.sin(T), hi = 0.62, lo = -0.4;
+  B.D = 12; B.S = Math.min(B.w / 2 / 1.55, B.h / 2 / 1.62);
+  if (!cut) return blob(g, B, lathe(Array.apply(0, Array(25)).map(function (_, i) { var t = Math.PI * i / 24; return [Math.sin(t), Math.cos(t)]; }), 40), '#ff9a2e', [0, 0, 0], 1);
+  B.S *= 0.82;
+  function tip(p, off) { var y = p[1] + off; return [p[0] * C - y * N, p[0] * N + y * C, p[2]]; }
+  r = Geo.cutRadius(d); t = Math.acos(d);
+  for (i = 0; i <= 16; i++) for (k = 0; k < 40; k++) {
+    var w = k / 40 * 2 * Math.PI, u = t * i / 16, z = t + (Math.PI - t) * i / 16;
+    up.push(tip([Math.sin(u) * Math.cos(w), Math.cos(u), Math.sin(u) * Math.sin(w)], hi));
+    down.push(tip([Math.sin(z) * Math.cos(w), Math.cos(z), Math.sin(z) * Math.sin(w)], lo));
+  }
+  function disk(off) { // 切面和一瓣一瓣的線
+    function ring(q) { rim = []; for (var k = 0; k < 60; k++) { var w = k / 60 * 2 * Math.PI; rim.push(B.s(B.v(tip([q * Math.cos(w), d, q * Math.sin(w)], off)))); } g.beginPath(); rim.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.closePath(); }
+    ring(r); g.fillStyle = '#ffe9b8'; g.fill(); g.strokeStyle = COL.ink; g.lineWidth = Math.max(1.4, B.S * 0.018); g.stroke();
+    ring(r * 0.9); g.fillStyle = '#ffb84a'; g.fill();
+    g.strokeStyle = '#ffe9b8'; g.lineWidth = B.S * 0.03; g.beginPath();
+    for (var k = 0; k < 10; k++) { var w = k / 10 * 2 * Math.PI, o = B.s(B.v(tip([0, d, 0], off))), p = B.s(B.v(tip([r * 0.9 * Math.cos(w), d, r * 0.9 * Math.sin(w)], off))); g.moveTo(o[0], o[1]); g.lineTo(p[0], p[1]); }
+    g.stroke();
+  }
+  var axis = B.v(tip([0, 1, 0], 0)), top = axis[2] > 0; // 從上面看，看得到下半的切面
+  function half(p, off, face) { blob(g, B, p, '#ff9a2e', tip([0, 0, 0], off), 1); if (face) disk(off); }
+  if (top) { half(down, lo, true); half(up, hi, false); } else { half(up, hi, true); half(down, lo, false); }
+}
+
+/* ========== QR Code：位元組模式、容錯等級 L、版本 1 到 10（最多 271 個位元組） ========== */
+var QR = (function () {
+  var ECC_PER_BLOCK = [0, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18];
+  var BLOCKS = [0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4];
+  var ALIGN = [[], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+
+  function rawModules(v) {
+    var r = (16 * v + 128) * v + 64;
+    if (v >= 2) {
+      var na = Math.floor(v / 7) + 2;
+      r -= (25 * na - 10) * na - 55;
+      if (v >= 7) r -= 36;
+    }
+    return r;
+  }
+  function dataCodewords(v) { return Math.floor(rawModules(v) / 8) - ECC_PER_BLOCK[v] * BLOCKS[v]; }
+
+  function rsMul(x, y) {
+    var z = 0;
+    for (var i = 7; i >= 0; i--) {
+      z = (z << 1) ^ ((z >>> 7) * 0x11D);
+      z ^= ((y >>> i) & 1) * x;
+    }
+    return z;
+  }
+  function rsDivisor(deg) {
+    var res = [], i, j, root = 1;
+    for (i = 0; i < deg - 1; i++) res.push(0);
+    res.push(1);
+    for (i = 0; i < deg; i++) {
+      for (j = 0; j < res.length; j++) {
+        res[j] = rsMul(res[j], root);
+        if (j + 1 < res.length) res[j] ^= res[j + 1];
+      }
+      root = rsMul(root, 2);
+    }
+    return res;
+  }
+  function rsRemainder(data, div) {
+    var res = div.map(function () { return 0; });
+    data.forEach(function (b) {
+      var f = b ^ res.shift();
+      res.push(0);
+      div.forEach(function (c, i) { res[i] ^= rsMul(c, f); });
+    });
+    return res;
+  }
+  function utf8(s) {
+    var e = unescape(encodeURIComponent(s)), out = [];
+    for (var i = 0; i < e.length; i++) out.push(e.charCodeAt(i));
+    return out;
+  }
+
+  /** 回傳二維陣列（true 是黑色），放不下時回傳 null。forceMask 只給測試用。 */
+  function encode(text, forceMask) {
+    var bytes = utf8(text), v, cap = 0;
+    for (v = 1; v <= 10; v++) {
+      cap = dataCodewords(v) * 8;
+      if (4 + (v < 10 ? 8 : 16) + bytes.length * 8 <= cap) break;
+    }
+    if (v > 10) return null;
+
+    var bits = [];
+    function push(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+    push(4, 4);
+    push(bytes.length, v < 10 ? 8 : 16);
+    bytes.forEach(function (b) { push(b, 8); });
+    push(0, Math.min(4, cap - bits.length));
+    push(0, (8 - bits.length % 8) % 8);
+    for (var pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) push(pad, 8);
+    var data = [], i, j;
+    for (i = 0; i < bits.length; i += 8) {
+      var byte = 0;
+      for (j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+      data.push(byte);
+    }
+
+    var size = v * 4 + 17, m = [], fn = [], x, y;
+    for (y = 0; y < size; y++) {
+      m.push([]);
+      fn.push([]);
+      for (x = 0; x < size; x++) { m[y].push(false); fn[y].push(false); }
+    }
+    function setF(px, py, dark) { m[py][px] = dark; fn[py][px] = true; }
+
+    function drawFormat(mask) {
+      var d = (1 << 3) | mask, rem = d, k; // 容錯等級 L 的代碼是 1
+      for (k = 0; k < 10; k++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      var fb = ((d << 10) | rem) ^ 0x5412;
+      function bit(n) { return ((fb >>> n) & 1) !== 0; }
+      for (k = 0; k <= 5; k++) setF(8, k, bit(k));
+      setF(8, 7, bit(6));
+      setF(8, 8, bit(7));
+      setF(7, 8, bit(8));
+      for (k = 9; k < 15; k++) setF(14 - k, 8, bit(k));
+      for (k = 0; k < 8; k++) setF(size - 1 - k, 8, bit(k));
+      for (k = 8; k < 15; k++) setF(8, size - 15 + k, bit(k));
+      setF(8, size - 8, true);
+    }
+    function drawVersion() {
+      if (v < 7) return;
+      var rem = v, k;
+      for (k = 0; k < 12; k++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+      var vb = (v << 12) | rem;
+      for (k = 0; k < 18; k++) {
+        var dark = ((vb >>> k) & 1) !== 0, a = size - 11 + k % 3, b = Math.floor(k / 3);
+        setF(a, b, dark);
+        setF(b, a, dark);
+      }
+    }
+    function finder(cx, cy) {
+      for (var dy = -4; dy <= 4; dy++) {
+        for (var dx = -4; dx <= 4; dx++) {
+          var d = Math.max(Math.abs(dx), Math.abs(dy)), xx = cx + dx, yy = cy + dy;
+          if (xx >= 0 && xx < size && yy >= 0 && yy < size) setF(xx, yy, d !== 2 && d !== 4);
+        }
+      }
+    }
+
+    for (i = 0; i < size; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+    finder(3, 3);
+    finder(size - 4, 3);
+    finder(3, size - 4);
+    var al = ALIGN[v], na = al.length, a, b, dx, dy;
+    for (a = 0; a < na; a++) {
+      for (b = 0; b < na; b++) {
+        if ((a === 0 && b === 0) || (a === 0 && b === na - 1) || (a === na - 1 && b === 0)) continue;
+        for (dy = -2; dy <= 2; dy++) {
+          for (dx = -2; dx <= 2; dx++) setF(al[a] + dx, al[b] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+        }
+      }
+    }
+    drawFormat(0);
+    drawVersion();
+
+    // 加上錯誤更正碼，再把各區塊交錯排列
+    var nb = BLOCKS[v], el = ECC_PER_BLOCK[v], raw = Math.floor(rawModules(v) / 8);
+    var numShort = nb - raw % nb, shortLen = Math.floor(raw / nb);
+    var blocks = [], div = rsDivisor(el), k = 0;
+    for (i = 0; i < nb; i++) {
+      var dat = data.slice(k, k + shortLen - el + (i < numShort ? 0 : 1));
+      k += dat.length;
+      var ecc = rsRemainder(dat, div);
+      if (i < numShort) dat.push(0);
+      blocks.push(dat.concat(ecc));
+    }
+    var all = [];
+    for (i = 0; i < blocks[0].length; i++) {
+      for (j = 0; j < blocks.length; j++) {
+        if (i !== shortLen - el || j >= numShort) all.push(blocks[j][i]);
+      }
+    }
+
+    // 把資料沿著之字形填進去
+    var idx = 0;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        for (j = 0; j < 2; j++) {
+          x = right - j;
+          var up = ((right + 1) & 2) === 0;
+          y = up ? size - 1 - vert : vert;
+          if (!fn[y][x] && idx < all.length * 8) {
+            m[y][x] = ((all[idx >>> 3] >>> (7 - (idx & 7))) & 1) !== 0;
+            idx++;
+          }
+        }
+      }
+    }
+
+    function maskAt(mk, px, py) {
+      switch (mk) {
+        case 0: return (px + py) % 2 === 0;
+        case 1: return py % 2 === 0;
+        case 2: return px % 3 === 0;
+        case 3: return (px + py) % 3 === 0;
+        case 4: return (Math.floor(px / 3) + Math.floor(py / 2)) % 2 === 0;
+        case 5: return px * py % 2 + px * py % 3 === 0;
+        case 6: return (px * py % 2 + px * py % 3) % 2 === 0;
+        default: return ((px + py) % 2 + px * py % 3) % 2 === 0;
+      }
+    }
+    function applyMask(mk) {
+      for (var py = 0; py < size; py++) {
+        for (var px = 0; px < size; px++) {
+          if (!fn[py][px] && maskAt(mk, px, py)) m[py][px] = !m[py][px];
+        }
+      }
+    }
+    function penalty() {
+      var result = 0, px, py, color, run, h;
+      function addHist(r, hist) { if (hist[0] === 0) r += size; hist.pop(); hist.unshift(r); }
+      function countPat(hist) {
+        var n = hist[1];
+        var core = n > 0 && hist[2] === n && hist[3] === n * 3 && hist[4] === n && hist[5] === n;
+        return (core && hist[0] >= n * 4 && hist[6] >= n ? 1 : 0) + (core && hist[6] >= n * 4 && hist[0] >= n ? 1 : 0);
+      }
+      function finish(c, r, hist) {
+        if (c) { addHist(r, hist); r = 0; }
+        r += size;
+        addHist(r, hist);
+        return countPat(hist);
+      }
+      for (py = 0; py < size; py++) {
+        color = false; run = 0; h = [0, 0, 0, 0, 0, 0, 0];
+        for (px = 0; px < size; px++) {
+          if (m[py][px] === color) {
+            run++;
+            if (run === 5) result += 3; else if (run > 5) result++;
+          } else {
+            addHist(run, h);
+            if (!color) result += countPat(h) * 40;
+            color = m[py][px];
+            run = 1;
+          }
+        }
+        result += finish(color, run, h) * 40;
+      }
+      for (px = 0; px < size; px++) {
+        color = false; run = 0; h = [0, 0, 0, 0, 0, 0, 0];
+        for (py = 0; py < size; py++) {
+          if (m[py][px] === color) {
+            run++;
+            if (run === 5) result += 3; else if (run > 5) result++;
+          } else {
+            addHist(run, h);
+            if (!color) result += countPat(h) * 40;
+            color = m[py][px];
+            run = 1;
+          }
+        }
+        result += finish(color, run, h) * 40;
+      }
+      for (py = 0; py < size - 1; py++) {
+        for (px = 0; px < size - 1; px++) {
+          var c = m[py][px];
+          if (c === m[py][px + 1] && c === m[py + 1][px] && c === m[py + 1][px + 1]) result += 3;
+        }
+      }
+      var dark = 0;
+      for (py = 0; py < size; py++) for (px = 0; px < size; px++) if (m[py][px]) dark++;
+      var total = size * size;
+      result += (Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1) * 10;
+      return result;
+    }
+
+    var best = 0, bestP = Infinity, mk;
+    if (forceMask !== undefined && forceMask !== null) {
+      best = forceMask;
+    } else {
+      for (mk = 0; mk < 8; mk++) {
+        applyMask(mk);
+        drawFormat(mk);
+        var p = penalty();
+        if (p < bestP) { bestP = p; best = mk; }
+        applyMask(mk);
+      }
+    }
+    applyMask(best);
+    drawFormat(best);
+    return m;
+  }
+
+  function svg(text, px) {
+    var m = encode(text);
+    if (!m) return '';
+    var n = m.length, q = 4, s = n + q * 2, d = '';
+    for (var y = 0; y < n; y++) {
+      for (var x = 0; x < n; x++) if (m[y][x]) d += 'M' + (x + q) + ' ' + (y + q) + 'h1v1h-1z';
+    }
+    return '<svg viewBox="0 0 ' + s + ' ' + s + '" width="' + px + '" height="' + px + '" shape-rendering="crispEdges" role="img" aria-label="學生網址的 QR Code">' +
+      '<rect width="' + s + '" height="' + s + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+  }
+
+  return { encode: encode, svg: svg };
+})();
+
+/* ========== 關卡的外殼：選代號、關卡列、過關才開下一關、進度存在這臺裝置 ========== */
+var TEACHER = /[?&]role=teacher/.test(location.search) || location.hash === '#teacher';
+var KEY = TEACHER ? 'net-ball-teacher' : 'net-ball-kid';
+var STAGES = []; // 每一關自己放進來：{id, tab, title, lead, time, ask, open(c)}
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function mix(a) { a = a.slice(); for (var i = a.length - 1, j, t; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+var CHECK = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/** 一關放進一個畫面：看畫面的高和寬，決定字和圖要多大。 */
+function fit() {
+  var w = window.innerWidth, h = window.innerHeight, a = document.activeElement;
+  if (a && a.tagName === 'TEXTAREA') return; // 鍵盤跳出來的時候不要變
+  document.documentElement.style.fontSize = (w < 700 ? 16 : (w > h ? Math.max(14, Math.min(30, h / 43.8, w / 62)) : Math.max(15, Math.min(24, w / 50)))).toFixed(2) + 'px';
+}
+window.addEventListener('resize', fit);
+fit();
+
+var App = (function () {
+  var S = load(), open = null, more = false;
+
+  /* ───── 存在這臺裝置 ───── */
+  function blank() { return { me: TEACHER ? '老師' : '', at: '', done: {}, skip: {}, miss: {}, st: {}, note: '', out: 0 }; }
+  function load() {
+    var d = blank(), o = null, k;
+    try { o = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (o && typeof o === 'object') for (k in d) if (o[k] != null && typeof o[k] === typeof d[k]) d[k] = o[k];
+    return d;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 不能存也照常玩 */ } }
+
+  function role(t) { TEACHER = t; KEY = t ? 'net-ball-teacher' : 'net-ball-kid'; S = load(); route(); }
+
+  /* ───── 第幾關、開了沒 ───── */
+  function idx(id) { for (var i = 0; i < STAGES.length; i++) if (STAGES[i].id === id) return i; return -1; }
+  function through(i) { return !!(S.done[STAGES[i].id] || S.skip[STAGES[i].id]); }
+  function opened(i) { if (TEACHER) return true; for (var k = 0; k < i; k++) if (!through(k)) return false; return true; }
+  function go(i) {
+    if (i < 0 || i >= STAGES.length || !opened(i)) return;
+    S.at = STAGES[i].id; save(); route();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function tabs() {
+    var now = idx(S.at);
+    return STAGES.map(function (s, i) {
+      var ok = S.done[s.id], c = i === now ? 'on' : (ok ? 'ok' : (S.skip[s.id] ? 'sk' : ''));
+      return '<button type="button" class="' + c + '" data-go="' + i + '"' + (opened(i) ? '' : ' disabled') + (i === now ? ' aria-current="step"' : '') + ' aria-label="第 ' + (i + 1) + ' 關：' + s.tab + (ok ? '，過關了' : '') + '"><b>' + (ok && i !== now ? CHECK : i + 1) + '</b><span>' + s.tab + '</span></button>';
+    }).join('');
+  }
+  function foot() {
+    var i = idx(S.at), n = STAGES[i + 1], t = through(i) || TEACHER, h = i > 0 ? '<button type="button" class="btn ghost" data-go="' + (i - 1) + '">上一關</button>' : '<span class="none"></span>';
+    h += !n || t ? '<span class="none"></span>' : '<button type="button" class="link" data-do="askskip">先跳過這一關</button>';
+    h += n ? '<button type="button" class="btn next' + (S.done[S.at] ? ' ready' : '') + '" data-go="' + (i + 1) + '"' + (t ? '' : ' disabled') + '>下一關：' + n.tab + '</button>' : '<span class="none"></span>';
+    return h;
+  }
+  function bars() { var a = $('#tabs'), b = $('#foot'); if (a) a.innerHTML = tabs(); if (b) b.innerHTML = foot(); }
+
+  /* ───── 畫面 ───── */
+  function route() {
+    if (open) { open.forEach(function (f) { try { f(); } catch (e) {} }); open = null; }
+    pop('');
+    if (!S.me || (TEACHER && !S.at)) return start();
+    if (idx(S.at) < 0 || !opened(idx(S.at))) { S.at = STAGES[0].id; for (var i = 0; i < STAGES.length && opened(i); i++) S.at = STAGES[i].id; }
+    var s = STAGES[idx(S.at)];
+    document.body.className = TEACHER ? 'tea' : 'kid';
+    $('#app').innerHTML = '<header><div class="hd"><strong>展開圖和球　闖關</strong><button type="button" class="who" data-do="askwipe">' + (TEACHER ? '老師的畫面' : esc(S.me) + ' 號') + '</button></div><nav id="tabs" class="tabs" aria-label="關卡"></nav></header>' +
+      '<main><div class="ttl"><h1>' + s.title + '</h1>' + (TEACHER && s.time ? '<span class="time">' + s.time + '</span>' : '') + '</div><p class="lead">' + (TEACHER && s.ask ? s.ask : s.lead) + '</p><div id="play"></div></main><footer id="foot"></footer>';
+    bars();
+    play(s, false);
+  }
+  function play(s, again) {
+    var box = $('#play'), st, c;
+    if (open) open.forEach(function (f) { try { f(); } catch (e) {} });
+    open = [];
+    st = S.st[s.id];
+    if (again || !st || typeof st !== 'object') st = S.st[s.id] = {};
+    c = {
+      el: box, s: st, me: S.me, all: S, save: save,
+      $: function (q) { return $(q, box); }, $$: function (q) { return $$(q, box); },
+      free: function (f) { open.push(f); },
+      done: function () { return !!S.done[s.id]; },
+      miss: function () { if (!S.done[s.id]) { S.miss[s.id] = (S.miss[s.id] || 0) + 1; } save(); },
+      pass: function () { S.done[s.id] = 1; delete S.skip[s.id]; save(); bars(); },
+      again: function () { play(s, true); }
+    };
+    try { s.open(c); }
+    catch (e) { // 存的東西壞了就重來一次；再不行，也讓孩子往下走
+      if (window.console) console.error(e);
+      if (!again) return play(s, true);
+      box.innerHTML = '<p class="say bad">這一關打不開。請按「下一關」，先往下玩。</p>';
+      S.skip[s.id] = 1; bars();
+    }
+    save();
+  }
+
+  /* ───── 封面 ───── */
+  function start() {
+    var h = '', i, u = location.href.split(/[?#]/)[0], qr = '';
+    document.body.className = (TEACHER ? 'tea' : 'kid') + ' cover';
+    if (TEACHER) {
+      if (location.protocol === 'https:' && window.top === window.self) try { qr = QR.svg(u, 300); } catch (e) {}
+      h = '<h1>攤平，再摺回去</h1><p class="big">' + (qr ? '掃 QR Code，選自己的代號，一關一關往下玩。' : '用自己的 iPad 打開網頁，選自己的代號，一關一關往下玩。') + '</p>' + (qr ? '<div class="qr">' + qr + '</div><p class="url">' + esc(u) + '</p>' : '') +
+        '<p><button type="button" class="btn next ready" data-do="tstart">帶全班看第一關</button></p><p class="tip">老師的畫面每一關都打得開，標題旁邊是簡案的時間。<button type="button" class="link" data-do="kid">看孩子的畫面</button></p>';
+    } else {
+      for (i = 1; i <= (more ? 40 : 12); i++) h += '<button type="button" class="code" data-me="' + i + '">' + i + '</button>';
+      h = '<h1>攤平，再摺回去</h1><p class="big">剪開盒子、切開柳丁，一共 ' + STAGES.length + ' 關。選你的代號，開始闖關。</p><div class="codes" role="group" aria-label="選代號">' + h + '</div>' + '<p>' + (more ? '' : '<button type="button" class="link" data-do="more">沒有我的號碼</button>') + '<button type="button" class="link" data-do="tea">老師的畫面</button></p>';
+    }
+    $('#app').innerHTML = '<main class="cv"><div class="cvl">' + h + '</div><div class="cvr"><div class="stage bare" id="cvs"></div></div></main>';
+    cover();
+  }
+  function cover() { // 封面的形體自己攤開、摺回去
+    var L = [Geo.solid('p', 5), Geo.solid('c', 0), Geo.cellNet(Geo.NETS11[7]), Geo.solid('c', 4), Geo.solid('p', 0)], P = [0, 2, 3, 1, 0], k = 0, dead = false, F, t;
+    F = FoldView($('#cvs'), { label: '展開圖摺成立體形體' });
+    open = [function () { dead = true; clearTimeout(t); F.free(); }];
+    function one() {
+      if (dead) return;
+      F.show(L[k], { stand: STAND[P[k]] });
+      if (calm) { F.set(0.55); return; }
+      t = setTimeout(function () {
+        F.to(1, 2400, function () { t = setTimeout(function () { if (dead) return; F.to(0, 1800, function () { k = (k + 1) % L.length; t = setTimeout(one, 700); }); }, 1500); });
+      }, 900);
+    }
+    one();
+  }
+
+  /* ───── 小視窗 ───── */
+  function pop(h) { var p = $('#pop'); if (p) p.innerHTML = h ? '<div class="pop"><div class="card" role="dialog" aria-modal="true">' + h + '</div></div>' : ''; }
+  var DO = {
+    more: function () { more = true; start(); },
+    tstart: function () { S.at = STAGES[0].id; save(); route(); },
+    tea: function () { role(true); }, kid: function () { role(false); },
+    unpop: function () { pop(''); },
+    askskip: function () { pop('<h2>先跳過這一關嗎？</h2><p>等一下還可以回來玩。</p><p class="two"><button type="button" class="btn ghost" data-do="unpop">回去玩</button><button type="button" class="btn" data-do="skip">跳過</button></p>'); },
+    skip: function () { var i = idx(S.at); S.skip[S.at] = 1; save(); go(i + 1); },
+    askwipe: function () {
+      if (TEACHER) return pop('<h2>老師的畫面</h2><p>每一關都打得開。要重新示範，就把老師畫面的紀錄清掉，孩子的 iPad 不受影響。</p><p class="two"><button type="button" class="btn ghost" data-do="unpop">回去</button><button type="button" class="btn" data-do="wipe">清掉，回封面</button></p>');
+      var n = Object.keys(S.done).length;
+      pop('<h2>換下一位同學用嗎？</h2><p><b>' + esc(S.me) + ' 號</b>' + (n ? '過了 ' + n + ' 關。清掉以後，這些紀錄就找不回來了。' : '還沒有過關的紀錄。') + '</p>' + (n && !S.out ? '<p class="warn">還沒有輸出成果圖。</p>' : '') +
+        '<p class="two"><button type="button" class="btn ghost" data-do="unpop">不要，回去</button><button type="button" class="btn danger" data-do="wipe">清掉，重新選代號</button></p>');
+    },
+    wipe: function () { S = blank(); try { localStorage.removeItem(KEY); } catch (e) {} more = false; route(); }
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-go],[data-do],[data-me]') : null;
+    if (!b || b.disabled) return;
+    if (b.getAttribute('data-go') != null) return go(parseInt(b.getAttribute('data-go'), 10));
+    if (b.getAttribute('data-me')) { S.me = b.getAttribute('data-me'); S.at = STAGES[0].id; save(); return route(); }
+    if (DO[b.getAttribute('data-do')]) DO[b.getAttribute('data-do')]();
+  });
+  return { route: route, pop: pop, DO: DO, state: function () { return S; }, go: go };
+})();
+
+/* ───── 每一關共用的小零件 ───── */
+function say(el, t, k) { el.className = 'say' + (k ? ' ' + k : ''); el.innerHTML = t; }
+/** 左邊立體圖、右邊操作。 */
+function layout(left, right) { return '<div class="act"><div class="L">' + left + '</div><div class="R">' + right + '</div></div>'; }
+var SLIDE = '<label class="sl fold"><span>攤平</span><input type="range" min="0" max="100" value="0" aria-label="摺起來的程度"><span>摺起來</span></label>';
+/** 一題選擇題：答錯給提示、可以再選。q={q, o:[…], a, hint:{選項:提示}|字串, ok}；key 記在 c.s 裡。 */
+function ask(c, box, key, q, right) {
+  box.innerHTML = '<p class="q">' + q.q + '</p><div class="opts n' + q.o.length + '">' + q.o.map(function (o) { return '<button type="button" class="opt">' + o + '</button>'; }).join('') + '</div>';
+  var bs = $$('.opt', box), out = q.say;
+  function lock() { bs.forEach(function (b) { b.disabled = true; if (b.textContent === q.a) b.className = 'opt yes'; }); }
+  if (c.s[key]) { lock(); return; }
+  bs.forEach(function (b) {
+    b.onclick = function () {
+      if (b.textContent === q.a) { c.s[key] = 1; c.save(); lock(); if (q.ok) say(out, q.ok, 'good'); right(); return; }
+      b.disabled = true; b.className = 'opt no'; c.miss();
+      say(out, typeof q.hint === 'string' ? q.hint : (q.hint[b.textContent] || q.hint._), 'bad');
+      if (q.wrong) q.wrong();
+    };
+  });
+}
+/** 接上「攤平—摺起來」的滑桿。 */
+function wire(c, F) { var r = c.$('.fold input'); r.oninput = function () { F.to(r.value / 100, 0); }; F.onSet = function (f) { r.value = Math.round(f * 100); }; return r; }
+function cells(list, cls) { // 小小的展開圖
+  var xs = list.map(function (p) { return p[0]; }), ys = list.map(function (p) { return p[1]; }), x = Math.min.apply(0, xs), y = Math.min.apply(0, ys), w = Math.max.apply(0, xs) - x + 1, h = Math.max.apply(0, ys) - y + 1;
+  return '<svg class="cells ' + (cls || '') + '" viewBox="-0.06 -0.06 ' + (w + 0.12) + ' ' + (h + 0.12) + '" aria-hidden="true">' + list.map(function (p) { return '<rect x="' + (p[0] - x) + '" y="' + (p[1] - y) + '" width="1" height="1"/>'; }).join('') + '</svg>';
+}
+
+/* ========== 十關，順序照代課簡案 ========== */
+(function () {
+  var PAPER = '<b class="paper">先寫練習單第二題</b>，再進下一關。';
+
+  /* ───── 第一關：剪開盒子（0–3 分） ───── */
+  STAGES.push({ id: 'cut', tab: '剪盒子', title: '第一關：剪開盒子', time: '第 0–3 分', ask: '沿著邊剪開、攤平，會是幾個圖形連在一起？要剪幾條邊？',
+    lead: '點盒子的邊，把它剪開。六個面都要連在一起。',
+    open: function (c) {
+      var SIZE = [2.6, 1.7, 1.2], ALL = [[0, 2], [0, 3], [0, 4], [0, 5], [1, 3]], s = c.s, F, r, polys = Geo.boxFaces(SIZE[0], SIZE[1], SIZE[2]), seg = [], out, hot = -1;
+      if (!s.cut) s.cut = [];
+      c.el.innerHTML = layout('<div class="stage" id="st"></div>' + SLIDE, '<p class="cnt">剪開了 <b id="n">0</b> 條邊</p><div class="say" aria-live="polite"></div><div class="row" id="tools"><button type="button" class="btn ghost" id="help">幫我剪一條</button><button type="button" class="btn ghost" id="redo">重新剪</button></div><div id="q"></div>');
+      out = c.$('.say');
+      F = FoldView(c.$('#st'), { stand: STAND[3], label: '長方體盒子，點邊可以剪開，拖著可以轉' });
+      c.free(F.free);
+      r = wire(c, F);
+      function name(k) { return Geo.BOXE[k].map(function (i) { return Geo.BOXN[i] + '面'; }).join('和') + '中間的邊'; }
+      function rest(k) { return Geo.BOXE.filter(function (_, i) { return i !== k && s.cut.indexOf(i) < 0; }); }
+      F.over = function (g, B) { // 十二條邊，看不到的畫虛線
+        if (s.cut.length === 7) { seg = []; return; }
+        seg = Geo.BOXE.map(function (e, k) {
+          var p = Geo.edgeOf(polys, e[0], e[1]).map(function (x) { return B.s(B.v(x)); }), on = s.cut.indexOf(k) >= 0, see = e.some(function (i) { var v = polys[i].map(B.v); return Geo.dot(Geo.normal(v), Geo.sub([0, 0, B.D], Geo.mid(v))) > 0; });
+          g.beginPath(); g.moveTo(p[0][0], p[0][1]); g.lineTo(p[1][0], p[1][1]);
+          g.setLineDash(see || on ? [] : [B.S * 0.09, B.S * 0.08]);
+          g.globalAlpha = see || on ? 1 : 0.45;
+          if (on) { g.strokeStyle = '#fff'; g.lineWidth = B.S * 0.15; g.stroke(); }
+          g.strokeStyle = on ? '#e8590c' : COL.ink; g.lineWidth = B.S * (on ? 0.09 : 0.055); g.stroke();
+          return { p: p, see: see };
+        });
+        g.setLineDash([]); g.globalAlpha = 1;
+      };
+      F.onTap = function (x, y) {
+        var best = -1, d = 30; // 離手指最近的邊，看得到的優先
+        seg.forEach(function (e, k) { var q = far(e.p, x, y) + (e.see ? 0 : 9); if (q < d) { d = q; best = k; } });
+        if (best >= 0) snip(best);
+        return true;
+      };
+      function far(p, x, y) { // 手指到這條邊的距離，靠近頂點的兩端不算
+        var dx = p[1][0] - p[0][0], dy = p[1][1] - p[0][1], t = Math.max(0.12, Math.min(0.88, ((x - p[0][0]) * dx + (y - p[0][1]) * dy) / (dx * dx + dy * dy || 1)));
+        return Math.sqrt(Math.pow(x - p[0][0] - dx * t, 2) + Math.pow(y - p[0][1] - dy * t, 2));
+      }
+      function snip(k) {
+        var at = s.cut.indexOf(k);
+        if (at >= 0) { s.cut.splice(at, 1); say(out, '黏回去了：' + name(k) + '。'); }
+        else if (!Geo.connected(rest(k))) say(out, '這條先留著。再剪下去，會有面掉下來。', 'bad');
+        else { s.cut.push(k); if (s.cut.length < 7) say(out, '剪開了' + name(k) + '。還攤不平，再剪。'); else { flat(true); } }
+        c.save(); paint();
+      }
+      function flat(move) {
+        var net = Geo.boxNet(SIZE[0], SIZE[1], SIZE[2], Geo.BOXE.filter(function (_, i) { return s.cut.indexOf(i) < 0; }));
+        F.show(net, { labels: net.faces.map(function (f) { return Geo.BOXN[f.id]; }), f: move ? 1 : 0 });
+        if (move) F.to(0, 1800);
+        say(out, '攤平了！剪開 7 條邊，留下 5 條邊相連。', 'good');
+        ask(c, c.$('#q'), 'q', { q: '攤平以後，一共有幾個圖形連在一起？', o: ['5 個', '6 個', '7 個', '8 個'], a: '6 個', say: out, hint: '一個一個數。盒子有上、下、前、後、左、右。', ok: '對，6 個圖形。盒子有 6 個面，剪開 7 條邊，留下 5 條相連。' }, function () { c.pass(); });
+      }
+      function paint() {
+        var ok = s.cut.length === 7;
+        c.$('#n').textContent = s.cut.length;
+        r.disabled = !ok; c.$('#help').disabled = ok; c.$('.fold').style.visibility = ok ? '' : 'hidden';
+        c.$('#tools').className = 'row' + (ok ? ' slim' : ''); c.$('#help').style.display = ok ? 'none' : '';
+        F.B.draw();
+      }
+      c.$('#help').onclick = function () { var ok = []; Geo.BOXE.forEach(function (_, k) { if (s.cut.indexOf(k) < 0 && Geo.connected(rest(k))) ok.push(k); }); if (ok.length) snip(mix(ok)[0]); };
+      c.$('#redo').onclick = function () { c.again(); };
+      if (s.cut.length === 7) flat(false);
+      else { var box = Geo.boxNet(SIZE[0], SIZE[1], SIZE[2], ALL); F.show(box, { labels: box.faces.map(function (f) { return Geo.BOXN[f.id]; }), f: 1 }); say(out, '想想看：要剪幾條邊，盒子才能攤平？'); }
+      if (s.q) say(out, '6 個圖形連在一起。剪開 7 條邊，留下 5 條相連。', 'good');
+      paint();
+    } });
+
+  /* ───── 第二關：摺得成嗎（3–7 分） ───── */
+  var GOOD = [2, 7, 10, 8, 4, 5, 0, 1, 3, 6, 9], WRONG = [0, 1, 2, 3], KIND = [1, 0, 1]; // 三張依序：摺得成、摺不成、摺得成
+  STAGES.push({ id: 'can', tab: '摺摺看', title: '第二關：摺得成正方體嗎？', time: '第 3–7 分', ask: '先比○或╳，再看它摺起來。摺不成的，是哪裡出了問題？',
+    lead: '先在心裡摺摺看，選○或╳，再看它真的摺起來。答對三張就過關。',
+    open: function (c) {
+      var s = c.s, F, r, out, id = 0;
+      if (!s.n) { s.i = 0; s.n = c.done() ? [Math.floor(Math.random() * 11), Math.floor(Math.random() * 4)] : [0, 0]; s.a = ''; }
+      c.el.innerHTML = layout('<div class="stage" id="st"></div>' + SLIDE, '<div class="pics" id="pics"></div><div class="opts n2"><button type="button" class="opt ox" data-a="1"><i>○</i>摺得成</button><button type="button" class="opt ox" data-a="0"><i>╳</i>摺不成</button></div><div class="say" aria-live="polite"></div><p><button type="button" class="btn" id="nx" hidden></button></p>');
+      out = c.$('.say');
+      F = FoldView(c.$('#st'), { stand: STAND[3], label: '六個正方形連在一起的圖形' });
+      c.free(function () { id++; F.free(); });
+      r = wire(c, F);
+      function kind(i) { return KIND[i % 3]; }
+      function pic(i) { // 前兩個正確的固定不變，全班看到的一樣；答錯才換一張
+        var good = kind(i), k = s.n[good ? 0 : 1] || 0;
+        return good ? Geo.NETS11[GOOD[(k + (i % 3 === 2 ? 1 : 0)) % GOOD.length]] : Geo.BAD[WRONG[k % WRONG.length]];
+      }
+      function why(ok) { return ok ? '六個面剛好圍成正方體。' : '紅色的兩面疊在一起，另一邊就缺了一面。'; }
+      function view(p) { // 轉到看得見缺口的方向
+        var net = Geo.cellNet(p), ms = Geo.pose(net, 1), have = {}, gap, best = null, v = STAND[3], i, k, y, q;
+        net.faces.forEach(function (f, i) { have[Geo.rot(ms[i], [0, 0, 1]).map(function (t) { return Math.round(t) + 0; }).join()] = 1; });
+        gap = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].filter(function (n) { return !have[n.join()]; });
+        if (!gap.length) return v;
+        [-1.12, 1.99].forEach(function (x) { for (k = -1; k < 3; k++) { y = 0.55 + k * Math.PI / 2; q = spin(gap[0], x, 0, y)[2] - Math.abs(y) * 0.05; if (best == null || q > best) { best = q; v = [x, 0, y]; } } });
+        return v;
+      }
+      function red(p) { Geo.checkCells(p).dup.forEach(function (i) { F.color(i, COL.bad); }); }
+      function paint() {
+        c.$('#pics').innerHTML = [0, 1, 2].map(function (i) { return '<span class="' + (i < s.i ? 'ok' : (i === s.i ? 'now' : '')) + '">' + (i < s.i ? CHECK : i + 1) + '</span>'; }).join('') + '<em>答對 ' + Math.min(3, s.i) + ' 張，共 3 張</em>';
+      }
+      function next() {
+        var p = pic(s.i), ok = kind(s.i) === 1;
+        id++; F.show(Geo.cellNet(p), { stand: view(p) });
+        r.disabled = !s.a; c.$('#nx').hidden = !s.a;
+        c.$$('.ox').forEach(function (b) { b.disabled = !!s.a; b.className = 'opt ox' + (s.a && (b.getAttribute('data-a') === '1') === ok ? ' yes' : ''); });
+        paint();
+        if (s.a) { red(p); F.set(1); after(ok); } else say(out, '摺起來會不會有面疊在一起？');
+      }
+      function after(ok) { // 摺完才說結果
+        var hit = s.a === 'y', last = hit && s.i === 2, nx = c.$('#nx');
+        say(out, (hit ? '答對了！' : '再想想。') + why(ok) + (last ? '<br>有 6 個正方形，不一定摺得成。' : ''), hit ? 'good' : 'bad');
+        r.disabled = false; nx.hidden = false;
+        nx.className = 'btn' + (last ? ' ghost' : ''); nx.textContent = last ? '再玩一次' : (hit ? '下一張' : '換一張再試');
+        if (last) { s.fin = 1; c.save(); c.pass(); c.$('#pics').innerHTML = [0, 1, 2].map(function () { return '<span class="ok">' + CHECK + '</span>'; }).join('') + '<em>三張都答對了</em>'; }
+      }
+      c.$$('.ox').forEach(function (b) {
+        b.onclick = function () {
+          if (s.a) return;
+          var p = pic(s.i), ok = kind(s.i) === 1, my = ++id;
+          s.a = (b.getAttribute('data-a') === '1') === ok ? 'y' : 'n';
+          if (s.a === 'n') c.miss();
+          c.save();
+          c.$$('.ox').forEach(function (x) { x.disabled = true; });
+          b.className = 'opt ox pick';
+          say(out, '摺摺看……');
+          F.to(1, 1800, function () { if (my !== id) return; red(p); c.$$('.ox').forEach(function (x) { x.className = 'opt ox' + ((x.getAttribute('data-a') === '1') === ok ? ' yes' : (x === b ? ' no' : '')); }); after(ok); });
+        };
+      });
+      c.$('#nx').onclick = function () {
+        if (s.a === 'y' && s.i === 2) return c.again();
+        if (s.a === 'y') s.i++; else s.n[kind(s.i) ? 0 : 1] += kind(s.i) ? 2 : 1;
+        s.a = ''; c.save(); next();
+      };
+      next();
+    } });
+
+  /* ───── 第三關：相對的面（7–12 分） ───── */
+  STAGES.push({ id: 'opp', tab: '相對面', title: '第三關：誰和誰相對？', time: '第 7–12 分', ask: '不摺回去，怎麼知道誰和誰相對？請兩個孩子說理由。',
+    lead: '不要摺回去，點兩個你覺得會相對的面。三組都找到就過關。',
+    open: function (c) {
+      var s = c.s, SIZE = [2.6, 1.7, 1.2], HUE = ['#ffb066', '#7cc4ec', '#93d3a2'], net, order, names = [], F, r, out, sel = -1;
+      if (!s.t) { s.t = [[0, 5], [1, 5], [1, 4], [0, 2], [1, 3]]; s.ok = []; s.bad = 0; }
+      net = Geo.boxNet(SIZE[0], SIZE[1], SIZE[2], s.t);
+      net.faces.forEach(function (f) { f.kind = 'base'; });
+      var ms = Geo.pose(net, 0), at = net.faces.map(function (f, i) { return Geo.app(ms[i], Geo.mid(f.poly)); });
+      order = at.map(function (_, i) { return i; }).sort(function (a, b) { return Math.abs(at[a][1] - at[b][1]) > 0.01 ? at[b][1] - at[a][1] : at[a][0] - at[b][0]; });
+      order.forEach(function (i, k) { names[i] = '甲乙丙丁戊己'.charAt(k); });
+      c.el.innerHTML = layout('<div class="stage" id="st"></div>' + SLIDE, '<div class="faces" role="group" aria-label="選面">' + order.map(function (i) { return '<button type="button" class="opt" data-i="' + i + '">' + names[i] + '</button>'; }).join('') + '</div><div class="say" aria-live="polite"></div><ul class="pairs" id="pairs"></ul><p><button type="button" class="btn ghost" id="re" hidden>換一題再練</button></p>');
+      out = c.$('.say');
+      F = FoldView(c.$('#st'), { stand: STAND[3], label: '長方體的展開圖，寫著甲到己，點面可以選' });
+      c.free(F.free);
+      r = wire(c, F);
+      F.show(net, { labels: names, colors: names.map(function () { return '#fff3d6'; }) });
+      function btn(i) { return c.$('[data-i="' + i + '"]'); }
+      function used(i) { return s.ok.some(function (p) { return p.indexOf(i) >= 0; }); }
+      function opp(a, b) { return net.faces[a].id >> 1 === net.faces[b].id >> 1; }
+      function paint() {
+        s.ok.forEach(function (p, k) { p.forEach(function (i) { F.color(i, HUE[k]); var b = btn(i); b.disabled = true; b.className = 'opt h' + k; }); });
+        c.$('#pairs').innerHTML = s.ok.map(function (p, k) { return '<li class="h' + k + '"><b>' + names[p[0]] + '</b>和<b>' + names[p[1]] + '</b>相對</li>'; }).join('');
+        r.disabled = s.ok.length < 3; c.$('.fold').style.visibility = r.disabled ? 'hidden' : '';
+        c.$('#re').hidden = s.ok.length < 3;
+      }
+      function win(move) {
+        if (move) F.to(1, 2200);
+        say(out, '三組都對！排成一直線時，中間隔一個面的兩面相對。相對的面一樣大。<br>' + PAPER, 'good');
+        c.pass();
+      }
+      F.onFace = tap;
+      function tap(i) {
+        var a = sel;
+        if (used(i) || s.ok.length === 3) return;
+        if (a < 0) { sel = i; btn(i).className = 'opt pick'; F.color(i, '#ffffff'); return say(out, '選了「' + names[i] + '」。誰和「' + names[i] + '」相對？'); }
+        sel = -1; btn(a).className = 'opt'; F.color(a, '#fff3d6');
+        if (a === i) return say(out, '取消了。再點一個面。');
+        if (opp(a, i)) { s.ok.push([a, i]); c.save(); paint(); if (s.ok.length === 3) win(true); else say(out, '對，「' + names[a] + '」和「' + names[i] + '」相對。還有 ' + (3 - s.ok.length) + ' 組。', 'good'); return; }
+        s.bad++; c.miss();
+        say(out, '「' + names[a] + '」和「' + names[i] + '」摺起來會碰在一起，是相鄰的面。' + (s.bad > 1 ? '先找排成一直線的面，中間隔一個面的兩面相對。' : '再找找看。'), 'bad');
+      }
+      c.$$('[data-i]').forEach(function (b) { b.onclick = function () { tap(parseInt(b.getAttribute('data-i'), 10)); }; });
+      c.$('#re').onclick = function () { s.t = Geo.randomTree(); s.ok = []; s.bad = 0; c.save(); App.route(); };
+      paint();
+      if (s.ok.length === 3) win(false); else say(out, '先點一個面。');
+    } });
+
+  /* ───── 第四關：展開工廠（12–18 分） ───── */
+  var SOLID = [['三角柱', 'p', 3, 2, '三角形', 3, '長方形', 0], ['四角錐', 'c', 4, 1, '四邊形', 4, '三角形', 1], ['圓柱', 'p', 0, 2, '圓形', 1, '長方形', 0], ['圓錐', 'c', 0, 1, '圓形', 1, '扇形', 2]];
+  STAGES.push({ id: 'make', tab: '展開工廠', title: '第四關：形體展開工廠', time: '第 12–18 分', ask: '底面有幾個？側面攤開是什麼形狀？先說，再攤平檢查。',
+    lead: '先想底面有幾個、側面攤開是什麼形狀，再看它攤平。用手指拖著轉，可以看底下。',
+    open: function (c) {
+      var s = c.s, F, r, out;
+      if (!s.i) s.i = 0;
+      c.el.innerHTML = layout('<div class="stage" id="st"></div>' + SLIDE, '<div class="qs"><div id="q1"></div><div id="q2"></div></div><div class="say" aria-live="polite"></div><p><button type="button" class="btn" id="nx" hidden>下一個形體</button></p><table class="tb"><tr><th>形體</th><th><i class="chip base"></i>底面</th><th><i class="chip side"></i>側面攤開</th></tr>' + SOLID.map(function (x) { return '<tr><td>' + x[0] + '</td><td></td><td></td></tr>'; }).join('') + '</table>');
+      out = c.$('.say');
+      F = FoldView(c.$('#st'), { label: '立體形體，可以拖著轉' });
+      c.free(F.free);
+      r = wire(c, F);
+      function table() { c.$$('.tb tr').forEach(function (t, k) { if (!k) return; var x = SOLID[k - 1], ok = k - 1 < s.i || (k - 1 === s.i && s.b && s.f), d = t.children; d[1].textContent = ok ? x[3] + ' 個' + x[4] : ''; d[2].textContent = ok ? x[5] + ' 個' + x[6] : ''; t.className = ok ? 'ok' : (k - 1 === s.i ? 'now' : ''); }); }
+      function told(x) { return x[3] + ' 個' + x[4] + '底面，' + x[5] + ' 個' + x[6] + '側面。' + (x[2] ? '底面有 ' + x[2] + ' 條邊，就有 ' + x[2] + ' 個側面。' : (x[1] === 'p' ? '彎彎的側面攤開，是一整片長方形。' : '底下是彎的，所以是扇形，不是三角形。')); }
+      function check(move) {
+        var x = SOLID[s.i];
+        table();
+        if (!s.b || !s.f) return;
+        c.$('.qs').hidden = true; // 答案已經寫進表格
+        if (move) F.to(0, 1700);
+        r.disabled = false;
+        say(out, '對！' + x[0] + '有 ' + told(x), 'good');
+        if (s.i === 3) { s.fin = 1; c.save(); c.$('#nx').textContent = '再玩一次'; c.$('#nx').className = 'btn ghost'; c.pass(); }
+        c.$('#nx').hidden = false;
+      }
+      function load() {
+        var x = SOLID[s.i], both = s.b && s.f;
+        F.show(Geo.solid(x[1], x[2]), { f: both ? 0 : 1, stand: STAND[x[7]] });
+        c.$('#nx').hidden = true; c.$('.qs').hidden = !!both;
+        r.disabled = !both && !s.try;
+        say(out, '先猜，再看它攤平。');
+        ask(c, c.$('#q1'), 'b', { q: x[0] + '的底面有幾個？', o: ['1 個', '2 個'], a: x[3] + ' 個', say: out, hint: x[1] === 'p' ? '柱體上面和下面一樣，兩個都是底面。' : '錐體有一個尖尖的頂點，只有一面是底面。轉過來看看。', ok: '對，底面有 ' + x[3] + ' 個。' }, function () { check(true); });
+        ask(c, c.$('#q2'), 'f', { q: '側面攤開是什麼形狀？', o: ['長方形', '三角形', '扇形'], a: x[6], say: out, wrong: function () { s.try = 1; r.disabled = false; }, hint: '不是喔。拉下面的滑桿，把它攤平看看藍色的地方。', ok: '對，側面攤開是' + x[6] + '。' }, function () { check(true); });
+        table(); check(false);
+      }
+      c.$('#nx').onclick = function () { if (s.i === 3) return c.again(); s.i++; s.b = s.f = s.try = 0; c.save(); load(); };
+      load();
+    } });
+
+  /* ───── 第五關：圍一圈（18–21 分） ───── */
+  STAGES.push({ id: 'wrap', tab: '圍一圈', title: '第五關：圍一圈，剛剛好', time: '第 18–21 分', ask: '包裝紙的這一邊，和罐頭的哪裡一樣長？',
+    lead: '罐頭的底面一圈是 24 公分。包裝紙要多長，才能剛好圍滿？',
+    open: function (c) {
+      var s = c.s, F, r, out, run = 0;
+      if (!s.w) s.w = 16;
+      c.el.innerHTML = layout('<div class="stage" id="st"></div>' + SLIDE, '<div class="num"><button type="button" class="btn ghost" id="less" aria-label="短 1 公分">－</button><p>包裝紙的長<b><span id="w"></span> 公分</b></p><button type="button" class="btn ghost" id="more" aria-label="長 1 公分">＋</button></div><input type="range" id="len" min="12" max="33" step="1" aria-label="包裝紙的長"><p><button type="button" class="btn" id="roll">圍起來看看</button></p><div class="say" aria-live="polite"></div><div id="q"></div>');
+      out = c.$('.say');
+      F = FoldView(c.$('#st'), { stand: [0.42, Math.PI - 0.35, 0], label: '長方形的包裝紙圍成一圈' }); // 接縫轉到前面來
+      c.free(function () { run++; F.free(); });
+      r = wire(c, F);
+      function model(f) { F.show(Geo.prism(48, { a: 0.092, h: 1.6, sides: s.w * 2, bases: [-1], round: true }), { f: f || 0 }); }
+      function paint() { c.$('#w').textContent = s.w; c.$('#len').value = s.w; c.$('#less').disabled = s.hit || s.w <= 12; c.$('#more').disabled = s.hit || s.w >= 33; c.$('#len').disabled = !!s.hit; c.$('#roll').hidden = !!s.hit; }
+      function len(w) { run++; s.w = Math.max(12, Math.min(33, w)); model(0); paint(); say(out, '調好長度，再圍起來看看。'); c.save(); }
+      function question() {
+        ask(c, c.$('#q'), 'q', { q: '包裝紙的這一邊，和罐頭的哪裡一樣長？', o: ['底面的一圈', '罐頭的高', '底面的直徑'], a: '底面的一圈', say: out, hint: { '罐頭的高': '罐頭的高是長方形的另一邊。想想看，剛才紙是繞著哪裡圍的？', _: '紙是繞著底面圍一圈，不是從中間穿過去。' }, ok: '對！長方形的一邊和底面的一圈一樣長，另一邊是罐頭的高。' }, function () { c.pass(); });
+      }
+      function judge() {
+        var d = s.w - 24;
+        if (d) { c.miss(); return say(out, d < 0 ? '少了 ' + -d + ' 公分，圍不滿，留下一道縫。' : '多了 ' + d + ' 公分，紅色的地方疊在一起。', 'bad'); }
+        s.hit = 1; c.save(); paint(); say(out, '剛剛好！', 'good'); question();
+      }
+      c.$('#less').onclick = function () { len(s.w - 1); };
+      c.$('#more').onclick = function () { len(s.w + 1); };
+      c.$('#len').oninput = function () { len(parseInt(this.value, 10)); };
+      c.$('#roll').onclick = function () { var my = ++run; say(out, '圍圍看……'); F.to(0, 0); F.to(1, 1700, function () { if (my === run) judge(); }); };
+      model(s.hit ? 1 : 0); paint();
+      if (s.hit) { question(); say(out, s.q ? '長方形的一邊和底面的一圈一樣長，另一邊是罐頭的高。' : '剛剛好！', 'good'); } else say(out, '先調包裝紙的長，再圍起來。');
+    } });
+
+  /* ───── 第六關：找錯誤（21–23 分） ───── */
+  var FINE = '沒有錯，摺得成';
+  var BUGS = [
+    ['三角柱', function () { return Geo.prism(3, { a: 1.1, h: 1.6, bases: [1, 1], at: [0, 2] }); }, '兩個底面在同一邊', ['側面少一個', '底面的形狀不對', FINE], '兩個底面疊在同一端，另一端是空的。要把一個三角形移到另一邊。', 'base', 0],
+    ['圓柱', function () { return Geo.prism(48, { a: 0.092, h: 1.7, sides: 30, round: true }); }, '長方形太短', ['少一個底面', '側面應該是扇形', FINE], '長方形的一邊要和底面一圈一樣長。太短就圍不滿。', '', 0],
+    ['四角錐', function () { return Geo.pyramid(4, { a: 1.35, slant: 1.8, sides: 3 }); }, '側面少一個', ['底面多一個', '側面應該是長方形', FINE], '底面有 4 條邊，就要有 4 個三角形側面。', '', 1],
+    ['五角柱', function () { return Geo.solid('p', 5); }, FINE, ['側面少一個', '兩個底面在同一邊', '底面的形狀不對'], '2 個五邊形分在兩邊，還有 5 個長方形，剛好圍起來。', '', 0],
+    ['圓錐', function () { return Geo.cone(48, { sides: 32 }); }, '扇形的弧太短', ['少一個底面', '側面應該是長方形', FINE], '扇形的弧要和底面一圈一樣長。太短就圍不滿。', '', 2],
+    ['六角錐', function () { return Geo.solid('c', 6); }, FINE, ['底面少一個', '側面多一個', '側面應該是長方形'], '1 個六邊形底面，加上 6 個三角形側面，剛好。', '', 1]];
+  STAGES.push({ id: 'bug', tab: '找錯誤', title: '第六關：哪裡畫錯了？', time: '第 21–23 分', ask: '這張摺得成嗎？哪裡會合不起來？有的圖沒有錯。',
+    lead: '有人畫了展開圖，可是不一定摺得成。先看底面，再看側面。',
+    open: function (c) {
+      var s = c.s, q, F, r, out;
+      if (!s.k) s.k = 0;
+      q = BUGS[s.k % BUGS.length];
+      if (!s.o || s.o.length !== 4) s.o = mix([q[2]].concat(q[3]));
+      c.el.innerHTML = layout('<div class="stage" id="st"></div>' + SLIDE, '<h2>這張想摺成' + q[0] + '</h2><div id="q"></div><div class="say" aria-live="polite"></div><p><button type="button" class="btn ghost" id="nx" hidden>再練一張</button></p>');
+      out = c.$('.say');
+      F = FoldView(c.$('#st'), { stand: q[0] === '三角柱' ? [0.42, 0.5, 0] : (q[5] || q[6] === 0 && q[2] === '長方形太短' ? [0.42, Math.PI - 0.35, 0] : STAND[q[6]]), label: '要檢查的展開圖' });
+      c.free(F.free);
+      r = wire(c, F);
+      F.show(q[1]());
+      r.disabled = !s.hit;
+      say(out, '選一個原因。');
+      ask(c, c.$('#q'), 'hit', { q: '哪裡出了問題？', o: s.o, a: q[2], say: out, hint: '不是這個原因。數一數底面和側面，再看它們的位置。', ok: '找到了！' + q[4] }, function () { win(true); });
+      function win(move) {
+        if (q[5]) F.show(q[1](), { colors: q[1]().faces.map(function (f) { return f.kind === q[5] ? COL.bad : null; }) });
+        if (move) F.to(1, 1900);
+        r.disabled = false; c.$('#nx').hidden = false; c.pass();
+      }
+      if (s.hit) { win(false); say(out, q[4], 'good'); }
+      c.$('#nx').onclick = function () { s.k++; s.o = null; s.hit = 0; c.save(); App.route(); };
+    } });
+
+  /* ───── 第七關：從哪裡看都是圓嗎（23–25 分） ───── */
+  var EGGR = Math.max.apply(0, EGG.map(function (p) { return p[0]; }));
+  function egg(k) { return '<path d="M' + EGG.concat(EGG.slice().reverse().map(function (p) { return [-p[0], p[1]]; })).map(function (p) { return (p[0] * k).toFixed(1) + ' ' + (-p[1] * k).toFixed(1); }).join('L') + 'Z"/>'; }
+  var VIEWS = [['前面', [0, 0]], ['上面', [Math.PI / 2, 0]], ['側面', [0, Math.PI / 2]]];
+  STAGES.push({ id: 'look', tab: '看一看', title: '第七關：從哪裡看都是圓嗎？', time: '第 23–25 分', ask: '從前面、上面、側面看球，各是什麼形狀？雞蛋呢？',
+    lead: '按表格裡的「看」，從前面、上面和側面看球和雞蛋。',
+    open: function (c) {
+      var s = c.s, B, out, now = 'ball', ball = lathe(EGG.map(function (_, i) { var t = Math.PI * (1 - i / 48); return [Math.sin(t), Math.cos(t)]; }), 36), eg = lathe(EGG, 36);
+      if (!s.seen) s.seen = {};
+      c.el.innerHTML = layout('<div class="stage" id="st"></div><p class="cap" id="cap">球</p>', '<table class="look"><tr><th></th><th>前面</th><th>上面</th><th>側面</th></tr>' + [['ball', '球'], ['egg', '雞蛋']].map(function (o) { return '<tr><th>' + o[1] + '</th>' + VIEWS.map(function (v, k) { return '<td><button type="button" class="see" data-o="' + o[0] + '" data-v="' + k + '" aria-label="從' + v[0] + '看' + o[1] + '">看</button></td>'; }).join('') + '</tr>'; }).join('') + '</table><div class="say" aria-live="polite"></div><div id="q"></div>');
+      out = c.$('.say');
+      B = Board(c.$('#st'), { rx: 0.35, ry: 0.4, label: '球或雞蛋的立體圖，可以拖著轉', paint: function (g, B) {
+        B.D = 40; B.S = Math.min(B.w, B.h) / 2 / 1.4;
+        if (now === 'ball') blob(g, B, ball, '#6db6e0', [0, 0, 0], 1); else blob(g, B, eg, '#f3cf95', [0, 0, 0], 1.15);
+      } });
+      c.free(B.free);
+      function shape(o, k) { return o === 'ball' ? '<circle r="40"/>' : (k === 1 ? '<circle r="' + (EGGR * 40).toFixed(1) + '"/>' : egg(40)); }
+      function paint() { c.$$('.see').forEach(function (b) { var o = b.getAttribute('data-o'), k = +b.getAttribute('data-v'); if (s.seen[o + k]) b.innerHTML = '<svg viewBox="-52 -52 104 104"><g fill="#d7ecf7" stroke="#16324f" stroke-width="3">' + shape(o, k) + '</g>' + '</svg>'; }); }
+      function all() { return Object.keys(s.seen).length === 6; }
+      function question() { ask(c, c.$('#q'), 'q', { q: '哪一個從每個方向看，都是一樣大的圓？', o: ['球', '雞蛋', '兩個都是'], a: '球', say: out, hint: '看看表格。雞蛋從前面看，是圓嗎？', ok: '對！球從哪個方向看都是一樣大的圓。雞蛋換個方向，形狀就不一樣。' }, function () { c.pass(); }); }
+      c.$$('.see').forEach(function (b) {
+        b.onclick = function () {
+          var o = b.getAttribute('data-o'), k = +b.getAttribute('data-v'), v = VIEWS[k], nm = o === 'ball' ? '球' : '雞蛋', was = all();
+          if (now !== o) { now = o; B.rx = 0.35; B.ry = 0.4; B.ox = B.oy = 0; }
+          B.turn(v[1][0], v[1][1], 700);
+          c.$('#cap').textContent = '從' + v[0] + '看' + nm;
+          s.seen[o + k] = 1; c.save(); paint();
+          say(out, '從' + v[0] + '看' + nm + '，是' + (o === 'ball' || k === 1 ? '圓形' : '蛋形') + '。');
+          if (all() && !was) question();
+        };
+      });
+      paint();
+      if (all()) { question(); say(out, s.q ? '球從哪個方向看都是一樣大的圓。' : '六格都看過了。', s.q ? 'good' : ''); } else say(out, '六格都看過，會出現一題。');
+    } });
+
+  /* ───── 第八關：切柳丁（25–30 分） ───── */
+  STAGES.push({ id: 'orange', tab: '切柳丁', title: '第八關：切柳丁', time: '第 25–30 分', ask: '先猜：怎麼切，切開的圓最大？斜斜的切，還是圓嗎？',
+    lead: '把柳丁想成一個球。先猜，再動手切，找出最大的圓。',
+    open: function (c) {
+      var s = c.s, B, out, best = s.best || 0;
+      if (s.d == null) { s.d = 7; s.a = 0; }
+      c.el.innerHTML = layout('<div class="stage mid" id="st"></div><label class="sl" id="s1"><span>靠下面</span><input type="range" min="-9" max="9" step="1" aria-label="下刀的位置"><span>靠上面</span></label><label class="sl" id="s2"><span>平平切</span><input type="range" min="0" max="50" step="1" aria-label="斜斜切的角度"><span>斜斜切</span></label>',
+        '<div id="q0"></div><div class="slice" id="sl"><svg viewBox="-52 -52 104 104" role="img" aria-label="正對著切面看"></svg><p>正對著切面看<br><span id="ds"></span></p></div><p><button type="button" class="btn" id="ck">這是最大的圓嗎？</button></p><div class="say" aria-live="polite"></div><div id="q"></div>');
+      out = c.$('.say');
+      var pos = c.$('#s1 input'), tilt = c.$('#s2 input');
+      B = Board(c.$('#st'), { rx: 0.55, ry: 0.2, label: '柳丁的立體圖，可以拖著轉', paint: function (g, B) { orange(g, B, s.d / 10, s.a, !!s.g); } });
+      c.free(B.free);
+      function paint() {
+        var r = Geo.cutRadius(s.d / 10);
+        c.$('#s1').style.visibility = s.g ? '' : 'hidden'; c.$('#s2').style.visibility = s.big ? '' : 'hidden';
+        c.$('#sl').hidden = !s.g; c.$('#ck').hidden = !s.g || !!s.big; c.$('#q0').hidden = !!s.g;
+        pos.value = s.d; tilt.value = s.a;
+        c.$('#sl svg').innerHTML = (best > r + 0.001 ? '<circle r="' + 48 * best + '" fill="none" stroke="#6b7c88" stroke-width="1.4" stroke-dasharray="4 3"/>' : '') + '<circle r="' + 48 * r + '" fill="#ffb84a" stroke="#16324f" stroke-width="1.6"/>';
+        c.$('#ds').textContent = best > r + 0.001 ? '虛線是切過最大的' : '';
+        B.draw();
+      }
+      function shape() {
+        if (s.a < 25 && !s.q) return;
+        ask(c, c.$('#q'), 'q', { q: '斜斜的切，切面是什麼形狀？', o: ['圓形', '橢圓形'], a: '圓形', say: out, hint: '柳丁斜斜的看，會覺得扁扁的。看右邊正對著切面的圖。', ok: '對！球不管怎麼切，切面都是圓形。通過球心切，圓最大。' }, function () { c.pass(); });
+      }
+      c.$('#q0').innerHTML = '<p class="q">你猜哪一刀會切出最大的圓？</p><div class="opts n1">' + ['切過球的正中心', '切在靠邊的地方', '每一刀都一樣大'].map(function (t, i) { return '<button type="button" class="opt" data-g="' + (i + 1) + '">' + t + '</button>'; }).join('') + '</div>';
+      c.$$('[data-g]').forEach(function (b) { b.onclick = function () { s.g = +b.getAttribute('data-g'); best = s.best = Geo.cutRadius(s.d / 10); c.save(); paint(); say(out, '猜好了，切開看看。拉左邊的滑桿換下刀的位置，找出最大的圓。'); }; });
+      pos.oninput = function () { s.d = Math.round(+pos.value); best = s.best = Math.max(best, Geo.cutRadius(s.d / 10)); c.save(); paint(); if (!s.big) say(out, '切面變了。覺得是最大的，就按「這是最大的圓嗎？」'); };
+      tilt.oninput = function () { s.a = Math.round(+tilt.value); c.save(); paint(); if (!s.q) { if (!$('.opt', c.$('#q'))) shape(); } };
+      c.$('#ck').onclick = function () {
+        if (s.d !== 0) { c.miss(); return say(out, '還切得出更大的圓。往' + (s.d > 0 ? '下面' : '上面') + '移一點，再比比看。', 'bad'); }
+        s.big = 1; c.save(); paint();
+        say(out, '找到了！通過球心切，圓最大。' + (s.g === 1 ? '你猜對了。' : '') + '再拉「斜斜切」的滑桿，看切面有沒有變形。', 'good');
+      };
+      if (!s.g) say(out, '先選一個猜法，就能切開。');
+      else if (!s.big) say(out, '拉左邊的滑桿，找出最大的圓。');
+      else { say(out, s.q ? '不管怎麼切，切面都是圓形。通過球心切，圓最大。' : '通過球心切，圓最大。拉「斜斜切」的滑桿，看切面有沒有變形。', 'good'); shape(); }
+      paint();
+    } });
+
+  /* ───── 第九關：量直徑（30–33 分） ───── */
+  STAGES.push({ id: 'ruler', tab: '量直徑', title: '第九關：量量看', time: '第 30–33 分', ask: '兩本書的距離是球的什麼？怎麼找半徑？',
+    lead: '把右邊的書移到剛好碰到球，再看尺。',
+    open: function (c) {
+      var s = c.s, X0 = 47, U = 10.5, out, drag = null, svg, t = '', i;
+      if (!s.dia) { s.dia = 12 + Math.floor(Math.random() * 6) * 2; s.p = 28; }
+      function x(p) { return X0 + p * U; }
+      for (i = 0; i <= 28; i++) t += '<path d="M' + x(i) + ' 280v' + (i % 4 ? (i % 2 ? 5 : 8) : 12) + '" stroke="#16324f"/>' + (i % 4 ? '' : '<text class="tk" data-t="' + i + '" x="' + x(i) + '" y="313" text-anchor="middle">' + i + '</text>');
+      c.el.innerHTML = layout('<div class="stage white"><svg class="rul" viewBox="0 8 400 316" role="img" aria-label="球夾在兩本書中間，下面有一把尺，單位是公分"><rect x="13" y="20" width="34" height="260" rx="3" fill="#245773"/><path d="M20 44h20M20 55h20M20 245h20" stroke="#c9e8fa" stroke-width="3"/><circle cx="' + x(s.dia / 2) + '" cy="150" r="' + s.dia * U / 2 + '" fill="#c7e9f8" stroke="#245773" stroke-width="2.5"/><g id="cs"></g><path d="M47 280H350" stroke="#16324f" stroke-width="2"/>' + t + '<text x="396" y="313" text-anchor="end">公分</text><g id="bk"><rect y="20" width="34" height="260" rx="3" fill="#ab4a19"/><path d="M7 44h20M7 55h20M7 245h20" stroke="#ffe1ad" stroke-width="3"/><rect x="-14" y="12" width="64" height="268" fill="transparent" id="hd"/></g><path id="mk" stroke="#ab4a19" stroke-width="3"/><text id="rd" fill="#ab4a19" stroke="#fff" stroke-width="6" paint-order="stroke" y="313" text-anchor="middle"></text></svg></div>' +
+        '<div class="num wide"><button type="button" class="btn ghost" id="lf" aria-label="書往左 1 公分">◀</button><input type="range" id="bp" min="0" max="28" step="1" aria-label="移動右邊的書"><button type="button" class="btn ghost" id="rt" aria-label="書往右 1 公分">▶</button></div>',
+        '<div class="say" aria-live="polite"></div><div id="q1"></div><div id="q2"></div><p><button type="button" class="btn ghost" id="re" hidden>換一顆球再練</button></p>');
+      out = c.$('.say'); svg = c.$('.rul');
+      function hit() { return s.p === s.dia; }
+      function paint() {
+        c.$('#bk').setAttribute('transform', 'translate(' + x(s.p) + ' 0)');
+        c.$('#mk').setAttribute('d', 'M' + x(s.p) + ' 278v15');
+        c.$('#rd').setAttribute('x', x(s.p)); c.$('#rd').textContent = s.p;
+        c.$$('.tk').forEach(function (e) { e.setAttribute('visibility', Math.abs(+e.getAttribute('data-t') - s.p) < 3 ? 'hidden' : 'visible'); });
+        c.$('#bp').value = s.p;
+        c.$('#lf').disabled = s.ok || hit(); c.$('#rt').disabled = s.ok || s.p >= 28; c.$('#bp').disabled = !!s.ok;
+      }
+      function move(p) {
+        if (s.ok) return;
+        s.p = Math.max(s.dia, Math.min(28, Math.round(p)));
+        if (hit()) { s.ok = 1; drag = null; say(out, '書剛好碰到球。看書的左邊對到尺上的哪裡。', 'good'); first(); } else say(out, '書和球中間還有空隙，再往左移。');
+        c.save(); paint();
+      }
+      function first() { ask(c, c.$('#q1'), 'q1', { q: '兩本書的距離，是球的什麼？', o: ['直徑', '半徑', '球心'], a: '直徑', say: out, hint: { '半徑': '半徑是從球心到球的邊，只有一半。', _: '球心是正中間的一個點，不是一段長度。' }, ok: '對，兩本書的距離就是直徑，' + s.dia + ' 公分。' }, second); if (s.q1) second(); }
+      function second() {
+        var d = s.dia, r = d / 2;
+        if (!s.o) s.o = mix([r, d, d * 2, r + 2]).map(function (n) { return n + ' 公分'; });
+        ask(c, c.$('#q2'), 'q2', { q: '這顆球的半徑是幾公分？', o: s.o, a: r + ' 公分', say: out, hint: '直徑是 ' + d + ' 公分。從球心到球的邊，是直徑的一半。', ok: '答對了！' + d + '÷2＝' + r + '，半徑是 ' + r + ' 公分。直徑是半徑的 2 倍。' }, function () { mark(); c.pass(); });
+        if (s.q2) mark();
+      }
+      function mark() { // 在球上標出球心、半徑、直徑
+        var d = s.dia, X = x(d / 2), R = d * U / 2, e = R * 0.7071;
+        c.$('#cs').innerHTML = '<path d="M' + (X - R) + ' 150h' + 2 * R + '" stroke="#245773" stroke-width="4"/><path d="M' + X + ' 150l' + e + ' ' + -e + '" stroke="#b9500a" stroke-width="4"/><circle cx="' + X + '" cy="150" r="5.5" fill="#1d7047"/>' +
+          '<g class="lb"><text x="' + X + '" y="174" text-anchor="middle" fill="#1d7047">球心</text>' + '<text x="' + (X - R + 8) + '" y="142" fill="#245773">直徑</text><text x="' + (X + e * 0.72 + 6) + '" y="' + (150 - e * 0.72 - 12) + '" text-anchor="end" fill="#b9500a">半徑</text></g>';
+        c.$('#re').hidden = false;
+      }
+      function lx(e) { var b = svg.getBoundingClientRect(), k = Math.min(b.width / 400, b.height / 316) || 1; return (e.clientX - b.left - (b.width - 400 * k) / 2) / k; } // 圖放在正中間，兩邊可能有空白
+      var h = c.$('#hd');
+      h.addEventListener('pointerdown', function (e) { if (s.ok) return; drag = lx(e) - x(s.p); try { h.setPointerCapture(e.pointerId); } catch (z) {} });
+      h.addEventListener('pointermove', function (e) { if (drag != null && !s.ok) { var p = Math.round((lx(e) - drag - X0) / U); if (p !== s.p) move(p); } });
+      ['pointerup', 'pointercancel'].forEach(function (n) { h.addEventListener(n, function () { drag = null; }); });
+      c.$('#bp').oninput = function () { move(+this.value); };
+      c.$('#lf').onclick = function () { move(s.p - 1); };
+      c.$('#rt').onclick = function () { move(s.p + 1); };
+      c.$('#re').onclick = function () { c.again(); };
+      paint();
+      say(out, '用手指把右邊的書往左推，或按 ◀。');
+      if (s.ok) { first(); say(out, s.q2 ? '直徑 ' + s.dia + ' 公分，半徑 ' + s.dia / 2 + ' 公分。直徑是半徑的 2 倍。' : '書剛好碰到球。', 'good'); }
+    } });
+
+  /* ───── 第十關：成果（33–40 分） ───── */
+  STAGES.push({ id: 'end', tab: '我的成果', title: '第十關：我的成果', time: '第 33–40 分', ask: '先寫練習單第四、七、九題。對完答案，每人說一句：「我今天知道……」',
+    lead: '先寫練習單第四、七、九題。寫完，在這裡留一句話，再輸出成果圖。',
+    open: function (c) {
+      var P = null, out, t;
+      c.el.innerHTML = layout('<button type="button" class="prev" id="pv" aria-label="看大圖"><img alt="我的成果圖"></button>', '<label class="q" for="nt">我今天知道……</label><textarea id="nt" rows="3" maxlength="60" placeholder="寫一件今天學會的事"></textarea><p><button type="button" class="btn big" id="ex">輸出並分享</button></p><div class="say" aria-live="polite">圖上只有代號，沒有名字。</div><p><button type="button" class="btn ghost" id="bg">看大圖、存圖片</button></p>');
+      out = c.$('.say'); var nt = c.$('#nt');
+      nt.value = c.all.note || '';
+      function make() {
+        if (P) return P;
+        var url = Sheet.make(c.all), bin = atob(url.slice(url.indexOf(',') + 1)), a = new Uint8Array(bin.length), i, n = 'math-' + (c.me.length < 2 ? '0' : '') + (TEACHER ? 'teacher' : c.me) + '.png';
+        for (i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+        P = { url: url, name: n, blob: new Blob([a], { type: 'image/png' }), file: null };
+        try { P.file = new File([P.blob], n, { type: 'image/png' }); } catch (e) {}
+        return P;
+      }
+      function show() { try { c.$('#pv img').src = make().url; } catch (e) { say(out, '這臺裝置畫不出成果圖。請用拍照或螢幕截圖。', 'bad'); } }
+      function big() {
+        var p = make(), link = '';
+        try { link = URL.createObjectURL(p.blob); } catch (e) { link = p.url; }
+        App.pop('<h2>長按圖片，選「加入照片」或「分享」</h2><p class="two">' + (window.top === window.self ? '<a class="btn ghost" id="dl" href="' + link + '" download="' + p.name + '">下載圖片</a>' : '') + '<button type="button" class="btn" data-do="unpop">關閉</button></p><img class="bigpic" alt="我的成果圖" src="' + p.url + '">');
+        c.all.out = 1; c.save();
+      }
+      nt.oninput = function () { c.all.note = nt.value; P = null; c.save(); clearTimeout(t); t = setTimeout(show, 500); };
+      c.free(function () { clearTimeout(t); });
+      c.$('#ex').onclick = function () {
+        var p = make(), d = { files: [p.file] }, can = false;
+        try { can = !!(p.file && navigator.share && navigator.canShare && navigator.canShare(d)); } catch (e) {}
+        if (!can) return big();
+        navigator.share(d).then(function () { c.all.out = 1; c.save(); say(out, '傳出去了。老師沒收到的話，再按一次。', 'good'); }, function (e) { if (e && e.name === 'AbortError') say(out, '還沒有傳出去，可以再按一次。'); else big(); });
+      };
+      c.$('#bg').onclick = c.$('#pv').onclick = big;
+      setTimeout(function () { if (c.$('#pv')) show(); }, 60);
+      c.pass();
+    } });
+})();
+
+/* ========== 把一個孩子的成果畫成一張圖（A4 直式的比例） ========== */
+var Sheet = (function () {
+  var W = 1240, H = 1754, M = 64, g;
+  var KNOW = {
+    cut: '剪開 7 條邊，留下 5 條相連。', can: '有 6 個正方形，不一定摺得成正方體。', opp: '排成一直線時，中間隔一個面的兩面相對。', make: '底面有幾條邊，就有幾個側面。', wrap: '長方形的一邊，和底面一圈一樣長。',
+    bug: '先看底面，再看側面，找出哪裡合不起來。', look: '球從每個方向看，都是一樣大的圓。', orange: '球的切面都是圓。通過球心切，圓最大。', ruler: '直徑是半徑的 2 倍。'
+  };
+  function wrap(t, w) { // 標點不放在一行的開頭
+    var out = [], line = '';
+    String(t).split('').forEach(function (ch) {
+      if (ch === '\n') { out.push(line); line = ''; return; }
+      if (line && g.measureText(line + ch).width > w && '，。、；：？！」』）…'.indexOf(ch) < 0) { out.push(line); line = ''; }
+      line += ch;
+    });
+    out.push(line);
+    return out;
+  }
+  function txt(t, x, y, px, bold, color, align) { g.font = (bold ? '700 ' : '400 ') + px + 'px ' + FONT; g.fillStyle = color || COL.ink; g.textAlign = align || 'left'; g.fillText(t, x, y); return g.measureText(t).width; }
+  function box(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+
+  /** 每一關的小圖，有自己做的就畫自己做的。 */
+  function art(id, st) {
+    function fold(net, p, k) { return picture(355, 176, function (el) { var F = FoldView(el, { stand: k }); F.show(net, p); return F; }); }
+    var s = st[id] || {}, t, n;
+    if (id === 'cut') {
+      t = s.cut && s.cut.length === 7 ? Geo.BOXE.filter(function (_, i) { return s.cut.indexOf(i) < 0; }) : [[0, 5], [1, 5], [1, 4], [0, 2], [0, 3]];
+      n = Geo.boxNet(2.6, 1.7, 1.2, t);
+      return fold(n, { labels: n.faces.map(function (f) { return Geo.BOXN[f.id]; }) });
+    }
+    if (id === 'can') return fold(Geo.cellNet(Geo.NETS11[7]), { f: 0.5 }, STAND[3]);
+    if (id === 'opp') { n = Geo.boxNet(2.6, 1.7, 1.2, s.t || [[0, 5], [1, 5], [1, 4], [0, 2], [1, 3]]); return fold(n, { colors: n.faces.map(function (f) { return ['#ffb066', '#7cc4ec', '#93d3a2'][f.id >> 1]; }) }); }
+    if (id === 'make') return fold(Geo.solid('p', 3), { f: 0.4 }, STAND[0]);
+    if (id === 'wrap') return fold(Geo.prism(48, { a: 0.092, h: 1.6, bases: [-1], round: true }), { f: 0.85 }, [0.42, 2.6, 0]);
+    if (id === 'bug') { n = Geo.prism(3, { a: 1.1, h: 1.6, bases: [1, 1], at: [0, 2] }); return fold(n, { colors: n.faces.map(function (f) { return f.kind === 'base' ? COL.bad : null; }) }); }
+    if (id === 'orange') return picture(355, 176, function (el) { return Board(el, { rx: 0.55, ry: 0.2, paint: function (g, B) { orange(g, B, 0, 0, true); } }); });
+    return picture(355, 176, function (el) {
+      return Board(el, { paint: function (g, B) {
+        var ball = lathe(Array.apply(0, Array(25)).map(function (_, i) { var t = Math.PI * i / 24; return [Math.sin(t), Math.cos(t)]; }), 40), d = s.dia || 12;
+        B.D = 60; B.S = 62;
+        if (id === 'look') { B.cx = -80; blob(g, B, ball, '#6db6e0', [0, 0, 0], 1); B.cx = 80; blob(g, B, lathe(EGG, 40), '#f3cf95', [0, 0, 0], 1.15); return; }
+        B.S = 72; g.beginPath(); g.arc(B.w / 2, B.h / 2, 72, 0, 7); g.fillStyle = '#c7e9f8'; g.fill(); g.strokeStyle = COL.ink; g.lineWidth = 3; g.stroke();
+        g.beginPath(); g.moveTo(B.w / 2 - 72, B.h / 2); g.lineTo(B.w / 2 + 72, B.h / 2); g.lineWidth = 4; g.stroke();
+        g.beginPath(); g.arc(B.w / 2, B.h / 2, 6, 0, 7); g.fillStyle = '#1d7047'; g.fill();
+        g.font = '700 22px ' + FONT; g.textAlign = 'center'; g.fillStyle = COL.ink; g.fillText(d + ' 公分', B.w / 2, B.h / 2 - 14);
+      } });
+    });
+  }
+  function make(S) {
+    var cv = document.createElement('canvas'), d = new Date(), code = TEACHER ? '老師' : S.me + ' 號', cw = (W - M * 2 - 48) / 3, ch = 348, y0 = 224, n = 0, url;
+    cv.width = W; cv.height = H; g = cv.getContext('2d');
+    g.textBaseline = 'alphabetic';
+    g.fillStyle = '#fffdf7'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#ffc24a'; g.fillRect(0, 0, W, 196);
+    g.font = '700 46px ' + FONT;
+    var pw = g.measureText(code).width + 60;
+    box(M, 54, pw, 88, 44); g.fillStyle = COL.ink; g.fill();
+    txt(code, M + pw / 2, 114, 46, true, '#fff', 'center');
+    txt('展開圖和球　闖關成果', M + pw + 30, 96, 44, true);
+    STAGES.forEach(function (s) { if (KNOW[s.id] && S.done[s.id]) n++; });
+    txt('過了 ' + n + ' 關，共 9 關', M + pw + 30, 140, 26, false);
+    txt(d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate(), W - M, 140, 26, false, COL.ink, 'right');
+    STAGES.filter(function (s) { return KNOW[s.id]; }).forEach(function (s, i) {
+      var x = M + (i % 3) * (cw + 24), y = y0 + Math.floor(i / 3) * (ch + 22), ok = S.done[s.id], m = S.miss[s.id] || 0, line, tag, tw;
+      box(x, y, cw, ch, 18); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = '#cfd8dc'; g.lineWidth = 2; g.stroke();
+      g.save(); box(x, y, cw, 180, 18); g.clip(); g.fillStyle = ok ? '#1f5f7a' : '#dfe6ea'; g.fillRect(x, y, cw, 180);
+      if (ok) try { g.drawImage(art(s.id, S.st), x, y + 2, cw, 176); } catch (e) { if (window.console) console.error(e); }
+      g.restore();
+      txt((i + 1) + '　' + s.tab, x + 20, y + 222, 28, true);
+      tag = ok ? (m ? '多想了 ' + m + ' 次' : '一次就過關') : (S.skip[s.id] ? '先跳過' : '還沒玩');
+      g.font = '700 20px ' + FONT; tw = g.measureText(tag).width + 24;
+      box(x + cw - tw - 16, y + 196, tw, 34, 17); g.fillStyle = ok ? (m ? '#e6f2f8' : '#dcf2e2') : '#eceff1'; g.fill();
+      txt(tag, x + cw - 16 - tw / 2, y + 220, 20, true, ok ? (m ? COL.ink : '#0f5a31') : '#5b6b75', 'center');
+      if (!ok) return;
+      line = s.id === 'ruler' && S.st.ruler && S.st.ruler.dia ? '直徑 ' + S.st.ruler.dia + ' 公分，半徑 ' + S.st.ruler.dia / 2 + ' 公分。直徑是半徑的 2 倍。' : KNOW[s.id];
+      g.font = '400 24px ' + FONT;
+      wrap(line, cw - 62).slice(0, 3).forEach(function (l, k) { txt(l, x + 20, y + 268 + k * 34, 24, false); });
+    });
+    var ny = y0 + 3 * (ch + 22) + 6, nh = H - ny - 54;
+    box(M, ny, W - M * 2, nh, 18); g.fillStyle = '#fff1cc'; g.fill();
+    txt('我今天知道……', M + 30, ny + 58, 32, true);
+    g.font = '400 36px ' + FONT;
+    wrap(S.note || '', W - M * 2 - 60).slice(0, 4).forEach(function (l, k) { txt(l, M + 30, ny + 124 + k * 56, 36, false); });
+    url = cv.toDataURL('image/png');
+    cv.width = cv.height = 1; // 早一點還記憶體
+    return url;
+  }
+  return { make: make };
+})();
+
+App.route();
+</script></body></html>
