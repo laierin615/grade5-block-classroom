@@ -676,9 +676,10 @@ h1,h2,h3,p,ul,ol{margin:0}
 .ent-g th:first-child{width:122px}
 .ent-g tbody th{font-size:20px;text-align:left;padding-left:8px;height:62px}
 .ent-g tbody th .wi{width:42px;height:42px;vertical-align:-14px;margin-right:6px}
-.cv-who{display:flex;flex-wrap:wrap;margin:14px 0 6px}
-.cv-who span{width:25%;font-size:19px;line-height:1.3;color:var(--forest);font-weight:700;padding:4px 0 6px}
-.cv-who .wi{display:block;width:62px;height:62px;margin:0 auto 2px}
+.cv-who{display:flex;flex-wrap:wrap;margin:8px 0 0}
+.cv-who span{width:25%;font-size:19px;line-height:1.3;color:var(--forest);font-weight:700;padding:3px 0}
+.cv-who .wi{display:block;width:54px;height:54px;margin:0 auto}
+#cvold p{margin-top:8px}
 .sc-g span{width:52px;height:52px;padding:6px;line-height:0}
 .sc-g .wi{display:block;width:100%;height:100%;opacity:.28}
 .sc-g .part .wi{opacity:.65}
@@ -4597,7 +4598,7 @@ if (DAHAI_ROLE === 'teacher') (function () {
       coverUp();
       setHTML(q, svg);
       if (q) q.style.display = svg ? '' : 'none';
-      setHTML($('#cvwho'), codesList(X.T().stage.n || Who.N).map(function (c) { return '<span>' + Who.svg(c) + Who.n(c) + '</span>'; }).join(''));
+      setHTML($('#cvwho'), svg && !Book.key() ? '' : codesList(X.T().stage.n || Who.N).map(function (c) { return '<span>' + Who.svg(c) + Who.n(c) + '</span>'; }).join(''));
       setHTML($('#cvhow'), svg ? '掃 QR Code，選你的圖案' : '還沒有孩子的網址');
       setHTML($('#cvurl'), svg ? esc(u) + (Book.key() ? '' : '<b class="nokey">孩子的畫面還沒有課文。這是舊的網址，請改開結尾有「#k=」的老師網址。</b>') : (u ? '網址太長，畫不出 QR Code。請到選單換一個短一點的網址。' : '放上網路以後，這裡會自己出現 QR Code。也可以到選單，貼上孩子的網址。'));
       $('#cvurl').className = 'cv-url' + (svg ? '' : ' warn');
