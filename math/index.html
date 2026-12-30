@@ -94,7 +94,7 @@ input[type=range]:disabled{opacity:.35}
 .chip{display:inline-block;width:1rem;height:1rem;border:2px solid var(--ink);border-radius:.2rem;vertical-align:-.12rem;margin-right:.3rem}.chip.base{background:#ffd58a}.chip.side{background:#9bd0ee}
 .num{display:flex;align-items:center;justify-content:space-between}.num p{text-align:center;font-weight:700}.num b{display:block;font-size:1.9rem;line-height:1.15}.num .btn{min-width:3.6rem;font-size:1.4rem;padding:.3rem}
 .num.wide input{margin:0 .8rem}
-.look{width:100%;border-collapse:collapse;text-align:center}.look td,.look th{border:2px solid var(--line);padding:.25rem}.look th{font-weight:700}
+.look{table-layout:fixed;width:100%;border-collapse:collapse;text-align:center}.look td,.look th{border:2px solid var(--line);padding:.25rem}.look th{font-weight:700}
 .see{width:100%;height:4.8rem;border:0;border-radius:.5rem;background:#fff1cc;font-weight:700;font-size:1.2rem}
 .see svg{display:block;height:100%;margin:0 auto}
 .slice{display:flex;align-items:center;font-weight:700}.slice svg{width:10rem;height:10rem;flex:none;margin-right:1rem}
@@ -494,7 +494,7 @@ function FoldView(el, o) {
       r0.w.forEach(function (p) { p.forEach(function (x) { e[0] = Math.max(e[0], Math.abs(x[0])); e[1] = Math.max(e[1], Math.abs(x[1])); }); });
       fits = { w: B.w, h: B.h, flat: Math.min(B.w / 2 / e[0], B.h / 2 / e[1]) * 0.86, solid: Math.min(B.w, B.h) / 2 / box(1).r * 0.95 };
     }
-    B.D = b.r * 4.4; B.cx = B.cy = 0;
+    B.D = b.r * 10; B.cx = B.cy = 0;
     B.S = Math.exp(Math.log(fits.flat) * (1 - f) + Math.log(fits.solid) * f);
     q = b.w.map(function (p) { return p.map(B.v); });
     k = [9e9, 9e9, -9e9, -9e9];
@@ -512,19 +512,27 @@ function FoldView(el, o) {
       F[i].rim = F[c.parent].rim = h;
     });
     last = sortFaces(F, eye, b.r * 1e-4);
-    last.forEach(function (c) {
+    function side(c) { return net.round && net.faces[c.i].kind === 'side'; }
+    function same(a, c) { return side(a) && side(c) && a.front === c.front && a.top === c.top; }
+    function skin(c) {
       g.beginPath();
       c.s.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
       g.closePath();
       g.fillStyle = g.strokeStyle = c.fill;
       g.fill();
       if (net.round) { g.lineWidth = 0.8; g.stroke(); } // 蓋住細縫
+    }
+    function edge(c) {
       g.strokeStyle = COL.ink; g.lineWidth = lw; g.beginPath();
       c.s.forEach(function (p, i) { var t = c.s[(i + 1) % c.s.length]; if (c.line[i]) { g.moveTo(p[0], p[1]); g.lineTo(t[0], t[1]); } });
       if (c.rim) { g.moveTo(c.rim[0][0], c.rim[0][1]); g.lineTo(c.rim[1][0], c.rim[1][1]); }
       g.stroke();
       if (labels[c.i] && c.front) word(g, c, b.ms[c.i]);
-    });
+    }
+    for (k = 0; k < last.length; k = r0) { // 彎彎的側面一整片先塗完再描邊，邊線才不會被旁邊的小片蓋掉
+      for (r0 = k + 1; r0 < last.length && same(last[k], last[r0]); r0++);
+      last.slice(k, r0).forEach(skin); last.slice(k, r0).forEach(edge);
+    }
     if (V.over) V.over(g, B, b);
   }
   function word(g, c, m) { // 字貼在面上，跟著面一起轉
@@ -1154,7 +1162,8 @@ function cells(list, cls) { // 小小的展開圖
       }
       function red(p) { Geo.checkCells(p).dup.forEach(function (i) { F.color(i, COL.bad); }); }
       function paint() {
-        c.$('#pics').innerHTML = [0, 1, 2].map(function (i) { return '<span class="' + (i < s.i ? 'ok' : (i === s.i ? 'now' : '')) + '">' + (i < s.i ? CHECK : i + 1) + '</span>'; }).join('') + '<em>答對 ' + Math.min(3, s.i) + ' 張，共 3 張</em>';
+        var hit = s.a === 'y', n = s.i + (hit ? 1 : 0);
+        c.$('#pics').innerHTML = [0, 1, 2].map(function (i) { return '<span class="' + (i < n ? 'ok' : (i === n && !hit ? 'now' : '')) + '">' + (i < n ? CHECK : i + 1) + '</span>'; }).join('') + '<em>答對 ' + Math.min(3, n) + ' 張，共 3 張</em>';
       }
       function next() {
         var p = pic(s.i), ok = kind(s.i) === 1;
@@ -1166,6 +1175,7 @@ function cells(list, cls) { // 小小的展開圖
       }
       function after(ok) { // 摺完才說結果
         var hit = s.a === 'y', last = hit && s.i === 2, nx = c.$('#nx');
+        paint();
         say(out, (hit ? '答對了！' : '再想想。') + why(ok) + (last ? '<br>有 6 個正方形，不一定摺得成。' : ''), hit ? 'good' : 'bad');
         r.disabled = false; nx.hidden = false;
         nx.className = 'btn' + (last ? ' ghost' : ''); nx.textContent = last ? '再玩一次' : (hit ? '下一張' : '換一張再試');
@@ -1294,7 +1304,7 @@ function cells(list, cls) { // 小小的展開圖
       function paint() { c.$('#w').textContent = s.w; c.$('#len').value = s.w; c.$('#less').disabled = s.hit || s.w <= 12; c.$('#more').disabled = s.hit || s.w >= 33; c.$('#len').disabled = !!s.hit; c.$('#roll').hidden = !!s.hit; }
       function len(w) { run++; s.w = Math.max(12, Math.min(33, w)); model(0); paint(); say(out, '調好長度，再圍起來看看。'); c.save(); }
       function question() {
-        ask(c, c.$('#q'), 'q', { q: '包裝紙的這一邊，和罐頭的哪裡一樣長？', o: ['底面的一圈', '罐頭的高', '底面的直徑'], a: '底面的一圈', say: out, hint: { '罐頭的高': '罐頭的高是長方形的另一邊。想想看，剛才紙是繞著哪裡圍的？', _: '紙是繞著底面圍一圈，不是從中間穿過去。' }, ok: '對！長方形的一邊和底面的一圈一樣長，另一邊是罐頭的高。' }, function () { c.pass(); });
+        ask(c, c.$('#q'), 'q', { q: '包裝紙的長，和罐頭的哪裡一樣長？', o: ['底面的一圈', '罐頭的高', '底面的直徑'], a: '底面的一圈', say: out, hint: { '罐頭的高': '罐頭的高是長方形的另一邊。想想看，剛才紙是繞著哪裡圍的？', _: '紙是繞著底面圍一圈，不是從中間穿過去。' }, ok: '對！長方形的一邊和底面的一圈一樣長，另一邊是罐頭的高。' }, function () { c.pass(); });
       }
       function judge() {
         var d = s.w - 24;
@@ -1312,7 +1322,7 @@ function cells(list, cls) { // 小小的展開圖
   /* ───── 第六關：找錯誤（21–23 分） ───── */
   var FINE = '沒有錯，摺得成';
   var BUGS = [
-    ['三角柱', function () { return Geo.prism(3, { a: 1.1, h: 1.6, bases: [1, 1], at: [0, 2] }); }, '兩個底面在同一邊', ['側面少一個', '底面的形狀不對', FINE], '兩個底面疊在同一端，另一端是空的。要把一個三角形移到另一邊。', 'base', 0],
+    ['三角柱', function () { return Geo.prism(3, { a: 1.2, h: 0.9, bases: [1, 1], at: [0, 2] }); }, '兩個底面在同一邊', ['側面少一個', '底面的形狀不對', FINE], '兩個底面疊在同一端，另一端是空的。要把一個三角形移到另一邊。', 'base', 0],
     ['圓柱', function () { return Geo.prism(48, { a: 0.092, h: 1.7, sides: 30, round: true }); }, '長方形太短', ['少一個底面', '側面應該是扇形', FINE], '長方形的一邊要和底面一圈一樣長。太短就圍不滿。', '', 0],
     ['四角錐', function () { return Geo.pyramid(4, { a: 1.35, slant: 1.8, sides: 3 }); }, '側面少一個', ['底面多一個', '側面應該是長方形', FINE], '底面有 4 條邊，就要有 4 個三角形側面。', '', 1],
     ['五角柱', function () { return Geo.solid('p', 5); }, FINE, ['側面少一個', '兩個底面在同一邊', '底面的形狀不對'], '2 個五邊形分在兩邊，還有 5 個長方形，剛好圍起來。', '', 0],
@@ -1327,7 +1337,7 @@ function cells(list, cls) { // 小小的展開圖
       if (!s.o || s.o.length !== 4) s.o = mix([q[2]].concat(q[3]));
       c.el.innerHTML = layout('<div class="stage" id="st"></div>' + SLIDE, '<h2>這張想摺成' + q[0] + '</h2><div id="q"></div><div class="say" aria-live="polite"></div><p><button type="button" class="btn ghost" id="nx" hidden>再練一張</button></p>');
       out = c.$('.say');
-      F = FoldView(c.$('#st'), { stand: q[0] === '三角柱' ? [0.42, 0.5, 0] : (q[5] || q[6] === 0 && q[2] === '長方形太短' ? [0.42, Math.PI - 0.35, 0] : STAND[q[6]]), label: '要檢查的展開圖' });
+      F = FoldView(c.$('#st'), { stand: q[0] === '三角柱' ? [-0.95, 0.75, 0] : (q[5] || q[6] === 0 && q[2] === '長方形太短' ? [0.42, Math.PI - 0.35, 0] : STAND[q[6]]), label: '要檢查的展開圖' });
       c.free(F.free);
       r = wire(c, F);
       F.show(q[1]());
