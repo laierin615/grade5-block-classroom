@@ -608,6 +608,21 @@ h1,h2,h3,p,ul,ol{margin:0}
 .cv-r.gh .cv-url{font-size:14.5px}
 .say.one{min-height:0;padding:44px 52px;margin-top:34px}
 .say.one .what{font-size:64px}
+
+/* ───── 課文：把句子框起來 ───── */
+.bkh{margin-bottom:8px}
+.bk{border:1.5px solid var(--edge);border-radius:14px;background:#fff;padding:12px 16px 14px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bkn{font-size:15px;color:var(--ink2);font-weight:700}
+.bkt + .bkn{margin-top:14px}
+.bkt{font-size:21px;line-height:2;color:var(--ink);touch-action:pan-y}
+.ck{cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:rgba(47,107,87,.18);padding:4px 0}
+.ck.pre{background:#E3EEE8}
+.fr{background:var(--leaf);border:2px solid var(--moss);border-radius:8px;padding:3px 4px;margin:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.bkl{list-style:none;padding:0;margin-top:10px}
+.bkl li{display:flex;align-items:center;justify-content:space-between;background:var(--mist);border-radius:12px;padding:6px 8px 6px 14px;margin-bottom:6px}
+.bkl .link{flex:none;min-height:44px;padding:8px 10px;margin-left:8px}
+.cv-url .nokey{display:block;color:var(--t5);font-size:18px;line-height:1.4;margin-top:4px}
+.cv-r.gh .cv-url{max-height:none}
 </style>
 </head>
 <body>
@@ -2540,8 +2555,8 @@ var Student = (function () {
     if (w === 1) {
       n = countOf(r1.s);
       for (i = 0; i < 7; i++) if (filled(r1.e[i])) e++;
-      if (n === 7 && e >= 2) return '<p class="ok">' + ICON.check + '七件事都有分數，也寫了 ' + e + ' 件事的證據。還可以回去改。</p>';
-      return '<p>有分數 <b>' + n + '</b>／7　寫了證據 <b>' + e + '</b> 件（至少 2 件）</p>';
+      if (n === 7 && e >= 2) return '<p class="ok">' + ICON.check + '七件事都有分數，也有 ' + e + ' 件事的證據。還可以回去改。</p>';
+      return '<p>有分數 <b>' + n + '</b>／7　課文證據 <b>' + e + '</b> 件（至少 2 件）</p>';
     }
     for (i = 0; i < 7; i++) if (r1.s[i] && r2.s[i] && r1.s[i] !== r2.s[i]) n++;
     return n ? '<p>你改了 <b>' + n + '</b> 件事的分數。想一想：是什麼讓你改變？</p>' : '<p>分數都沒有改。不改也可以，說得出理由最重要。</p>';
@@ -2554,13 +2569,13 @@ var Student = (function () {
     if (w === 1) {
       h += '<p class="q">心情詞<small>可以選不只一個，也可以寫族語</small></p><div class="moods" id="moods">' + moodsHTML(i) + '</div>';
       h += '<input class="inp" type="text" data-in="moodx" maxlength="24" placeholder="自己寫心情詞" aria-label="自己寫心情詞" value="' + esc(moodParts(i).custom) + '">';
-      h += '<p class="q">課文證據<small>至少兩件事要寫</small></p>' + taHTML('data-in="evid" maxlength="120" rows="2" aria-label="課文證據"', r1.e[i], '課文寫「……」');
+      h += '<p class="q">課文證據<small>至少兩件事要有</small></p>' + Kid.evid(taHTML('data-in="evid" maxlength="120" rows="2" aria-label="課文證據"', r1.e[i], '課文寫「……」'));
     } else {
       h += '<div class="recall">' + recallHTML(i) + '</div>' + keysRefHTML();
     }
     h += '<div class="prog" id="prog">' + progHTML(w) + '</div>';
     h += '<div class="nav"><button type="button" class="btn ghost" data-act="prev"' + (i === 0 ? ' disabled' : '') + '>上一件事</button><button type="button" class="btn" data-act="next"' + (i === 6 ? ' disabled' : '') + '>下一件事</button></div>';
-    if (w === 1) h += '<p class="vhint">' + Voice.hint() + '</p>';
+    if (w === 1 && !Book.ready()) h += '<p class="vhint">' + Voice.hint() + '</p>';
     return h;
   }
   function rateHTML(w) {
@@ -2655,7 +2670,7 @@ var Student = (function () {
     if (!k.key) m.push('選鑰匙');
     if (k.ev < 0) m.push('選事件');
     if (!k.to) m.push('選分數');
-    if (!filled(k.e)) m.push('寫證據');
+    if (!filled(k.e)) m.push('找證據');
     return m;
   }
   function keyDoneHTML() {
@@ -2667,8 +2682,8 @@ var Student = (function () {
       '<li><p class="q">選一把鑰匙</p><div class="keys" id="keysel">' + keySelHTML() + '</div></li>' +
       '<li><p class="q">這把鑰匙，會影響「我」在哪個事件的心情？</p><div class="moods" id="evsel">' + evSelHTML() + '</div></li>' +
       '<li><p class="q">分數要改嗎？從幾分改成幾分？</p><div id="fromto">' + fromToHTML() + '</div></li>' +
-      '<li><p class="q">課文證據</p>' + taHTML('data-in="keyev" maxlength="120" rows="2" aria-label="課文證據"', S.rec.key.e, '課文寫「……」') + '</li></ol>' +
-      '<div id="keydone">' + keyDoneHTML() + '</div><p class="vhint">' + Voice.hint() + '</p>';
+      '<li><p class="q">課文證據</p>' + Kid.evid(taHTML('data-in="keyev" maxlength="120" rows="2" aria-label="課文證據"', S.rec.key.e, '課文寫「……」')) + '</li></ol>' +
+      '<div id="keydone">' + keyDoneHTML() + '</div>' + (Book.ready() ? '' : '<p class="vhint">' + Voice.hint() + '</p>');
   }
   function cardInner(c, k) {
     var kk = keyById(k.key);
@@ -3408,7 +3423,7 @@ var Teacher = (function () {
   };
   SLIDE.rate1 = {
     html: function () {
-      return h1('第一次評分（5分鐘）') + '<div class="two"><ol class="stp"><li>重讀課文，找出「我」當時的心情。</li><li>在自己的 iPad 上選分數和心情詞。</li><li>至少兩件事，要寫出課文證據。</li><li>七件事都要有分數。</li></ol>' +
+      return h1('第一次評分（5分鐘）') + '<div class="two"><ol class="stp"><li>重讀課文，找出「我」當時的心情。</li><li>在自己的 iPad 上選分數和心情詞。</li><li>至少兩件事，在課文上框出證據。</li><li>七件事都要有分數。</li></ol>' +
         '<div class="side"><p class="pt">心情詞庫</p><p class="words">' + MOODS.slice(0, 7).join('　') + '<br>' + MOODS.slice(7).join('　') + '</p><p class="note">可以選不只一個，也可以寫族語。</p></div></div>' +
         '<div class="live"><p class="lv-t" id="r1sum"></p><div class="dots" id="r1dots"></div></div>';
     },
@@ -3469,7 +3484,7 @@ var Teacher = (function () {
   };
   SLIDE.keytask = {
     html: function () {
-      return h1('兩人一組，選一把鑰匙') + '<div class="two"><ol class="stp"><li>這把鑰匙，會影響「我」在哪個事件的心情？</li><li>分數要改嗎？從幾分改成幾分？</li><li>把課文證據寫進卡片，按「寫好了」。</li>' +
+      return h1('兩人一組，選一把鑰匙') + '<div class="two"><ol class="stp"><li>這把鑰匙，會影響「我」在哪個事件的心情？</li><li>分數要改嗎？從幾分改成幾分？</li><li>在課文上框出證據，按「寫好了」。</li>' +
         '<li>看旁邊同學的 iPad，回應一句：<span class="says"><b>我同意，因為……</b><b>我有不同想法，因為……</b></span></li></ol>' +
         '<div class="side"><p class="lv-t" id="ktsum"></p><div class="dots" id="ktdots"></div></div></div>';
     },
@@ -3849,6 +3864,153 @@ var Teacher = (function () {
   return { start: start, stop: stop, x: { T: function () { return T; }, SLIDE: SLIDE, ACT: ACT, h1: h1, ask: ask, note: note, live: live, renderSlide: renderSlide, paintZoom: paintZoom } };
 })();
 
+/* ── book.js（課文證據） ── */
+/* ========== 課文：上了鎖放在網頁裡。老師的 QR Code（網址後面有 #k=…）才打得開，沒有鑰匙的人只看得到亂碼 ========== */
+var Book = (function () {
+  var BOX = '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', KEEP = 'dh_text_key', LIMIT = 120;
+  var EV = [['2'], ['3'], ['3'], ['4'], ['4n', '5'], ['6'], ['7', '8']], OF = { dream: ['n', '2'], bird: ['3'], bear: ['5'] };
+  var NAME = { '2': '第二段', '3': '第三段', '4': '第四段', '4n': '第四段，從「夜晚」開始', '5': '第五段', '6': '第六段', '7': '第七段', '8': '第八段', n: '課文註釋' }, LINE = '2345678n';
+  var par = null, key = '', heard = [];
+
+  /* ───── 開鎖 ───── */
+  function bytes(s) {
+    var b = atob(s.replace(/-/g, '+').replace(/_/g, '/')), a = new Uint8Array(b.length), i;
+    for (i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+    return a;
+  }
+  function open(k, no) {
+    var box, sub = window.crypto && window.crypto.subtle;
+    if (!k || !sub || !window.TextDecoder) { no(); return; }
+    try {
+      box = bytes(BOX);
+      sub.importKey('raw', bytes(k), 'AES-GCM', false, ['decrypt']).then(function (ck) {
+        return sub.decrypt({ name: 'AES-GCM', iv: box.subarray(0, 12) }, ck, box.subarray(12));
+      }).then(function (buf) {
+        par = JSON.parse(new TextDecoder('utf-8').decode(buf));
+        key = k;
+        try { window.localStorage.setItem(KEEP, k); } catch (e) {}
+        heard.forEach(function (f) { f(); });
+      })['catch'](no);
+    } catch (e) { no(); }
+  }
+  function load() {
+    var m = /[#&]k=([\w-]{22})/.exec(location.hash), kept = '';
+    if (par && (!m || m[1] === key)) return;
+    try { kept = window.localStorage.getItem(KEEP) || ''; } catch (e) {}
+    open(m ? m[1] : kept, function () { if (m && kept && kept !== m[1]) open(kept, function () {}); });
+  }
+  window.addEventListener('hashchange', load); // 網頁已經開著，又掃一次 QR Code
+
+  /* ───── 框起來的句子，寫成一句證據 ───── */
+  function num(id) { return LINE.indexOf(id.charAt(0)) * 100 + parseInt(id.slice(2), 10); }
+  function runs(ids) {
+    var out = [];
+    ids.slice().sort(function (a, b) { return num(a) - num(b); }).forEach(function (id) {
+      var r = out[out.length - 1];
+      if (r && num(id) === num(r[r.length - 1]) + 1) r.push(id); else out.push([id]);
+    });
+    return out;
+  }
+  function words(run) {
+    var a = run.map(function (id) { return par[id.charAt(0)][parseInt(id.slice(2), 10)]; }).join('').split(''), st = [], deep = 0, t, last = -1;
+    a.forEach(function (c, i) { // 只框到半句對話：把少了另一半的引號拿掉
+      if (c === '「' || c === '『') st.push(i);
+      else if (c === '」' || c === '』') { if (st.length && a[st[st.length - 1]] === (c === '」' ? '「' : '『')) last = st.pop(); else a[i] = ''; }
+    });
+    st.forEach(function (i) { a[i] = ''; });
+    if (last === 0 && a[0] === '「' && a[a.length - 1] === '」') { a[0] = ''; a[a.length - 1] = ''; } // 整句都是對話，就不用兩層引號
+    t = a.join('').replace(/[，：；。]+$/, '');
+    return t.split('').map(function (c) { // 外面要再加一層引號，裡面的換成另一種
+      if (c === '「' || c === '『') return deep++ % 2 ? '「' : '『';
+      if (c === '」' || c === '』') return --deep % 2 ? '」' : '』';
+      return c;
+    }).join('');
+  }
+  function says(f) { return f.own + runs(f.ids).map(function (r) { return '「' + words(r) + '」'; }).join(''); }
+
+  /* ───── 課文的畫面（slot：第幾件事是 r0 到 r6，鑰匙卡片是 k） ───── */
+  function all() { return store.getJ('frames') || {}; }
+  /** 框過的句子。證據和框的對不起來（以前自己打的字），就當作自己寫的，留著。 */
+  function get(slot, e) {
+    var f = all()[slot];
+    if (f && Array.isArray(f.ids) && typeof f.own === 'string' && says(f) === e) return f;
+    return { own: /\S/.test(e || '') ? e : '', ids: [] };
+  }
+  function put(slot, f) { var a = all(); a[slot] = f; store.setJ('frames', a); return says(f); }
+  /** 加進一段或拿掉一段。太長就不加，回傳 null。 */
+  function toggle(slot, e, ids, off) {
+    var f = get(slot, e), n = { own: f.own, ids: f.ids.filter(function (id) { return ids.indexOf(id) < 0; }) };
+    if (!off) n.ids = n.ids.concat(ids);
+    if (!off && says(n).length > LIMIT) return null;
+    return put(slot, n);
+  }
+  function dropOwn(slot, e) { return put(slot, { own: '', ids: get(slot, e).ids }); }
+  function chunks(p, sel) {
+    var k = p.charAt(0), h = '', on = false, i = p === '4n' ? par.night : 0;
+    for (; i < par[k].length; i++) {
+      var id = k + '-' + i, s = sel.indexOf(id) >= 0;
+      if (s && !on) h += '<span class="fr">';
+      if (!s && on) h += '</span>';
+      on = s;
+      h += '<span class="ck" role="button" data-act="ck" data-id="' + id + '" aria-pressed="' + (s ? 'true' : 'false') + '">' + par[k][i] + '</span>';
+    }
+    return h + (on ? '</span>' : '');
+  }
+  function html(slot, e, list, msg) {
+    var f = get(slot, e), h = '', seen = {}, rs = runs(f.ids);
+    list.forEach(function (p) {
+      if (seen[p]) return;
+      seen[p] = 1;
+      h += '<p class="bkn">' + NAME[p] + '</p><p class="bkt">' + (p === '4n' ? '……' : '') + chunks(p, f.ids) + '</p>';
+    });
+    h = h ? '<div class="bk" id="bk">' + h + '</div>' : '<p class="tip">先選鑰匙和事件，課文就會出現在這裡。</p>';
+    if (f.own || rs.length) {
+      h += '<ul class="bkl" aria-label="我的證據">';
+      if (f.own) h += '<li><span>' + esc(f.own) + '</span><button type="button" class="link" data-act="ckown">拿掉</button></li>';
+      rs.forEach(function (r) { h += '<li><span>「' + words(r) + '」</span><button type="button" class="link" data-act="ckdel" data-id="' + r.join(' ') + '">拿掉</button></li>'; });
+      h += '</ul>';
+    }
+    return h + (msg ? '<p class="notice" aria-live="polite">' + msg + '</p>' : '');
+  }
+  function forEv(i, k) { return (OF[k] || []).concat(EV[i] || []).sort(function (a, b) { return a === 'n' ? -1 : (b === 'n' ? 1 : (a < b ? -1 : (a > b ? 1 : 0))); }); }
+
+  /* ───── 按住往旁邊拖：一次框好幾句 ───── */
+  var cur = null, mute = 0;
+  function up(el) { while (el && el !== document) { if (el.classList && el.classList.contains('ck')) return el; el = el.parentNode; } return null; }
+  function range() {
+    var a = $all('#bk .ck'), i = a.indexOf(cur.a), j = a.indexOf(cur.b);
+    return a.slice(Math.min(i, j), Math.max(i, j) + 1);
+  }
+  function light(on) { $all('#bk .ck').forEach(function (x) { x.classList.remove('pre'); }); if (on) range().forEach(function (x) { x.classList.add('pre'); }); }
+  function hold(done) {
+    document.addEventListener('pointerdown', function (e) {
+      var el = up(e.target);
+      if (!el || cur || e.button > 0 || e.isPrimary === false) return;
+      cur = { a: el, b: el, id: e.pointerId, x: e.clientX, y: e.clientY, on: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!cur || e.pointerId !== cur.id) return;
+      if (!cur.on && Math.abs(e.clientX - cur.x) < 12 && Math.abs(e.clientY - cur.y) < 12) return;
+      var el = up(document.elementFromPoint(e.clientX, e.clientY));
+      cur.on = true;
+      if (el && el !== cur.b) cur.b = el;
+      light(true);
+    });
+    document.addEventListener('pointerup', function (e) {
+      if (!cur || e.pointerId !== cur.id) return;
+      var c = cur, ids = c.on ? range().map(function (x) { return x.getAttribute('data-id'); }) : [];
+      cur = null;
+      light(false);
+      if (!c.on) return; // 沒有拖，當作點一下
+      mute = Date.now() + 400;
+      done(ids);
+    });
+    document.addEventListener('pointercancel', function (e) { if (cur && e.pointerId === cur.id) { cur = null; light(false); } }); // 手指往上下滑，是在捲網頁
+    document.addEventListener('touchmove', function (e) { if (cur && cur.on && e.cancelable) e.preventDefault(); }, { passive: false });
+  }
+
+  return { load: load, ready: function () { return !!par; }, key: function () { return key; }, on: function (f) { heard.push(f); }, html: html, forEv: forEv, toggle: toggle, dropOwn: dropOwn, hold: hold, muted: function () { return Date.now() < mute; } };
+})();
 /* ── peaks.js（封面的山峰） ── */
 /* ========== 封面的山峰（自己畫的圖案，和評分的折線無關） ========== */
 function Peaks(view) {
@@ -4291,8 +4453,11 @@ if (DAHAI_ROLE === 'teacher') (function () {
 
   function url() {
     var T = X.T(), n = T.stage.n || 12, u = T.stage.url || (location.protocol === 'https:' ? here : '');
+    u = u.replace(/#.*$/, '');
     return u && n !== 12 && u.indexOf('?') < 0 ? u + '?n=' + n : u; // 人數不是 12，孩子的畫面就跟著放那麼多個代號
   }
+  function kidUrl() { var u = url(); return u && Book.key() ? u + '#k=' + Book.key() : u; } // 有鑰匙，孩子的畫面才有課文
+  Book.on(function () { if (X.T()) X.live(); });
 
   /* ───── 封面 ───── */
   var cover = SLIDE.cover.html, coverUp = SLIDE.cover.update;
@@ -4302,20 +4467,32 @@ if (DAHAI_ROLE === 'teacher') (function () {
       return '<div class="cv-m">' + Peaks('0 0 840 420') + '</div>' + h.slice(0, h.indexOf('<div class="cv-r solo">')).replace(/<p class="cv-s">[\s\S]*?<\/p>/, '').replace(/<svg class="ridgeart"[\s\S]*?<\/svg>/, '') + '<div class="cv-r gh"><div class="qr" id="qr"></div><p class="cv-how" id="cvhow"></p><p class="cv-url" id="cvurl"></p><div id="cvold"></div></div>';
     },
     update: function () {
-      var u = url(), svg = u ? QR.svg(u, 300) : '', q = $('#qr');
+      var u = url(), svg = u ? QR.svg(kidUrl(), 300) : '', q = $('#qr');
       coverUp();
       setHTML(q, svg);
       if (q) q.style.display = svg ? '' : 'none';
       setHTML($('#cvhow'), svg ? '掃 QR Code，選你的代號' : '還沒有孩子的網址');
-      setHTML($('#cvurl'), svg ? esc(u) : (u ? '網址太長，畫不出 QR Code。請到選單換一個短一點的網址。' : '放上網路以後，這裡會自己出現 QR Code。也可以到選單，貼上孩子的網址。'));
+      setHTML($('#cvurl'), svg ? esc(u) + (Book.key() ? '' : '<b class="nokey">孩子的畫面還沒有課文。請用老師的完整網址再開一次。</b>') : (u ? '網址太長，畫不出 QR Code。請到選單換一個短一點的網址。' : '放上網路以後，這裡會自己出現 QR Code。也可以到選單，貼上孩子的網址。'));
       $('#cvurl').className = 'cv-url' + (svg ? '' : ' warn');
     }
   };
   window.GhMenu = function () {
     return '<div class="mrow"><span class="ml">孩子的網址</span><input class="inp" id="murl" type="url" aria-label="孩子的網址" placeholder="https://" value="' + esc(X.T().stage.url || (location.protocol === 'https:' ? here : '')) + '"><button type="button" class="btn sm" data-act="saveurl">存起來</button>' + X.note('url') +
-      '<p class="tip">第 1 頁的 QR Code 會用這個網址。</p></div><div class="mrow"><button type="button" class="btn sm ghost" data-act="kid">看孩子的畫面</button></div>';
+      '<p class="tip">第 1 頁的 QR Code 會用這個網址。</p></div><div class="mrow"><button type="button" class="btn sm ghost" data-act="kid">看孩子的畫面</button><button type="button" class="btn sm ghost" data-act="copykid">複製孩子的網址</button>' + X.note('copy') + '<p class="tip">' + (Book.key() ? '複製的網址有課文，掃不到 QR Code 時可以傳給孩子。只給班上用，不要公開。' : '還沒有課文。請用老師的完整網址再開一次。') + '</p></div>';
   };
   ACT.kid = function () { location.href = here; };
+  ACT.copykid = function () {
+    var el = document.createElement('textarea'), ok = false;
+    el.value = kidUrl();
+    el.style.cssText = 'position:fixed;left:0;top:0;opacity:0';
+    document.body.appendChild(el);
+    el.select();
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(el);
+    X.T().ui.at = 'copy';
+    X.T().ui.msg = ok ? '複製好了' : '複製不了，請改用 QR Code';
+    Solo.menu();
+  };
 
   /* ───── 第 5 頁：和孩子的第一關一樣，先打散，大家一起排，再看答案 ───── */
   var seven = SLIDE.seven.html, G = Sorter.fresh();
@@ -4607,7 +4784,7 @@ var Sheet = (function () {
     var ev = [title('心情詞和課文證據')];
     EVENTS.forEach(function (e, n) {
       if (!has(r1.m[n]) && !has(r1.e[n])) return;
-      var p = para(has(r1.e[n]) ? r1.e[n] : '（沒有寫證據）', 24, IN - 262, has(r1.e[n]) ? {} : { color: C.ink2 }), q = has(r1.m[n]) ? para(r1.m[n], 22, 206, { bold: true, color: C.moss }) : gap(0);
+      var p = para(has(r1.e[n]) ? r1.e[n] : '（沒有證據）', 24, IN - 262, has(r1.e[n]) ? {} : { color: C.ink2 }), q = has(r1.m[n]) ? para(r1.m[n], 22, 206, { bold: true, color: C.moss }) : gap(0);
       ev.push({ h: Math.max(p.h + 14, q.h + 52), d: function (x, y) {
         g.fillStyle = C.rule; g.fillRect(x, y, IN, 1.5);
         txt((n + 1) + '　' + e.n, x + 4, y + 35, 24, true, C.forest);
@@ -4709,6 +4886,7 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
     X.soft('ktabs', tabsHTML());
     X.soft('kfoot', footHTML());
     if (S().view === 'share') X.soft('kswap', swapHTML());
+    if (framing()) X.soft('book', bookHTML());
   }
   ACT.go = function (el, d) { go(d('v')); };
   ACT.more = function () { shown = 40; S().stage = stage(); X.paintJoin(); var b = $('#kmore'); if (b) b.style.display = 'none'; };
@@ -4898,7 +5076,7 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
     Saver.clear();
     setTimeout(function () { // 等正在存的那一筆存完再清
       X.lost('gone');
-      ['step', 'got', 'out', 'keyin', 'sort'].forEach(function (k) { store.del(k); });
+      ['step', 'got', 'out', 'keyin', 'sort', 'frames'].forEach(function (k) { store.del(k); });
       DAHAI_BOOK.props.setProperties({}, true);
       book();
       P = null; G = null; from = ''; saidOut = '';
@@ -4911,9 +5089,40 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
     }, 60);
   };
 
+  /* ───── 課文證據：看著課文，把句子框起來 ───── */
+  var full = '';
+  function slot() { return S().view === 'keys' ? 'k' : 'r' + S().ui.ev; }
+  function said() { return S().view === 'keys' ? S().rec.key.e : S().rec.r1.e[S().ui.ev]; }
+  function bookHTML() {
+    var k = S().rec.key;
+    return Book.html(slot(), said(), S().view === 'keys' ? Book.forEv(k.ev, k.key) : Book.forEv(S().ui.ev), full === slot() + said() ? '證據太長了。先拿掉一句，再框新的。' : '');
+  }
+  function evid(ta) {
+    if (Book.ready()) return '<p class="lead bkh">點句子就框起來。按住往旁邊拖，可以框好幾句。</p><div id="book">' + bookHTML() + '</div>';
+    return ta + '<p class="tip">掃大螢幕上的 QR Code，課文就會出現在這裡。</p>';
+  }
+  function write(t) {
+    full = t === null ? slot() + said() : '';
+    if (t !== null) X.INP[S().view === 'keys' ? 'keyev' : 'evid']({ value: t });
+    X.soft('book', bookHTML());
+  }
+  function framing() { return Book.ready() && !!$('#book'); }
+  ACT.ck = function (el, d) { if (framing() && !Book.muted()) write(Book.toggle(slot(), said(), [d('id')], el.getAttribute('aria-pressed') === 'true')); };
+  ACT.ckdel = function (el, d) { if (framing()) write(Book.toggle(slot(), said(), d('id').split(' '), true)); };
+  ACT.ckown = function () { if (framing()) write(Book.dropOwn(slot(), said())); };
+  Book.hold(function (ids) { if (framing()) { write(Book.toggle(slot(), said(), ids, false)); after(); } });
+  Book.on(function () { // 課文打開了：正在評分或填卡片，就換成有課文的畫面
+    if (!S() || !S().me || (S().view !== 'rate1' && S().view !== 'keys')) return;
+    var i = S().ui.ev;
+    S().view = '';
+    X.route();
+    if (S().view === 'rate1' && i !== S().ui.ev) ACT.ev(null, function () { return String(i); });
+  });
+
   if (!DAHAI_BOOK.props.getProperty('stage')) book();
-  return { stage: stage, head: head, foot: foot, after: after, peers: peers, got: gotHTML };
+  return { stage: stage, head: head, foot: foot, after: after, peers: peers, got: gotHTML, evid: evid };
 })() : null;
+Book.load();
 /* ── main.js ── */
 /* ========== 啟動 ========== */
 (function () {
