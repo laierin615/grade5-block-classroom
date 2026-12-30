@@ -650,6 +650,48 @@ h1,h2,h3,p,ul,ol{margin:0}
 .sc-toast{position:fixed;left:50%;top:26px;transform:translateX(-50%);background:var(--forest);color:#fff;font-size:26px;font-weight:700;border-radius:14px;padding:12px 28px;z-index:40}
 @media (max-width:899px){.scan{left:0;bottom:0;width:auto}.sc-v video{max-height:52vh}.sc-m.ok{font-size:32px}.sc-g span{width:46px;height:46px;line-height:43px}}
 @media (max-width:520px){.cbtn{padding:6px 7px;margin:0 2px;font-size:14px}}
+
+/* ───── 圖案代號 ───── */
+.wi{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.42em}
+.who{display:inline-block;white-space:nowrap}
+.who .wi{margin-right:.28em}
+.join{max-width:640px}
+.codes{max-width:none}
+.code{height:auto;padding:12px 6px 8px;font-size:20px;line-height:1.3}
+.code .wi{display:block;width:78px;height:78px;margin:0 auto 4px}
+.code b{display:block}
+.bar .me{padding:2px 14px 2px 3px}
+.bar .me .wi,.cno .wi{background:#fff;border-radius:50%;padding:2px;width:1.7em;height:1.7em;vertical-align:-.5em}
+.chip .wi{width:1.6em;height:1.6em}
+.kask .codes{margin-top:14px;gap:8px}
+.kask .code{font-size:17px;padding:8px 4px 6px}
+.kask .code .wi{width:56px;height:56px}
+.kkeep .btn{width:100%}
+.dot{width:72px;height:72px;line-height:0;padding:8px;border-style:dashed}
+.dot .wi{display:block;width:50px;height:50px;opacity:.28}
+.dot.part,.dot.in,.dot.on{border-style:solid}
+.dot.part .wi{opacity:.65}
+.dot.on{background:#fff;border-width:4px;padding:7px;box-shadow:0 0 0 3px var(--leaf)}
+.dot.on .wi{opacity:1}
+.ent-g th:first-child{width:122px}
+.ent-g tbody th{font-size:20px;text-align:left;padding-left:8px;height:62px}
+.ent-g tbody th .wi{width:42px;height:42px;vertical-align:-14px;margin-right:6px}
+.cv-who{display:flex;flex-wrap:wrap;margin:14px 0 6px}
+.cv-who span{width:25%;font-size:19px;line-height:1.3;color:var(--forest);font-weight:700;padding:4px 0 6px}
+.cv-who .wi{display:block;width:62px;height:62px;margin:0 auto 2px}
+.sc-g span{width:52px;height:52px;padding:6px;line-height:0}
+.sc-g .wi{display:block;width:100%;height:100%;opacity:.28}
+.sc-g .part .wi{opacity:.65}
+.sc-g .on{background:#fff;border:3px solid var(--moss);padding:4px}
+.sc-g .on .wi{opacity:1}
+.sc-m{display:flex;align-items:center}
+.sc-m .wi{flex:none;width:58px;height:58px;margin-right:10px}
+@media (max-width:899px){.sc-g span{width:62px;height:62px}}
+@media (max-width:520px){.code .wi{width:62px;height:62px}.code{font-size:17px}}
+.kqrs .who .wi{display:inline-block;width:1.7em;height:1.7em;max-width:none;margin:0 .25em 0 0;vertical-align:-.5em}
+.ent-k{min-width:0}
+.ent-w{height:auto;white-space:normal}
+.ent-w b{display:block;margin:0}
 </style>
 </head>
 <body>
@@ -845,7 +887,7 @@ function withLock_(ms, fn) {
 }
 
 function defaultStage_() {
-  return { slide: 0, stage: 'watch', n: 12, t0: 0, seg: {}, wt: 0, url: '', rev: 0, seq: 0 };
+  return { slide: 0, stage: 'watch', n: 8, t0: 0, seg: {}, wt: 0, url: '', rev: 0, seq: 0 };
 }
 
 function getStage_() {
@@ -1456,7 +1498,7 @@ function int15(v) { v = parseInt(v, 10); return v >= 1 && v <= 5 ? v : 0; }
 function pill(v) { v = int15(v); return v ? '<i class="pill s' + v + '">' + v + '</i>' : '<i class="pill s0">？</i>'; }
 function hasAny(a) { for (var i = 0; i < a.length; i++) if (a[i]) return true; return false; }
 function countOf(a) { var n = 0; for (var i = 0; i < a.length; i++) if (a[i]) n++; return n; }
-function isCode(c) { return /^[1-9]\d?$/.test(String(c)); }
+function isCode(c) { return /^[1-8]$/.test(String(c)); }
 
 /* ========== 紀錄的格式：自己的、同學的、伺服器回來的，都先整理成固定的樣子 ========== */
 function strOf(v, max) { return typeof v === 'string' ? v.slice(0, max) : ''; }
@@ -2345,10 +2387,10 @@ var Student = (function () {
     S.me = null;
     S.data = {};
     S.ui = { ev: 0, ask: '', msg: '' };
-    S.notice = why === 'kicked' ? '這個代號在另一臺機器上用了。如果不是你，請告訴老師。' : '請重新選你的代號。';
+    S.notice = why === 'kicked' ? '這個圖案在另一臺機器上用了。如果不是你，請告訴老師。' : '請重新選你的圖案。';
     Voice.stop();
   }
-  var joinKeys = {}; // 每個代號這臺機器用的識別碼。重按時沿用同一把：上一次其實成功了、只是回應沒收到時，才不會被當成別人
+  var joinKeys = {}; // 每個圖案這臺機器用的識別碼。重按時沿用同一把：上一次其實成功了、只是回應沒收到時，才不會被當成別人
   function join(c, force) {
     if (S.ui.joining) return;
     S.ui.joining = true;
@@ -2378,7 +2420,7 @@ var Student = (function () {
         if (S.taken.indexOf(c) < 0) S.taken.push(c);
         paintJoin();
       } else {
-        S.ui.msg = res && res.err === 'bad' ? '這個代號不能用，請選別的。' : '大家同時在選，請再按一次。';
+        S.ui.msg = res && res.err === 'bad' ? '這個圖案不能用，請選別的。' : '大家同時在選，請再按一次。';
         paintJoin();
       }
     }).catch(function () {
@@ -2407,7 +2449,7 @@ var Student = (function () {
     if (S.view === 'join') {
       paint(v.html());
     } else {
-      paint('<div class="stu v-' + S.view + '"><header class="bar"><span class="me">' + esc(S.me.c) + ' 號</span><span class="where">' + TITLE[S.view] + '</span><span class="save" id="save" aria-live="polite"></span></header>' + Kid.head() + '<main class="cols">' + v.html() + '</main>' + Kid.foot() + '</div>');
+      paint('<div class="stu v-' + S.view + '"><header class="bar"><span class="me">' + Who.h(S.me.c) + '</span><span class="where">' + TITLE[S.view] + '</span><span class="save" id="save" aria-live="polite"></span></header>' + Kid.head() + '<main class="cols">' + v.html() + '</main>' + Kid.foot() + '</div>');
     }
     if (v.update) v.update(); // 先讓會自動更新的小區塊記住現在的內容，之後內容沒變就不會重畫
     paintSave();
@@ -2464,12 +2506,12 @@ var Student = (function () {
     Saver.put('r2', 300);
   }
 
-  /* ───── 選代號 ───── */
+  /* ───── 選圖案 ───── */
   function codesHTML() {
     var h = '';
-    codesList((S.stage && S.stage.n) || 12).forEach(function (c) {
+    codesList((S.stage && S.stage.n) || Who.N).forEach(function (c) {
       var t = S.taken.indexOf(c) >= 0;
-      h += '<button type="button" class="code' + (t ? ' taken' : '') + (S.ui.ask === c ? ' on' : '') + '" data-act="code" data-c="' + c + '" aria-label="' + c + ' 號' + (t ? '，已經有人選了' : '') + '">' + c + '</button>';
+      h += '<button type="button" class="code' + (t ? ' taken' : '') + (S.ui.ask === c ? ' on' : '') + '" data-act="code" data-c="' + c + '" aria-label="' + Who.n(c) + '' + (t ? '，已經有人選了' : '') + '">' + Who.svg(c) + '<b>' + Who.n(c) + '</b></button>';
     });
     return h;
   }
@@ -2477,15 +2519,15 @@ var Student = (function () {
     var msg = S.ui.msg ? '<p class="notice">' + esc(S.ui.msg) + '</p>' : '';
     if (!S.ui.ask) return msg;
     if (S.ui.inuse) {
-      return '<div class="askbox"><p><b>' + esc(S.ui.ask) + ' 號</b>現在有另一臺機器正在用，不能換過來。</p>' +
-        '<p>如果那一臺也是你的，先把它的網頁關掉，等 20 秒，再按「再試一次」。不是你的，請重選自己的代號。</p>' +
+      return '<div class="askbox"><p><b>' + Who.n(esc(S.ui.ask)) + '</b>現在有另一臺機器正在用，不能換過來。</p>' +
+        '<p>如果那一臺也是你的，先把它的網頁關掉，等 20 秒，再按「再試一次」。不是你的，請重選自己的圖案。</p>' +
         '<button type="button" class="btn" data-act="force">再試一次</button><button type="button" class="btn ghost" data-act="noforce">我重選</button></div>' + msg;
     }
-    return '<div class="askbox"><p><b>' + esc(S.ui.ask) + ' 號</b>已經有人選了。你是不是換了一臺機器，要繼續用 ' + esc(S.ui.ask) + ' 號？</p>' +
+    return '<div class="askbox"><p><b>' + Who.n(esc(S.ui.ask)) + '</b>已經有人選了。你是不是換了一臺機器，要繼續用 ' + Who.n(esc(S.ui.ask)) + '？</p>' +
       '<button type="button" class="btn" data-act="force">是，我換機器了</button><button type="button" class="btn ghost" data-act="noforce">不是，我重選</button></div>' + msg;
   }
-  /** 代號超過 20 個，一排多放幾個，才不用捲很久。 */
-  function codesCls() { return 'codes' + (((S.stage && S.stage.n) || 12) > 20 ? ' many' : ''); }
+  /** 圖案超過 20 個，一排多放幾個，才不用捲很久。 */
+  function codesCls() { return 'codes' + (((S.stage && S.stage.n) || Who.N) > 20 ? ' many' : ''); }
   function paintJoin() {
     if (S.view !== 'join') return;
     var box = $('#codes');
@@ -2497,8 +2539,8 @@ var Student = (function () {
     html: function () {
       return '<div class="join"><div class="join-hd">' + Peaks('0 30 840 390') + '<h1>與達駭黑熊走入山林</h1></div>' +
         (S.notice ? '<p class="notice">' + esc(S.notice) + '</p>' : '') +
-        '<h2>選你的代號</h2><div class="' + codesCls() + '" id="codes">' + codesHTML() + '</div><div id="ask">' + askHTML() + '</div>' +
-        '<p class="fine">選自己的代號，不要寫名字。</p><p id="kmore"><button type="button" class="link" data-act="more">上面沒有我的代號</button></p><p class="foot"><button type="button" class="link" data-act="teacher">老師</button></p></div>';
+        '<h2>選你的圖案</h2><div class="' + codesCls() + '" id="codes">' + codesHTML() + '</div><div id="ask">' + askHTML() + '</div>' +
+        '<p class="fine">和同學選不一樣的圖案。不要寫名字。</p><p class="foot"><button type="button" class="link" data-act="teacher">老師</button></p></div>';
     },
     update: paintJoin
   };
@@ -2508,7 +2550,7 @@ var Student = (function () {
     var c = d('c');
     if (S.taken.indexOf(c) >= 0) {
       S.ui.ask = c; S.ui.inuse = false; S.ui.msg = ''; paintJoin();
-      // 問「是不是換了一臺機器」的那一格在代號下面，被擋住的時候捲過去
+      // 問「是不是換了一臺機器」的那一格在圖案下面，被擋住的時候捲過去
       var box = $('#ask');
       if (box && box.scrollIntoView && box.getBoundingClientRect().bottom > window.innerHeight) box.scrollIntoView(false);
     } else { S.ui.ask = ''; join(c, false); }
@@ -2717,7 +2759,7 @@ var Student = (function () {
   }
   function cardInner(c, k) {
     var kk = keyById(k.key);
-    return '<span class="cno">' + esc(c) + ' 號</span><span class="ktag">' + (kk ? kk.n : '') + '</span><span class="kev">' + (EVENTS[k.ev] ? EVENTS[k.ev].n : '') + ' ' + pill(k.from) + ' → ' + pill(k.to) + '</span><span class="ke">' + esc(k.e) + '</span>';
+    return '<span class="cno">' + Who.h(c) + '</span><span class="ktag">' + (kk ? kk.n : '') + '</span><span class="kev">' + (EVENTS[k.ev] ? EVENTS[k.ev].n : '') + ' ' + pill(k.from) + ' → ' + pill(k.to) + '</span><span class="ke">' + esc(k.e) + '</span>';
   }
   function peersHTML() {
     var all = S.data.key || {}, h = '';
@@ -2735,8 +2777,8 @@ var Student = (function () {
   }
   function replyHTML() {
     var r = S.rec.rep, k = r.to ? (S.data.key || {})[r.to] : null;
-    if (!r.to) return '<p class="tip">先選代號，再寫回應。</p>';
-    return '<div class="replybox"><p class="q">回應 ' + esc(r.to) + ' 號</p>' +
+    if (!r.to) return '<p class="tip">先選圖案，再寫回應。</p>';
+    return '<div class="replybox"><p class="q">回應 ' + Who.h(r.to) + '</p>' +
       (k && k.done ? '<p class="rq">' + (EVENTS[k.ev] ? EVENTS[k.ev].n : '') + ' ' + pill(k.from) + ' → ' + pill(k.to) + '<span>' + esc(k.e) + '</span></p>' : '') +
       '<div class="moods" id="stance">' + stanceHTML() + '</div>' +
       taHTML('data-in="rep" maxlength="100" rows="2" aria-label="我的回應"', r.t, '因為……') + '</div>';
@@ -2746,7 +2788,7 @@ var Student = (function () {
     Object.keys(all).sort(byNum).forEach(function (c) {
       var r = all[c];
       if (c === S.me.c || r.to !== S.me.c || !filled(r.t)) return;
-      h += '<li><b>' + esc(c) + ' 號</b>' + (r.st === 'differ' ? '有不同想法：' : (r.st === 'agree' ? '同意：' : '')) + esc(r.t) + '</li>';
+      h += '<li><b>' + Who.n(esc(c)) + '</b>' + (r.st === 'differ' ? '有不同想法：' : (r.st === 'agree' ? '同意：' : '')) + esc(r.t) + '</li>';
     });
     return h ? '<h3>同學回應我</h3><ul class="got">' + h + '</ul>' : '';
   }
@@ -3012,7 +3054,7 @@ var Student = (function () {
       var w = all[c];
       if (c === S.me.c || w.hidden || !w.done || w.share !== true) return;
       var t = textOfW(w), mine = S.rec.rx[c];
-      h += '<article class="piece"><p class="pc-h"><b>' + esc(c) + ' 號</b><span>' + countChars(t) + ' 個字</span></p><p class="pc-t">' + esc(t) + '</p><div class="rxrow">';
+      h += '<article class="piece"><p class="pc-h"><b>' + Who.n(esc(c)) + '</b><span>' + countChars(t) + ' 個字</span></p><p class="pc-t">' + esc(t) + '</p><div class="rxrow">';
       RXS.forEach(function (r) {
         h += '<button type="button" class="chip' + (mine === r.id ? ' on' : '') + '" data-act="rx" data-c="' + esc(c) + '" data-v="' + r.id + '" aria-pressed="' + (mine === r.id ? 'true' : 'false') + '">' + r.n + '</button>';
       });
@@ -3101,7 +3143,7 @@ var Teacher = (function () {
   ];
   var root, T, pollTimer = null, polling = false, clockTimer = null, pushTimer = null, active = false, bound = false;
   var SLIDE = {}, ACT = {};
-  var relAt = {}; // 剛收回的代號和時間：晚到的舊名單不要把它加回來
+  var relAt = {}; // 剛收回的圖案和時間：晚到的舊名單不要把它加回來
 
   /* ───── 開始、密碼 ───── */
   function start() {
@@ -3295,7 +3337,7 @@ var Teacher = (function () {
     if (T.mode !== 'deck') return;
     setText('pg', (T.slide + 1) + '／' + SL.length);
     setText('cwho', '學生畫面：' + STAGE_NAME[SL[T.slide].stage]);
-    setText('ccnt', '已加入 ' + T.taken.length + '／' + (T.stage.n || 12));
+    setText('ccnt', '已加入 ' + T.taken.length + '／' + (T.stage.n || Who.N));
     // 這個網頁沒有被點選的時候（剛打開，或放在 Google 的頁框裡），鍵盤和簡報筆按了不會有反應：提醒先點一下
     var nofocus = !!document.hasFocus && !document.hasFocus(), cs = $('#csync');
     setText('csync', !T.sync ? '沒連上，正在重試' : (nofocus ? '先點一下畫面，鍵盤才會動' : ''));
@@ -3340,10 +3382,10 @@ var Teacher = (function () {
   function ask(t) { return '<p class="sl-q">' + t + '</p>'; }
   function joined(c) { return T.taken.indexOf(c) >= 0; }
   function dotsHTML(stateFn, labelFn) {
-    var n = T.stage.n || 12, sz = n > 30 ? ' sz4' : (n > 20 ? ' sz3' : (n > 12 ? ' sz2' : '')), h = ''; // 人數多，圓點縮小
+    var n = T.stage.n || Who.N, sz = n > 30 ? ' sz4' : (n > 20 ? ' sz3' : (n > 12 ? ' sz2' : '')), h = ''; // 人數多，圓點縮小
     codesList(n).forEach(function (c) {
       var lab = labelFn ? labelFn(c) : '';
-      h += '<span class="dot' + sz + ' ' + stateFn(c) + '"><b>' + c + '</b>' + (lab ? '<i>' + esc(lab) + '</i>' : '') + '</span>';
+      h += '<span class="dot' + sz + ' ' + stateFn(c) + '"><b>' + Who.svg(c) + '</b>' + (lab ? '<i>' + esc(lab) + '</i>' : '') + '</span>';
     });
     return h;
   }
@@ -3383,7 +3425,7 @@ var Teacher = (function () {
     if (!list.length) return '<p class="pt">' + title + '</p><p class="empty">' + empty + '</p>';
     var pages = Math.ceil(list.length / per), pg = T.ui.page % pages;
     list.slice(pg * per, pg * per + per).forEach(function (q) {
-      h += '<button type="button" class="quote" data-act="zoomq" data-f="' + field + '" data-c="' + q[0] + '"><span class="qt"><b>' + q[0] + ' 號</b>' + esc(q[1]) + '</span></button>';
+      h += '<button type="button" class="quote" data-act="zoomq" data-f="' + field + '" data-c="' + q[0] + '"><span class="qt"><b>' + Who.n(q[0]) + '</b>' + esc(q[1]) + '</span></button>';
     });
     return '<p class="pt">' + title + '（' + list.length + ' 人）</p>' + h + (pages > 1 ? '<button type="button" class="tiny" data-act="page">換一批</button>' : '');
   }
@@ -3412,7 +3454,7 @@ var Teacher = (function () {
   SLIDE.cover = {
     html: function () {
       return '<div class="cv-l"><p class="cv-k">五年級國語　第十一課</p><h1>與達駭黑熊<br>走入山林</h1><p class="cv-s">把心情畫成一條線</p>' + Chart.ridge(640, 240) + '</div>' +
-        '<div class="cv-r"><div class="qr" id="qr"></div><p class="cv-how">掃 QR Code，選你的代號</p><p class="cv-url" id="cvurl"></p><div class="dots" id="dots"></div></div>';
+        '<div class="cv-r"><div class="qr" id="qr"></div><p class="cv-how">掃 QR Code，選你的圖案</p><p class="cv-url" id="cvurl"></p><div class="dots" id="dots"></div></div>';
     },
     update: function () {
       var url = studentUrl(), dev = isDevUrl(url), el = $('#cvurl');
@@ -3474,7 +3516,7 @@ var Teacher = (function () {
     update: function () {
       var r1 = T.data.r1 || {}, st = stats(r1), series = [], bub = [], i, v, hl = T.ui.hl && r1[T.ui.hl] ? T.ui.hl : '';
       st.codes.forEach(function (c) { if (c !== hl) series.push({ vals: r1[c].s, cls: 'ghost', dots: false }); });
-      if (hl) series.push({ vals: r1[hl].s, cls: 'hl', r: 6, tag: hl + ' 號' });
+      if (hl) series.push({ vals: r1[hl].s, cls: 'hl', r: 6, tag: Who.n(hl) + '' });
       for (i = 0; i < 7; i++) for (v = 1; v <= 5; v++) if (st.cnt[i][v]) bub.push({ i: i, v: v, n: st.cnt[i][v] });
       setHTML($('#c1chart'), Chart.line({ w: 640, h: 300, r: 46, series: series, bubbles: bub, band: st.best, bandTag: st.best >= 0 ? '分數差最多' : '', label: '全班第一次評分' }) +
         '<p class="legend">圓圈越大，給這個分數的人越多。細線是每個人的線。</p>');
@@ -3487,16 +3529,16 @@ var Teacher = (function () {
           if (r1[c].s[b] === st.ev[b].hi) hiC.push(c);
           if (r1[c].s[b] === st.ev[b].lo) loC.push(c);
         });
-        // 一邊最多列 6 個代號（兩排），再多就只寫人數，才不會蓋到下面的句型
+        // 一邊最多列 6 個圖案（兩排），再多就只寫人數，才不會蓋到下面的句型
         var chips = function (list) {
-          return list.slice(0, 6).map(function (c) { return '<button type="button" class="chip' + (c === hl ? ' on' : '') + '" data-act="hl" data-c="' + c + '">' + c + ' 號</button>'; }).join('');
+          return list.slice(0, 6).map(function (c) { return '<button type="button" class="chip' + (c === hl ? ' on' : '') + '" data-act="hl" data-c="' + c + '">' + Who.h(c) + '</button>'; }).join('');
         };
         var more = function (list) { return list.length > 6 ? '<small>共 ' + list.length + ' 人</small>' : ''; };
         h = '<p class="pt">分數差最多</p><p class="evn">' + EVENTS[b].n + '</p>' +
           '<div class="row">最高 ' + pill(st.ev[b].hi) + ' 分' + more(hiC) + '<br>' + chips(hiC) + '</div><div class="row">最低 ' + pill(st.ev[b].lo) + ' 分' + more(loC) + '<br>' + chips(loC) + '</div>';
-        if (!hl) h += '<p class="pt">點代號，看那個人的線。</p>'; // 已經點了代號就不用再提示，位置留給下面的問題
+        if (!hl) h += '<p class="pt">點圖案，看那個人的線。</p>'; // 已經點了圖案就不用再提示，位置留給下面的問題
         if (hl) {
-          bar = '<span class="whoq"><b>' + hl + ' 號</b>「' + EVENTS[b].n + '」給 ' + pill(r1[hl].s[b]) + ' 分' + (r1[hl].m[b] ? '，心情詞是「' + esc(r1[hl].m[b]) + '」' : '') +
+          bar = '<span class="whoq"><b>' + Who.h(hl) + '</b>「' + EVENTS[b].n + '」給 ' + pill(r1[hl].s[b]) + ' 分' + (r1[hl].m[b] ? '，心情詞是「' + esc(r1[hl].m[b]) + '」' : '') +
             (r1[hl].e[b].replace(/\s/g, '') ? '，證據是：' + esc(r1[hl].e[b]) : '。請你唸一句課文。') + '</span>';
         }
       }
@@ -3541,7 +3583,7 @@ var Teacher = (function () {
           n++;
           Object.keys(rep).forEach(function (f) { if (rep[f].to === c && rep[f].t) rn++; });
           cards += '<button type="button" class="kwcard" data-act="zoomkey" data-c="' + c + '">' + (rn ? '<span class="rp">回應 ' + rn + '</span>' : '') +
-            '<span class="kh"><span class="cno">' + c + ' 號</span>' + (r.ev >= 0 ? EVENTS[r.ev].n : '') + ' ' + pill(r.from) + ' → ' + pill(r.to) + '</span>' +
+            '<span class="kh"><span class="cno">' + Who.n(c) + '</span>' + (r.ev >= 0 ? EVENTS[r.ev].n : '') + ' ' + pill(r.from) + ' → ' + pill(r.to) + '</span>' +
             '<span class="ke">' + esc(r.e) + '</span></button>';
         });
         // 一欄超過 4 張，證據只留一行；超過 6 張，只留標題那一行（點卡片看全部），再多就往下捲
@@ -3663,7 +3705,7 @@ var Teacher = (function () {
       list.slice(0, 12).forEach(function (c) {
         var rx = rxText(c, true);
         h += '<button type="button" class="wlc" data-act="read" data-c="' + c + '"><span class="wi"><span class="wh">' + (rx ? '<span class="rxs">' + rx + '</span>' : '') +
-          '<span class="cno">' + c + ' 號</span></span><span class="wt">' + esc(textOfW(w[c])) + '</span></span></button>';
+          '<span class="cno">' + Who.n(c) + '</span></span><span class="wt">' + esc(textOfW(w[c])) + '</span></span></button>';
       });
       setHTML(el, h || '<p class="empty">還沒有同學分享。</p>');
       setText('wlsum', '可以分享 ' + list.length + ' 篇　先不公開 ' + priv + ' 篇' + (ing ? '　還在寫 ' + ing + ' 人' : '') +
@@ -3688,18 +3730,18 @@ var Teacher = (function () {
     if (z && z.kind === 'key' && (T.data.key || {})[z.c]) {
       var k = T.data.key[z.c], kk = keyById(k.key), rep = T.data.rep || {}, rs = '';
       Object.keys(rep).sort(byNum).forEach(function (f) {
-        if (rep[f].to === z.c && rep[f].t) rs += '<p><b>' + f + ' 號</b>' + (rep[f].st === 'differ' ? '有不同想法：' : (rep[f].st === 'agree' ? '同意：' : '')) + esc(rep[f].t) + '</p>';
+        if (rep[f].to === z.c && rep[f].t) rs += '<p><b>' + Who.n(f) + '</b>' + (rep[f].st === 'differ' ? '有不同想法：' : (rep[f].st === 'agree' ? '同意：' : '')) + esc(rep[f].t) + '</p>';
       });
-      h = '<div class="zoom"><div class="zoom-in"><p class="zh">' + z.c + ' 號<span>' + (kk ? kk.n : '') + '　' + (k.ev >= 0 ? EVENTS[k.ev].n : '') + ' ' + pill(k.from) + ' → ' + pill(k.to) + '</span></p>' +
+      h = '<div class="zoom"><div class="zoom-in"><p class="zh">' + Who.n(z.c) + '<span>' + (kk ? kk.n : '') + '　' + (k.ev >= 0 ? EVENTS[k.ev].n : '') + ' ' + pill(k.from) + ' → ' + pill(k.to) + '</span></p>' +
         '<div class="zb"><div class="zt sm">' + esc(k.e) + '</div>' + (rs ? '<div class="zr">' + rs + '</div>' : '') + '</div>' + ZMORE +
         '<div class="zf"><span class="grow"></span><button type="button" class="btn" data-act="unzoom">關閉</button></div></div></div>';
     } else if (z && z.kind === 'w' && wallList().indexOf(z.c) >= 0) {
       var t = textOfW(T.data.w[z.c]), list = wallList();
-      h = '<div class="zoom"><div class="zoom-in"><p class="zh">' + z.c + ' 號<span>' + countChars(t) + ' 個字</span></p><div class="zb"><div class="zt' + ztCls(t, 110) + '">' + esc(t) + '</div></div>' + ZMORE +
+      h = '<div class="zoom"><div class="zoom-in"><p class="zh">' + Who.n(z.c) + '<span>' + countChars(t) + ' 個字</span></p><div class="zb"><div class="zt' + ztCls(t, 110) + '">' + esc(t) + '</div></div>' + ZMORE +
         '<div class="zf"><span class="grow">' + rxText(z.c) + '</span>' + (list.length > 1 ? '<button type="button" class="btn ghost" data-act="zprev">上一篇</button><button type="button" class="btn ghost" data-act="znext">下一篇</button>' : '') +
         '<button type="button" class="btn" data-act="unzoom">關閉</button></div></div></div>';
     } else if (z && z.kind === 'q' && (z.f === 'why' || z.f === 'calm') && Object.prototype.hasOwnProperty.call(T.data.cmp || {}, z.c) && String(T.data.cmp[z.c][z.f] || '').replace(/\s/g, '')) {
-      h = '<div class="zoom"><div class="zoom-in"><p class="zh">' + esc(z.c) + ' 號<span>' + (z.f === 'why' ? '是什麼讓我改變' : '誰做了什麼，讓「我」安心下來') + '</span></p>' +
+      h = '<div class="zoom"><div class="zoom-in"><p class="zh">' + Who.n(esc(z.c)) + '<span>' + (z.f === 'why' ? '是什麼讓我改變' : '誰做了什麼，讓「我」安心下來') + '</span></p>' +
         '<div class="zb"><div class="zt' + ztCls(T.data.cmp[z.c][z.f], 130) + '">' + esc(T.data.cmp[z.c][z.f]) + '</div></div>' + ZMORE + '<div class="zf"><span class="grow"></span><button type="button" class="btn" data-act="unzoom">關閉</button></div></div></div>';
     } else {
       T.ui.zoom = null;
@@ -3723,21 +3765,21 @@ var Teacher = (function () {
     var el = $('#menu');
     if (!el) return;
     if (!T.ui.menu) { setHTML(el, ''); return; }
-    var n = T.stage.n || 12, h = '<div class="menu" data-act="menubg"><div class="menu-in"><div class="mh"><h2>選單</h2><button type="button" class="link" data-act="menu">關閉</button></div>';
+    var n = T.stage.n || Who.N, h = '<div class="menu" data-act="menubg"><div class="menu-in"><div class="mh"><h2>選單</h2><button type="button" class="link" data-act="menu">關閉</button></div>';
     h += '<div class="mrow"><span class="ml">學生人數</span><button type="button" class="cb" data-act="nminus" aria-label="少一人">－</button><b class="mn">' + n + '</b><button type="button" class="cb" data-act="nplus" aria-label="多一人">＋</button></div>';
     h += '<div class="mrow"><span class="ml">學生網址</span><input class="inp" id="murl" type="url" aria-label="學生網址" value="' + esc(studentUrl()) + '"><button type="button" class="btn sm" data-act="saveurl">存起來</button>' +
       note('url') +
       (isDevUrl(studentUrl()) ? '<p class="warn">這個網址結尾是 /dev，學生打不開。請到 Apps Script 的「部署」→「管理部署作業」，複製結尾是 /exec 的網址，貼在這裡再存。</p>'
         : '<p class="tip">第 1 頁的 QR Code 會用這個網址。網址不對時，貼上正確的再存。</p>') + '</div>';
     h += '<div class="mrow"><button type="button" class="btn sm" data-act="export">把資料匯出到試算表</button>' + note('export') + '<p class="tip">每換一個階段會自動匯出一次。</p></div>';
-    h += '<div class="mrow"><span class="ml">收回代號</span><div class="rel">';
-    T.taken.slice().sort(byNum).forEach(function (c) { h += '<button type="button" class="chip' + (T.ui.rel === c ? ' on' : '') + '" data-act="relpick" data-c="' + c + '">' + c + ' 號</button>'; });
+    h += '<div class="mrow"><span class="ml">收回圖案</span><div class="rel">';
+    T.taken.slice().sort(byNum).forEach(function (c) { h += '<button type="button" class="chip' + (T.ui.rel === c ? ' on' : '') + '" data-act="relpick" data-c="' + c + '">' + Who.n(c) + '</button>'; });
     h += (T.taken.length ? '' : '<span class="tip">還沒有人加入。</span>') + '</div>';
-    h += T.ui.rel ? '<div class="relask">要收回 ' + esc(T.ui.rel) + ' 號嗎？那臺機器會回到選代號的畫面。這個代號寫過的內容要怎麼處理？<br><button type="button" class="btn sm" data-act="rel" data-w="0">留著（同一位學生換機器）</button><button type="button" class="btn sm danger" data-act="rel" data-w="1">清掉（選錯代號，換別人用）</button><button type="button" class="btn sm ghost" data-act="relno">不要收回</button></div>'
-      : note('rel') + '<p class="tip">學生選錯代號，或要換一臺機器時，點那個代號把它收回，學生就能重選。</p>';
+    h += T.ui.rel ? '<div class="relask">要收回 ' + Who.n(esc(T.ui.rel)) + '嗎？那臺機器會回到選圖案的畫面。這個圖案寫過的內容要怎麼處理？<br><button type="button" class="btn sm" data-act="rel" data-w="0">留著（同一位學生換機器）</button><button type="button" class="btn sm danger" data-act="rel" data-w="1">清掉（選錯圖案，換別人用）</button><button type="button" class="btn sm ghost" data-act="relno">不要收回</button></div>'
+      : note('rel') + '<p class="tip">學生選錯圖案，或要換一臺機器時，點那個圖案把它收回，學生就能重選。</p>';
     h += '</div><div class="mrow"><button type="button" class="btn sm ghost" data-act="rewt">寫作重新計時</button><button type="button" class="btn sm ghost" data-act="ret0">上課時間重新計時</button><button type="button" class="btn sm ghost" data-act="full">全螢幕</button>' + note('time') + '</div>';
     h += '<div class="mrow">' + (T.ui.sure ? (T.ui.nobk ? '<p>備份沒有成功，資料還沒有清空。可以再試一次；還是不行，再選「不備份，直接清空」。</p><button type="button" class="btn sm danger" data-act="reset">再試一次</button><button type="button" class="btn sm ghost" data-act="resetnb">不備份，直接清空</button>'
-      : '<p>真的要清空嗎？學生的代號和所有紀錄都會清掉，試算表會先留一份備份。</p><button type="button" class="btn sm danger" data-act="reset">清空</button>') + '<button type="button" class="btn sm ghost" data-act="unsure">不要</button>'
+      : '<p>真的要清空嗎？學生的圖案和所有紀錄都會清掉，試算表會先留一份備份。</p><button type="button" class="btn sm danger" data-act="reset">清空</button>') + '<button type="button" class="btn sm ghost" data-act="unsure">不要</button>'
       : '<button type="button" class="btn sm ghost" data-act="sure">清空資料，開新的一堂課</button>' + note('reset')) + '</div>';
     h += '<div class="mrow"><button type="button" class="link" data-act="leave">離開老師畫面</button></div></div></div>';
     // 重畫以後，捲到的位置和正在打的網址要留著
@@ -3788,8 +3830,8 @@ var Teacher = (function () {
   ACT.unzoom = function () { T.ui.zoom = null; paintZoom(); };
   ACT.zprev = function () { zstep(-1); };
   ACT.znext = function () { zstep(1); };
-  ACT.nminus = function () { T.stage.n = Math.max(2, (T.stage.n || 12) - 1); pushStage(); live(); };
-  ACT.nplus = function () { T.stage.n = Math.min(40, (T.stage.n || 12) + 1); pushStage(); live(); };
+  ACT.nminus = function () { T.stage.n = Math.max(2, (T.stage.n || Who.N) - 1); pushStage(); live(); };
+  ACT.nplus = function () { T.stage.n = Math.min(Who.N, (T.stage.n || Who.N) + 1); pushStage(); live(); };
   ACT.saveurl = function () {
     var el = $('#murl'), v = el ? el.value.replace(/\s/g, '') : '';
     if (v && !/^https?:\/\//.test(v)) { say('網址要用 https:// 開頭。', 'url'); return; }
@@ -3826,7 +3868,7 @@ var Teacher = (function () {
         relAt[c] = Date.now();
         T.taken = T.taken.filter(function (x) { return x !== c; });
         if (wipe) KINDS.forEach(function (k) { if (T.data[k]) delete T.data[k][c]; });
-        T.ui.msg = c + ' 號收回了，' + (wipe ? '寫過的內容也清掉了。' : '寫過的內容留著。');
+        T.ui.msg = Who.n(c) + '收回了，' + (wipe ? '寫過的內容也清掉了。' : '寫過的內容留著。');
         T.ui.at = 'rel';
         live();
       }
@@ -3894,6 +3936,37 @@ var Teacher = (function () {
   return { start: start, stop: stop, x: { T: function () { return T; }, SLIDE: SLIDE, ACT: ACT, h1: h1, ask: ask, note: note, live: live, renderSlide: renderSlide, paintZoom: paintZoom, go: go } };
 })();
 
+/* ── pics.js（代號的圖案） ── */
+/* ========== 代號：八種山裡的動植物。資料裡還是 1 到 8，畫面上只看得到圖案和名字 ========== */
+var Who = (function () {
+  var ICO = [{"n":"飛鼠","p":[["#C98F55","M32 22L7 11Q13 22 11 33Q9 42 5 52Q18 47 27 52L37 52Q46 47 59 52Q55 42 53 33Q51 22 57 11Z"],["#8A5A2E","M28 46Q22 55 27 62Q32 65 37 62Q42 55 36 46Z"],["#8A5A2E","M22.5 35a9.5 15 0 1 0 19 0a9.5 15 0 1 0 -19 0z"],["#F3DFC0","M26.5 38a5.5 10 0 1 0 11 0a5.5 10 0 1 0 -11 0z"],["#8A5A2E","M20 9.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z"],["#8A5A2E","M36 9.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z"],["#9B6938","M20.5 17a11.5 10 0 1 0 23 0a11.5 10 0 1 0 -23 0z"],["#F3DFC0","M26 21.5a6 4 0 1 0 12 0a6 4 0 1 0 -12 0z"],["#fff","M22.9 16a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0z"],["#fff","M33.9 16a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0z"],["#22181A","M24.3 16.2a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z"],["#22181A","M34.7 16.2a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z"],["#5A2E2A","M30.2 20.3a1.8 1.3 0 1 0 3.6 0a1.8 1.3 0 1 0 -3.6 0z"],["#8A5A2E","M4.2 11a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z"],["#8A5A2E","M54.2 11a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z"],["#8A5A2E","M3.2 52a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z"],["#8A5A2E","M55.2 52a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z"]]},{"n":"山羌","p":[["#A8562A","M22 25Q7 24 3 13Q15 9 26 20Z"],["#A8562A","M42 25Q57 24 61 13Q49 9 38 20Z"],["#F0C3A2","M20 22Q11 21 8 15Q15 14 23 20Z"],["#F0C3A2","M44 22Q53 21 56 15Q49 14 41 20Z"],["#6B4A2B","M24 21L21 9Q21 5 24 4Q25 8 28 12L29 21Z"],["#6B4A2B","M40 21L43 9Q43 5 40 4Q39 8 36 12L35 21Z"],["#C36C32","M18 27Q20 17 32 17Q44 17 46 27Q47 38 41 47Q41 60 32 60Q23 60 23 47Q17 38 18 27Z"],["","M24 19L30 33","#4A2A18",3],["","M40 19L34 33","#4A2A18",3],["#F6E6D0","M24.5 52a7.5 7 0 1 0 15 0a7.5 7 0 1 0 -15 0z"],["#2B1D1A","M28 48.5a4 2.8 0 1 0 8 0a4 2.8 0 1 0 -8 0z"],["#22181A","M21.8 35a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#22181A","M36.2 35a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#fff","M24.7 34a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z"],["#fff","M39.1 34a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z"]]},{"n":"穿山甲","p":[["#D8BE9C","M20 46L18 57Q22 59 26 57L27 46Z"],["#D8BE9C","M36 46L36 57Q40 59 44 57L44 46Z"],["#8B6F4E","M13 47Q9 20 33 18Q54 18 56 38Q57 49 62 56Q49 60 42 49Z"],["#C6AA82","M21.6 20Q22 28 26 29Q30 28 30.4 20Q26 17 21.6 20Z","#6E5438",1.1],["#C6AA82","M29.6 20Q30 28 34 29Q38 28 38.4 20Q34 17 29.6 20Z","#6E5438",1.1],["#C6AA82","M37.6 20Q38 28 42 29Q46 28 46.4 20Q42 17 37.6 20Z","#6E5438",1.1],["#B79A73","M15.6 26Q16 34 20 35Q24 34 24.4 26Q20 23 15.6 26Z","#6E5438",1.1],["#B79A73","M23.6 26Q24 34 28 35Q32 34 32.4 26Q28 23 23.6 26Z","#6E5438",1.1],["#B79A73","M31.6 26Q32 34 36 35Q40 34 40.4 26Q36 23 31.6 26Z","#6E5438",1.1],["#B79A73","M39.6 26Q40 34 44 35Q48 34 48.4 26Q44 23 39.6 26Z","#6E5438",1.1],["#B79A73","M47.6 26Q48 34 52 35Q56 34 56.4 26Q52 23 47.6 26Z","#6E5438",1.1],["#C6AA82","M12.1 32.5Q12.5 40.5 16.5 41.5Q20.5 40.5 20.9 32.5Q16.5 29.5 12.1 32.5Z","#6E5438",1.1],["#C6AA82","M20.1 32.5Q20.5 40.5 24.5 41.5Q28.5 40.5 28.9 32.5Q24.5 29.5 20.1 32.5Z","#6E5438",1.1],["#C6AA82","M28.1 32.5Q28.5 40.5 32.5 41.5Q36.5 40.5 36.9 32.5Q32.5 29.5 28.1 32.5Z","#6E5438",1.1],["#C6AA82","M36.1 32.5Q36.5 40.5 40.5 41.5Q44.5 40.5 44.9 32.5Q40.5 29.5 36.1 32.5Z","#6E5438",1.1],["#C6AA82","M44.1 32.5Q44.5 40.5 48.5 41.5Q52.5 40.5 52.9 32.5Q48.5 29.5 44.1 32.5Z","#6E5438",1.1],["#B79A73","M15.6 39Q16 47 20 48Q24 47 24.4 39Q20 36 15.6 39Z","#6E5438",1.1],["#B79A73","M23.6 39Q24 47 28 48Q32 47 32.4 39Q28 36 23.6 39Z","#6E5438",1.1],["#B79A73","M31.6 39Q32 47 36 48Q40 47 40.4 39Q36 36 31.6 39Z","#6E5438",1.1],["#B79A73","M39.6 39Q40 47 44 48Q48 47 48.4 39Q44 36 39.6 39Z","#6E5438",1.1],["#B79A73","M47.6 39Q48 47 52 48Q56 47 56.4 39Q52 36 47.6 39Z","#6E5438",1.1],["#C6AA82","M44.6 46Q45 54 49 55Q53 54 53.4 46Q49 43 44.6 46Z","#6E5438",1.1],["#C6AA82","M51.6 46Q52 54 56 55Q60 54 60.4 46Q56 43 51.6 46Z","#6E5438",1.1],["#D8BE9C","M17 33Q8 34 2 48Q1 52 5 52Q14 52 19 47Z"],["#22181A","M9.6 43.5a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#4A3524","M2 50a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0z"],["#C6A57C","M14.3 40a2.2 3 0 1 0 4.4 0a2.2 3 0 1 0 -4.4 0z"]]},{"n":"樹蛙","p":[["#4E9A34","M12 44Q2 46 4 57L16 58Q18 50 20 47Z"],["#4E9A34","M52 44Q62 46 60 57L48 58Q46 50 44 47Z"],["#66B545","M9 39Q10 22 32 22Q54 22 55 39Q55 57 32 57Q9 57 9 39Z"],["#F3F5CF","M17 46Q32 54 47 46Q46 57 32 57Q18 57 17 46Z"],["#66B545","M8 20a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"],["#66B545","M36 20a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"],["#FFE38A","M11 19a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"],["#FFE38A","M39 19a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"],["#22181A","M15.4 19a2.6 5 0 1 0 5.2 0a2.6 5 0 1 0 -5.2 0z"],["#22181A","M43.4 19a2.6 5 0 1 0 5.2 0a2.6 5 0 1 0 -5.2 0z"],["","M15 41Q32 51 49 41","#2C6A1D",2.6],["#2C6A1D","M27.3 33a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z"],["#2C6A1D","M34.3 33a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z"],["#F0923B","M1.5 58a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#F0923B","M8 60a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#F0923B","M14.5 59a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#F0923B","M56.5 58a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#F0923B","M50 60a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"],["#F0923B","M43.5 59a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"]]},{"n":"山蘇","p":[["#3F8B3D","M32 57Q18.6 59.4 7 53.4Q1.8 51 -0.6 47.7Q3.2 46 8.9 46.8Q21.9 47.9 32 57Z"],["","M30.8 56.6L3.1 48.7","#2B6630",1.6],["#3F8B3D","M32 57Q42.1 47.9 55.1 46.8Q60.8 46 64.6 47.7Q62.2 51 57 53.4Q45.4 59.4 32 57Z"],["","M33.2 56.6L60.9 48.7","#2B6630",1.6],["#57A64B","M32 57Q16.3 51.9 6 39.3Q1.2 33.9 0 29.2Q4.9 29.7 10.9 33.7Q24.7 42.2 32 57Z"],["","M30.8 56L3.6 32.3","#2B6630",1.6],["#57A64B","M32 57Q39.3 42.2 53.1 33.7Q59.1 29.7 64 29.2Q62.8 33.9 58 39.3Q47.7 51.9 32 57Z"],["","M33.2 56L60.4 32.3","#2B6630",1.6],["#6CBB57","M32 57Q18.1 43.6 12.8 25.1Q10.1 16.9 10.7 11.4Q15.4 14.4 19.9 21.8Q30.6 37.8 32 57Z"],["","M31.2 55.3L13.2 16.6","#2B6630",1.6],["#6CBB57","M32 57Q33.4 37.8 44.1 21.8Q48.6 14.4 53.3 11.4Q53.9 16.9 51.2 25.1Q45.9 43.6 32 57Z"],["","M32.8 55.3L50.8 16.6","#2B6630",1.6],["#86CC69","M32 57Q25 38 28 18Q29 9 32 4Q35 9 36 18Q39 38 32 57Z"],["","M32 55L32 10","#2B6630",1.6],["#6B4A2B","M24 56Q32 50 40 56Q38 62 32 62Q26 62 24 56Z"]]},{"n":"山櫻花","p":[["#EC6FA0","M32 33C17 27 16 9 27 5L32 10L37 5C48 9 47 27 32 33Z"],["#E4588F","M32 33C33.1 16.9 49.9 10.4 57.1 19.6L53.9 25.9L60.2 29.1C59.8 40.8 42.3 45.4 32 33Z"],["#EC6FA0","M32 33C47.7 29 59.1 43 52.5 52.7L45.5 51.6L44.4 58.6C33.2 61.8 23.4 46.7 32 33Z"],["#E4588F","M32 33C40.6 46.7 30.8 61.8 19.6 58.6L18.5 51.6L11.5 52.7C4.9 43 16.3 29 32 33Z"],["#EC6FA0","M32 33C21.7 45.4 4.2 40.8 3.8 29.1L10.1 25.9L6.9 19.6C14.1 10.4 30.9 16.9 32 33Z"],["","M32 30L32 18","#B32A63",1.4],["","M34.9 32.1L46.3 28.4","#B32A63",1.4],["","M33.8 35.4L40.8 45.1","#B32A63",1.4],["","M30.2 35.4L23.2 45.1","#B32A63",1.4],["","M29.1 32.1L17.7 28.4","#B32A63",1.4],["#B32A63","M26.5 33a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0z"],["#FFD75E","M35.7 25.3a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#FFD75E","M39.1 35.9a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#FFD75E","M30.1 42.5a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#FFD75E","M21.1 35.9a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#FFD75E","M24.5 25.3a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"],["#FFD75E","M29.8 33a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0z"]]},{"n":"楓香","p":[["","M32 45L33 62","#9C4A1C",3.4],["#E2702E","M32 47Q24 52 15 50Q18 46 15 41Q8 33 2 24Q13 24 22 28Q24 14 32 3Q40 14 42 28Q51 24 62 24Q56 33 49 41Q46 46 49 50Q40 52 32 47Z"],["#EF8E45","M32 47Q23 30 32 6Q41 30 32 47Z"],["","M32 47L32 12","#A84A18",1.9],["","M32 46L9 28","#A84A18",1.9],["","M32 46L55 28","#A84A18",1.9]]},{"n":"橡實","p":[["#6E4826","M29 14L28 4Q32 2 35 4L35 14Z"],["#CF9450","M14 29Q14 48 32 61Q50 48 50 29Z"],["#E4B679","M20 33Q21 46 30 54Q24 42 25 33Z"],["#8A5C33","M9 28Q8 12 32 11Q56 12 55 28Q55 34 32 34Q9 34 9 28Z"],["","M12 23Q32 29 52 23","#5F3D1F",1.6],["","M17 17Q32 22 47 17","#5F3D1F",1.6],["","M20 14L16 32","#5F3D1F",1.6],["","M28 11.5L26 33.5","#5F3D1F",1.6],["","M36 11.5L38 33.5","#5F3D1F",1.6],["","M44 14L48 32","#5F3D1F",1.6]]}], memo = {};
+  function n(c) { var x = ICO[c - 1]; return x ? x.n : c + ' 號'; }
+  function svg(c) {
+    var x = ICO[c - 1];
+    if (!x) return String(c);
+    if (!memo[c]) memo[c] = '<svg class="wi" viewBox="0 0 64 64" aria-hidden="true">' + x.p.map(function (s) {
+      return '<path d="' + s[1] + '" fill="' + (s[0] || 'none') + '"' + (s[2] ? ' stroke="' + s[2] + '" stroke-width="' + s[3] + '" stroke-linecap="round" stroke-linejoin="round"' : '') + '/>';
+    }).join('') + '</svg>';
+    return memo[c];
+  }
+  function h(c) { return ICO[c - 1] ? '<span class="who">' + svg(c) + n(c) + '</span>' : c + ' 號'; }
+  /** 畫在輸出的圖片上。 */
+  function draw(g, c, x, y, size) {
+    var it = ICO[c - 1];
+    if (!it || !window.Path2D) return;
+    g.save();
+    g.translate(x, y);
+    g.scale(size / 64, size / 64);
+    g.lineCap = g.lineJoin = 'round';
+    it.p.forEach(function (s) {
+      var p = new Path2D(s[1]);
+      if (s[0]) { g.fillStyle = s[0]; g.fill(p); }
+      if (s[2]) { g.strokeStyle = s[2]; g.lineWidth = s[3]; g.stroke(p); }
+    });
+    g.restore();
+  }
+  return { N: ICO.length, n: n, svg: svg, h: h, draw: draw };
+})();
 /* ── book.js（課文證據） ── */
 /* ========== 課文：上了鎖放在網頁裡。老師的 QR Code（網址後面有 #k=…）才打得開，沒有鑰匙的人只看得到亂碼 ========== */
 var Book = (function () {
@@ -3974,7 +4047,7 @@ var Book = (function () {
     if (!off && says(n).length > LIMIT) return null;
     return put(slot, n);
   }
-  /** 框的句子縮成很短的代號，放進 QR Code：段＋第幾句到第幾句，用三十六進位。 */
+  /** 框的句子縮成很短的圖案，放進 QR Code：段＋第幾句到第幾句，用三十六進位。 */
   function pack(slot, e) {
     if (!par) return '';
     return runs(get(slot, e).ids).map(function (r) { return r[0].charAt(0) + parseInt(r[0].slice(2), 10).toString(36) + parseInt(r[r.length - 1].slice(2), 10).toString(36); }).join('-');
@@ -4192,10 +4265,10 @@ var Solo = DAHAI_ROLE === 'teacher' ? (function () {
   var X = Teacher.x, SLIDE = X.SLIDE, ACT = X.ACT;
   var E = { open: false, r: 1, c: 1, i: 0, paste: false, box: '', msg: '', d: { r1: {}, r2: {} } };
 
-  /* ───── 資料：照原版的方式加入代號、存紀錄 ───── */
+  /* ───── 資料：照原版的方式加入圖案、存紀錄 ───── */
   function call(o) { return JSON.parse(DAHAI_LOCAL.api(JSON.stringify(o))); }
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-  function people() { return X.T().stage.n || 12; }
+  function people() { return X.T().stage.n || Who.N; }
   function key(c) { return 'solo00000000' + c; }
   function read() {
     var res = call({ a: 'poll', w: 'r1,r2' });
@@ -4211,7 +4284,7 @@ var Solo = DAHAI_ROLE === 'teacher' ? (function () {
       T.taken.push(String(c));
     }
     res = call({ a: 'save', c: String(c), k: key(c), recs: recs });
-    if (!res.ok) { // 代號的記號對不上（例如資料是別的方式留下的）：重新接手再存一次
+    if (!res.ok) { // 圖案的記號對不上（例如資料是別的方式留下的）：重新接手再存一次
       call({ a: 'join', c: String(c), k: key(c), force: 1 });
       res = call({ a: 'save', c: String(c), k: key(c), recs: recs });
     }
@@ -4260,21 +4333,21 @@ var Solo = DAHAI_ROLE === 'teacher' ? (function () {
         '<p><button type="button" class="btn sm" data-act="entread">讀進來</button> <button type="button" class="btn sm ghost" data-act="entcopy">把這裡的分數複製出去</button></p></div></div>';
       setHTML(el, h);
     } else {
-      h += '<div class="ent-b"><div class="ent-g' + (n > 13 ? ' many' : '') + '" id="entg"><table><thead><tr><th>代號</th>';
+      h += '<div class="ent-b"><div class="ent-g' + (n > 13 ? ' many' : '') + '" id="entg"><table><thead><tr><th>圖案</th>';
       EVENTS.forEach(function (e) { h += '<th>' + e.a + '<br>' + e.b + '</th>'; });
       h += '</tr></thead><tbody>';
       for (c = 1; c <= n; c++) {
         s = scores(r, c);
         w = r === 2 ? scores(1, c) : [];
-        h += '<tr class="' + (c === E.c ? 'now' : '') + '"><th>' + c + '</th>';
-        for (i = 0; i < 7; i++) h += '<td><button type="button" class="ec' + (c === E.c && i === E.i ? ' on' : '') + '" data-act="entcell" data-c="' + c + '" data-i="' + i + '" aria-label="' + c + ' 號，' + EVENTS[i].n + '">' + CELL(s[i], w[i]) + '</button></td>';
+        h += '<tr class="' + (c === E.c ? 'now' : '') + '"><th>' + Who.h(c) + '</th>';
+        for (i = 0; i < 7; i++) h += '<td><button type="button" class="ec' + (c === E.c && i === E.i ? ' on' : '') + '" data-act="entcell" data-c="' + c + '" data-i="' + i + '" aria-label="' + Who.n(c) + '，' + EVENTS[i].n + '">' + CELL(s[i], w[i]) + '</button></td>';
         h += '</tr>';
       }
-      h += '</tbody></table></div><div class="ent-k"><p class="ent-w"><b>' + E.c + ' 號</b>' + EVENTS[E.i].n + '</p>';
+      h += '</tbody></table></div><div class="ent-k"><p class="ent-w"><b>' + Who.h(E.c) + '</b>' + EVENTS[E.i].n + '</p>';
       for (i = 5; i >= 1; i--) h += '<button type="button" class="ek s' + i + '" data-act="entnum" data-v="' + i + '"><b>' + i + '</b>' + SCALE[i].t + '</button>';
       h += '<button type="button" class="btn sm ghost" data-act="entnum" data-v="0">擦掉這一格</button>';
-      if (r === 2) h += '<button type="button" class="btn sm ghost" data-act="entsame">' + E.c + ' 號其他照第一次</button><button type="button" class="btn sm ghost" data-act="entall">全班空格照第一次</button>';
-      h += '<p class="ent-t">也可以按鍵盤 1 到 5。' + (r === 1 ? '填完會跳到下一格、下一號。' : '') + '</p></div></div></div>';
+      if (r === 2) h += '<button type="button" class="btn sm ghost" data-act="entsame">' + Who.n(E.c) + '其他照第一次</button><button type="button" class="btn sm ghost" data-act="entall">全班空格照第一次</button>';
+      h += '<p class="ent-t">也可以按鍵盤 1 到 5。' + (r === 1 ? '填完會跳到下一格、下一個人。' : '') + '</p></div></div></div>';
       var g = $('#entg'), top = g ? g.scrollTop : 0;
       setHTML(el, h);
       g = $('#entg');
@@ -4323,7 +4396,7 @@ var Solo = DAHAI_ROLE === 'teacher' ? (function () {
     start();
     paint();
   }
-  function start() { // 從第一個還沒填滿的代號開始
+  function start() { // 從第一個還沒填滿的圖案開始
     var n = people(), c, i, s;
     E.c = 1; E.i = 0;
     for (c = 1; c <= n; c++) {
@@ -4333,10 +4406,11 @@ var Solo = DAHAI_ROLE === 'teacher' ? (function () {
   }
   function close() { E.open = false; paint(); X.live(); }
 
-  /** 讀貼上的文字：一列一個孩子，七個分數；前面有代號、後面有「7/7」也可以。 */
+  /** 讀貼上的文字：一列一個孩子，七個分數；前面有圖案、後面有「7/7」也可以。 */
   function parse(t) {
     var out = [], at = 0;
     String(t || '').replace(/[０-９]/g, function (x) { return String.fromCharCode(x.charCodeAt(0) - 65248); }).split(/\r?\n/).forEach(function (line) {
+      for (var w = 1; w <= Who.N; w++) if (line.indexOf(Who.n(w)) === 0) line = w + line.slice(Who.n(w).length);
       if (!line || /[\u4e00-\u9fff]/.test(line)) return;
       var cells = line.indexOf('\t') >= 0 ? line.split('\t') : (/^\s*[1-5]{7}\s*$/.test(line) ? line.trim().split('') : line.trim().split(/[,，、\s]+/));
       cells = cells.map(function (x) { return x.trim(); });
@@ -4357,7 +4431,7 @@ var Solo = DAHAI_ROLE === 'teacher' ? (function () {
   ACT.entnum = function (el, d) { number(parseInt(d('v'), 10)); };
   ACT.entsame = function () {
     var c = E.c;
-    E.msg = same(c) ? c + ' 號其他的分數照第一次。' : c + ' 號沒有空格，或第一次還沒填。';
+    E.msg = same(c) ? Who.n(c) + '其他的分數照第一次。' : Who.n(c) + '沒有空格，或第一次還沒填。';
     if (countOf(scores(2, c)) === 7 && c < people()) { E.c = c + 1; E.i = 0; }
     paint();
   };
@@ -4450,7 +4524,7 @@ var Solo = DAHAI_ROLE === 'teacher' ? (function () {
     html: function () {
       var h = cover();
       return h.slice(0, h.indexOf('<div class="cv-r">')) + '<div class="cv-r solo"><p class="cv-how">桌上準備好</p><ul class="need"><li>課本</li><li>學習單</li><li>鉛筆和紅筆</li></ul>' +
-        '<p class="cv-how">記得自己的代號</p><div class="dots" id="dots"></div><div id="cvold"></div></div>';
+        '<p class="cv-how">記得自己的圖案</p><div class="dots" id="dots"></div><div id="cvold"></div></div>';
     },
     update: function () {
       var n = people(), sz = n > 30 ? ' sz4' : (n > 20 ? ' sz3' : (n > 12 ? ' sz2' : '')), k;
@@ -4497,27 +4571,33 @@ if (DAHAI_ROLE === 'teacher') (function () {
   var here = location.href.split(/[?#]/)[0];
 
   function url() {
-    var T = X.T(), n = T.stage.n || 12, u = T.stage.url || (location.protocol === 'https:' ? here : '');
+    var T = X.T(), n = T.stage.n || Who.N, u = T.stage.url || (location.protocol === 'https:' ? here : '');
     u = u.replace(/#.*$/, '');
-    return u && n !== 12 && u.indexOf('?') < 0 ? u + '?n=' + n : u; // 人數不是 12，孩子的畫面就跟著放那麼多個代號
+    return u && n !== Who.N && u.indexOf('?') < 0 ? u + '?n=' + n : u; // 人數不是 8，孩子的畫面就跟著放那麼多個圖案
   }
   function kidUrl() { var u = url(); return u && Book.key() ? u + '#k=' + Book.key() : u; } // 有鑰匙，孩子的畫面才有課文
   Book.on(function () { if (X.T() && X.T().mode === 'deck') X.live(); });
+
+  (function () { // 以前開過、存成 12 人的電腦，改成 8 個圖案
+    var s = DAHAI_BOOK.props.getProperty('stage'), st = s && JSON.parse(s);
+    if (st && st.n > Who.N) { st.n = Who.N; DAHAI_BOOK.props.setProperty('stage', JSON.stringify(st)); }
+  })();
 
   /* ───── 封面 ───── */
   var cover = SLIDE.cover.html, coverUp = SLIDE.cover.update;
   SLIDE.cover = {
     html: function () {
       var h = cover();
-      return '<div class="cv-m">' + Peaks('0 0 840 420') + '</div>' + h.slice(0, h.indexOf('<div class="cv-r solo">')).replace(/<p class="cv-s">[\s\S]*?<\/p>/, '').replace(/<svg class="ridgeart"[\s\S]*?<\/svg>/, '') + '<div class="cv-r gh"><div class="qr" id="qr"></div><p class="cv-how" id="cvhow"></p><p class="cv-url" id="cvurl"></p><div id="cvold"></div></div>';
+      return '<div class="cv-m">' + Peaks('0 0 840 420') + '</div>' + h.slice(0, h.indexOf('<div class="cv-r solo">')).replace(/<p class="cv-s">[\s\S]*?<\/p>/, '').replace(/<svg class="ridgeart"[\s\S]*?<\/svg>/, '') + '<div class="cv-r gh"><div class="qr" id="qr"></div><p class="cv-how" id="cvhow"></p><p class="cv-url" id="cvurl"></p><div class="cv-who" id="cvwho"></div><div id="cvold"></div></div>';
     },
     update: function () {
       var u = url(), svg = u ? QR.svg(kidUrl(), 300) : '', q = $('#qr');
       coverUp();
       setHTML(q, svg);
       if (q) q.style.display = svg ? '' : 'none';
-      setHTML($('#cvhow'), svg ? '掃 QR Code，選你的代號' : '還沒有孩子的網址');
-      setHTML($('#cvurl'), svg ? esc(u) + (Book.key() ? '' : '<b class="nokey">孩子的畫面還沒有課文。請用老師的完整網址再開一次。</b>') : (u ? '網址太長，畫不出 QR Code。請到選單換一個短一點的網址。' : '放上網路以後，這裡會自己出現 QR Code。也可以到選單，貼上孩子的網址。'));
+      setHTML($('#cvwho'), codesList(X.T().stage.n || Who.N).map(function (c) { return '<span>' + Who.svg(c) + Who.n(c) + '</span>'; }).join(''));
+      setHTML($('#cvhow'), svg ? '掃 QR Code，選你的圖案' : '還沒有孩子的網址');
+      setHTML($('#cvurl'), svg ? esc(u) + (Book.key() ? '' : '<b class="nokey">孩子的畫面還沒有課文。這是舊的網址，請改開結尾有「#k=」的老師網址。</b>') : (u ? '網址太長，畫不出 QR Code。請到選單換一個短一點的網址。' : '放上網路以後，這裡會自己出現 QR Code。也可以到選單，貼上孩子的網址。'));
       $('#cvurl').className = 'cv-url' + (svg ? '' : ' warn');
     }
   };
@@ -4585,7 +4665,7 @@ if (DAHAI_ROLE === 'teacher') (function () {
   /* ───── 讀短文：交換 iPad，也可以把孩子輸出的圖片放上來 ───── */
   SLIDE.wall = {
     html: function () {
-      var h = X.h1('讀同學的短文') + '<div class="two gh-w"><ol class="stp"><li>和旁邊的同學交換 iPad，讀他的短文。</li><li>按自己的代號，選一個寫得清楚的地方：<span class="says">';
+      var h = X.h1('讀同學的短文') + '<div class="two gh-w"><ol class="stp"><li>和旁邊的同學交換 iPad，讀他的短文。</li><li>按自己的圖案，選一個寫得清楚的地方：<span class="says">';
       RXS.forEach(function (r) { h += '<b>' + r.n + '</b>'; });
       return h + '</span></li><li>換回自己的 iPad，到「輸出作品」，按「輸出並分享」。</li></ol><div class="side"><p class="pt">大家的作品</p><div class="gh-g" id="pics"></div>' +
         '<label class="tiny gh-pick">選圖片<input type="file" id="picin" accept="image/*" multiple></label></div></div>';
@@ -4781,11 +4861,13 @@ var Sheet = (function () {
     var r1 = rec.r1, r2 = rec.r2.s, k = rec.key, w = rec.w, cw = (IN - 28) / 2, iw = cw - 52, out = [], a, b, i, t = textOfW(w), kk = keyById(k.key), ck = [];
     if (!hasAny(r2)) r2 = [0, 0, 0, 0, 0, 0, 0];
     out.push({ h: 104, d: function (x, y) {
-      var n = code + ' 號', d = new Date();
+      var n = Who.n(code), d = new Date();
       font(40, true);
-      var nw = g.measureText(n).width + 52;
+      var nw = g.measureText(n).width + 112;
       box(x, y, nw, 72, 36); g.fillStyle = C.forest; g.fill();
-      txt(n, x + 26, y + 50, 40, true, '#fff');
+      box(x + 6, y + 6, 60, 60, 30); g.fillStyle = '#fff'; g.fill();
+      Who.draw(g, code, x + 12, y + 12, 48);
+      txt(n, x + 84, y + 50, 40, true, '#fff');
       txt('把心情畫成一條線', x + nw + 26, y + 34, 36, true, C.forest);
       txt('與達駭黑熊走入山林', x + nw + 26, y + 68, 23, false, C.ink2);
       txt(d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate(), x + IN, y + 68, 22, false, C.ink2, 'right');
@@ -4805,7 +4887,7 @@ var Sheet = (function () {
     } }, para(has(t) ? t : '（短文還沒有寫）', 30, IN - 52, { lh: 1.72, color: has(t) ? C.ink : C.ink2 })];
     CHECKS.forEach(function (c, n) { if (w.ck[n]) ck.push('✓ ' + c); });
     if (has(t)) a.push(gap(8), para(countChars(t) + ' 個字' + (ck.length ? '　' + ck.join('　') : ''), 21, IN - 52, { color: C.ink2 }));
-    Object.keys(got).sort(byNum).forEach(function (c) { RXS.forEach(function (r) { if (r.id === got[c]) a.push(para(c + ' 號讀了，覺得寫得清楚的地方：' + r.n, 22, IN - 52, { bold: true, color: C.moss })); }); });
+    Object.keys(got).sort(byNum).forEach(function (c) { RXS.forEach(function (r) { if (r.id === got[c]) a.push(para(Who.n(c) + '讀了，覺得寫得清楚的地方：' + r.n, 22, IN - 52, { bold: true, color: C.moss })); }); });
     out.push(card(stack(a), IN, C.mist), gap(28));
 
     // 文化鑰匙｜改變和安心下來
@@ -4813,7 +4895,7 @@ var Sheet = (function () {
     if (kk) a.push(para(kk.n, 27, iw, { bold: true, color: C.forest }));
     if (k.ev >= 0) a.push(scoreRow(EVENTS[k.ev].n, k.from, k.to));
     if (has(k.e)) a.push(para(k.e, 24, iw));
-    if (rec.rep.to && has(rec.rep.t)) a.push(gap(12), para('我回應 ' + rec.rep.to + ' 號' + (rec.rep.st === 'differ' ? '：有不同想法' : (rec.rep.st === 'agree' ? '：我同意' : '')), 22, iw, { bold: true, color: C.moss }), para(rec.rep.t, 24, iw));
+    if (rec.rep.to && has(rec.rep.t)) a.push(gap(12), para('我回應 ' + Who.n(rec.rep.to) + '' + (rec.rep.st === 'differ' ? '：有不同想法' : (rec.rep.st === 'agree' ? '：我同意' : '')), 22, iw, { bold: true, color: C.moss }), para(rec.rep.t, 24, iw));
     if (a.length === 1) a.push(para('（還沒有寫）', 24, iw, { color: C.ink2 }));
     b = [title('分數的改變')];
     for (i = 0; i < 7; i++) if (r1.s[i] && r2[i] && r1.s[i] !== r2[i]) b.push(scoreRow(EVENTS[i].n, r1.s[i], r2[i]));
@@ -4870,7 +4952,7 @@ var Sheet = (function () {
 })();
 /* ── scan.js（收分數） ── */
 /* ========== 收分數：孩子的 iPad 出 QR Code，老師的鏡頭讀進來。資料只走鏡頭，不經過網路 ========== */
-/** 一個孩子的分數變成一小段字：dh1_代號_七個分數_心情詞_框的句子；第二次是 dh2_代號_七個分數。 */
+/** 一個孩子的分數變成一小段字：dh1_圖案_七個分數_心情詞_框的句子；第二次是 dh2_圖案_七個分數。 */
 var Pass = (function () {
   var D = '0123456789abcdefghijklmnopqrstuvwxyz';
   function hex(t) { return unescape(encodeURIComponent(t)).split('').map(function (c) { return ('0' + c.charCodeAt(0).toString(16)).slice(-2); }).join(''); }
@@ -4884,22 +4966,22 @@ var Pass = (function () {
     var i = p.indexOf('z'), a = (i < 0 ? p : p.slice(0, i)).split('').map(function (c) { return MOODS[D.indexOf(c) - 10] || ''; }).filter(Boolean), own = i < 0 ? '' : unhex(p.slice(i + 1));
     return (own ? a.concat([own]) : a).join('、');
   }
-  function plain(r, c, s) { return 'dh' + r + '_' + c + '_' + s.map(int15).join(''); }
+  function plain(r, c, s, tag) { return 'dh' + r + '_' + c + (tag || '') + '_' + s.map(int15).join(''); }
   /** 孩子自己的那一段。字太多，QR Code 會太密，就先少放自己寫的心情詞，再少放證據。 */
-  function mine(r, c, rec) {
-    var base = plain(r, c, rec['r' + r].s), tries;
+  function mine(r, c, rec, tag) {
+    var base = plain(r, c, rec['r' + r].s, tag), tries;
     if (r === 2) return base;
     function full(own, fr) { return base + '_' + rec.r1.m.map(function (m) { return moods(m, own); }).join('.') + '_' + (fr ? rec.r1.e.map(function (e, i) { return Book.pack('r' + i, e); }).join('.') : ''); }
     tries = [full(true, true), full(false, true), full(false, false)].filter(function (t) { return t.length <= 130; });
     return tries[0] || base;
   }
   function read(t) {
-    var m = /^dh([12])_(\d{1,2})_([0-5]{7})(?:_([a-z0-9.]*)_([a-z0-9.\-]*))?$/.exec(String(t || '').trim()), o, i, a, b;
+    var m = /^dh([12])_(\d{1,2})([a-z]{2})?_([0-5]{7})(?:_([a-z0-9.]*)_([a-z0-9.\-]*))?$/.exec(String(t || '').trim()), o, i, a, b;
     if (!m || !isCode(m[2])) return null;
-    o = { r: parseInt(m[1], 10), c: parseInt(m[2], 10), s: m[3].split('').map(Number), m: [], e: [] };
+    o = { r: parseInt(m[1], 10), c: parseInt(m[2], 10), tag: m[3] || '', s: m[4].split('').map(Number), m: [], e: [] };
     if (!hasAny(o.s)) return null;
-    a = (m[4] || '').split('.');
-    b = (m[5] || '').split('.');
+    a = (m[5] || '').split('.');
+    b = (m[6] || '').split('.');
     for (i = 0; i < 7; i++) { o.m.push(moodText(a[i] || '')); o.e.push(Book.unpack(b[i] || '')); }
     return o;
   }
@@ -4908,7 +4990,7 @@ var Pass = (function () {
 
 var Scan = DAHAI_ROLE === 'teacher' ? (function () {
   var X = Teacher.x, W = { open: false, st: null, tok: 0, tick: 0, r: 1, msg: '', bad: false, cam: '', cams: [], last: '', at: 0 }, box = null, cv = null, au = null;
-  function n() { return X.T().stage.n || 12; }
+  function n() { return X.T().stage.n || Who.N; }
   function raws() { return store.getJ('raw') || {}; }
   function page() { return W.r === 2 ? 11 : 6; } // 第 12 頁、第 7 頁
   function count(r) { var k = 0, c; for (c = 1; c <= 40; c++) if (countOf(Solo.scores(r, c)) === 7) k++; return k; }
@@ -4918,12 +5000,12 @@ var Scan = DAHAI_ROLE === 'teacher' ? (function () {
     var h = '', c, k, top = Math.max(n(), 1);
     if (!box || !W.open) return;
     for (c = 41; c > top; c--) if (countOf(Solo.scores(W.r, c - 1))) { top = c - 1; break; }
-    for (c = 1; c <= top; c++) { k = countOf(Solo.scores(W.r, c)); h += '<span class="' + (k === 7 ? 'on' : (k ? 'part' : '')) + '">' + c + '</span>'; }
+    for (c = 1; c <= top; c++) { k = countOf(Solo.scores(W.r, c)); h += '<span class="' + (k === 7 ? 'on' : (k ? 'part' : '')) + '" title="' + Who.n(c) + '">' + Who.svg(c) + '</span>'; }
     setHTML($('#scg'), h);
     setHTML($('#scn'), (W.r === 2 ? '第二次' : '第一次') + '評分：收到 <b>' + count(W.r) + '</b>／' + n() + ' 人');
-    setHTML($('#scm'), esc(W.msg || '請孩子把 QR Code 對著鏡頭'));
+    setHTML($('#scm'), (W.msg && W.who ? Who.svg(W.who) : '') + '<span>' + esc(W.msg || '請孩子把 QR Code 對著鏡頭') + '</span>');
     $('#scm').className = 'sc-m' + (W.bad ? ' bad' : (W.msg ? ' ok' : ''));
-    setHTML($('#scf'), (X.T().slide !== page() || narrow() ? '<button type="button" class="btn sm" data-s="page">看第 ' + (page() + 1) + ' 頁</button>' : '') +
+    setHTML($('#scf'), (W.clash ? '<button type="button" class="btn sm danger" data-s="use">換成後來這個人的</button>' : '') + (X.T().slide !== page() || narrow() ? '<button type="button" class="btn sm" data-s="page">看第 ' + (page() + 1) + ' 頁</button>' : '') +
       '<button type="button" class="btn sm ghost" data-s="send">傳到電腦</button>' + (W.cams.length > 1 ? '<button type="button" class="btn sm ghost" data-s="cam">換鏡頭</button>' : ''));
   }
   function narrow() { return window.innerWidth < 900; }
@@ -4960,10 +5042,11 @@ var Scan = DAHAI_ROLE === 'teacher' ? (function () {
     sound();
     if (b === 'close') close();
     else if (b === 'page') { X.go(page()); if (narrow()) close(); else paint(); }
+    else if (b === 'use' && W.clash) { b = W.clash; W.clash = ''; take(b, true); }
     else if (b === 'send') send();
     else if (b === 'cam') { i = W.cams.indexOf(W.cam); W.cam = W.cams[(i + 1) % W.cams.length]; start(); }
   }
-  function tell(t, bad) { W.msg = t; W.bad = !!bad; paint(); }
+  function tell(t, bad, c) { W.msg = t; W.bad = !!bad; W.who = c || 0; paint(); }
 
   /* ───── 鏡頭 ───── */
   function stop() {
@@ -5038,17 +5121,24 @@ var Scan = DAHAI_ROLE === 'teacher' ? (function () {
     store.setJ('raw', a);
     return true;
   }
-  function take(text) {
-    var o, was, now = Date.now();
-    if (text === W.last && now - W.at < 3000) { W.at = now; return; } // 同一張還在鏡頭前面
+  function take(text, sure) {
+    var o, was, now = Date.now(), a = raws();
+    if (!sure && text === W.last && now - W.at < 3000) { W.at = now; return; } // 同一張還在鏡頭前面
     W.last = text; W.at = now;
     o = Pass.read(text);
     if (!o) { tell('這不是分數的 QR Code。請孩子按「給老師看我的分數」。', true); return; }
     was = Solo.scores(o.r, o.c);
     W.r = o.r;
-    if (!keep(o, text)) { tell(o.c + ' 號沒有存進去，請再給鏡頭看一次。', true); W.last = ''; return; }
+    W.clash = '';
+    if (!sure && o.tag && [1, 2].some(function (r) { var p = Pass.read(a[r + '_' + o.c]); return p && p.tag && p.tag !== o.tag && hasAny(Solo.scores(r, o.c)); })) {
+      W.clash = text;
+      tell('已經收過另一個' + Who.n(o.c) + '了。請後來的人換一個圖案，再給鏡頭看一次。', true, o.c);
+      return;
+    }
+    if (sure) { delete a[(3 - o.r) + '_' + o.c]; store.setJ('raw', a); }
+    if (!keep(o, text)) { tell(Who.n(o.c) + '沒有存進去，請再給鏡頭看一次。', true, o.c); W.last = ''; return; }
     beep();
-    tell(countOf(was) && was.join('') !== o.s.join('') ? o.c + ' 號更新了' : o.c + ' 號收到了');
+    tell(countOf(was) && was.join('') !== o.s.join('') ? Who.n(o.c) + '更新了' : Who.n(o.c) + '收到了', false, o.c);
     X.live();
   }
 
@@ -5128,7 +5218,7 @@ var Scan = DAHAI_ROLE === 'teacher' ? (function () {
 var Kid = DAHAI_ROLE === 'student' ? (function () {
   var X = Student.x, VIEWS = X.VIEWS, ACT = X.ACT;
   var STEPS = [['sort', '排順序'], ['rate1', '第一次評分'], ['keys', '文化鑰匙'], ['rate2', '第二次評分'], ['compare', '看兩條線'], ['write', '寫一段話'], ['share', '交換讀'], ['end', '輸出作品']];
-  var m = /[?&]n=(\d{1,2})/.exec(location.search), shown = m ? Math.max(2, Math.min(40, parseInt(m[1], 10))) : 12;
+  var m = /[?&]n=(\d{1,2})/.exec(location.search), shown = m ? Math.max(2, Math.min(Who.N, parseInt(m[1], 10))) : Who.N;
   var P = null, from = '', saidOut = '';
   function S() { return X.S(); }
   function has(t) { return !!(t && String(t).replace(/\s/g, '')); }
@@ -5178,7 +5268,7 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
   }
   function head() { return '<nav class="ktabs" id="ktabs" aria-label="步驟">' + tabsHTML() + '</nav>'; }
   function foot() {
-    return '<div id="kqr">' + qrHTML() + '</div><div class="kfoot" id="kfoot">' + footHTML() + '</div><p class="kchg"><button type="button" class="link" data-act="askwipe">代號選錯了，或換下一位同學用</button></p><div id="kpop"></div>';
+    return '<div id="kqr">' + qrHTML() + '</div><div class="kfoot" id="kfoot">' + footHTML() + '</div><p class="kchg"><button type="button" class="link" data-act="askwipe">換圖案，或換下一位同學用</button></p><div id="kpop"></div>';
   }
   /** 每按一下、每打一個字以後，更新步驟列和下一步。 */
   function after() {
@@ -5195,14 +5285,19 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
     var r = round();
     return r && countOf(S().rec['r' + r].s) === 7 ? '<button type="button" class="btn big kqrb" data-act="showqr">給老師看我的分數</button>' : '';
   }
+  /** 這一次使用的記號：兩個人選到同一個圖案，老師收分數的時候才看得出來。 */
+  function tag() {
+    var t = store.get('tag'), L = 'abcdefghijkmnpqrstuvwxyz';
+    if (!t) { t = L.charAt(Math.floor(Math.random() * L.length)) + L.charAt(Math.floor(Math.random() * L.length)); store.set('tag', t); }
+    return t;
+  }
   ACT.showqr = function () {
     var r = round();
     if (!r) return;
-    pop('<div class="kask kqrs"><h2>' + esc(S().me.c) + ' 號，' + (r === 2 ? '第二次' : '第一次') + '評分</h2>' + QR.svg(Pass.mine(r, S().me.c, S().rec), 520) +
+    pop('<div class="kask kqrs"><h2>' + Who.h(S().me.c) + '，' + (r === 2 ? '第二次' : '第一次') + '評分</h2>' + QR.svg(Pass.mine(r, S().me.c, S().rec, tag()), 520) +
       '<p>把 iPad 轉過去，對著老師的鏡頭。聽到「嗶」，就可以拿回來。</p><p class="kbtns"><button type="button" class="btn" data-act="unpop">關閉</button></p></div>');
   };
   ACT.go = function (el, d) { go(d('v')); };
-  ACT.more = function () { shown = 40; S().stage = stage(); X.paintJoin(); var b = $('#kmore'); if (b) b.style.display = 'none'; };
   ACT.teacher = function () { location.href = location.href.split(/[?#]/)[0] + '?role=teacher'; };
 
   VIEWS.watch = {
@@ -5254,11 +5349,11 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
   };
   ACT.skip = function () { game().skip = true; keep(); go('rate1'); };
 
-  /* ───── 同學的代號 ───── */
+  /* ───── 同學的圖案 ───── */
   function whoHTML(on, act) {
     var h = '';
     codesList(Math.max(shown, parseInt(on, 10) || 0)).forEach(function (c) {
-      if (c !== S().me.c) h += '<button type="button" class="chip' + (on === c ? ' on' : '') + '" data-act="' + act + '" data-c="' + c + '" aria-pressed="' + (on === c ? 'true' : 'false') + '">' + c + ' 號</button>';
+      if (c !== S().me.c) h += '<button type="button" class="chip' + (on === c ? ' on' : '') + '" data-act="' + act + '" data-c="' + c + '" aria-pressed="' + (on === c ? 'true' : 'false') + '">' + Who.h(c) + '</button>';
     });
     return h;
   }
@@ -5266,7 +5361,7 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
   /* ───── 文化鑰匙：讀旁邊同學的 iPad，回應寫在自己的 iPad ───── */
   function peers() {
     return '<h3>讀旁邊同學的卡片，回應一句</h3><p class="lead">看他的 iPad，讀他寫的卡片。回應寫在自己的 iPad 上，寫好了唸給他聽。</p>' +
-      '<p class="q">你讀的是幾號的卡片？</p><div class="moods" id="kwho">' + whoHTML(S().rec.rep.to, 'pickrep') + '</div><div id="reply">' + X.replyHTML() + '</div>';
+      '<p class="q">你讀的是誰的卡片？</p><div class="moods" id="kwho">' + whoHTML(S().rec.rep.to, 'pickrep') + '</div><div id="reply">' + X.replyHTML() + '</div>';
   }
   ACT.pickrep = function (el, d) {
     var r = S().rec.rep;
@@ -5288,19 +5383,19 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
   /* ───── 交換 iPad，讀短文 ───── */
   function gotHTML() {
     var g = got(), h = '';
-    Object.keys(g).sort(byNum).forEach(function (c) { RXS.forEach(function (r) { if (r.id === g[c]) h += '<span class="rxc">' + c + ' 號：<b>' + r.n + '</b></span>'; }); });
+    Object.keys(g).sort(byNum).forEach(function (c) { RXS.forEach(function (r) { if (r.id === g[c]) h += '<span class="rxc">' + Who.h(c) + '：<b>' + r.n + '</b></span>'; }); });
     return h ? '<p class="q">同學送給我</p><p class="rxgot">' + h + '</p>' : '';
   }
   function swapHTML() {
     var w = S().rec.w, me = S().me.c, g = got(), h;
     if (!w.done) return '<h2>交換讀短文</h2><p class="lead">短文按了「寫好了」，才和旁邊的同學交換。</p>';
     if (w.share === false) return '<h2>這一篇先不公開</h2><p class="lead">不用交換 iPad。可以聽同學唸他的短文，說出一個寫得清楚的地方。</p><p class="tip">想分享了，按「再改一下」，改選「可以分享」。</p>';
-    h = '<h2>交換 iPad，讀短文</h2><p class="lead">和旁邊的同學交換 iPad。讀完這一篇，選一個「寫得清楚的地方」送給 ' + esc(me) + ' 號。</p>' +
-      '<p class="q">讀的人，你是幾號？</p><div class="moods">' + whoHTML(from, 'reader') + '</div><p class="q">哪裡寫得清楚？</p><div class="moods">';
+    h = '<h2>交換 iPad，讀短文</h2><p class="lead">和旁邊的同學交換 iPad。讀完這一篇，選一個「寫得清楚的地方」送給 ' + Who.n(esc(me)) + '。</p>' +
+      '<p class="q">讀的人，你是哪一個？</p><div class="moods">' + whoHTML(from, 'reader') + '</div><p class="q">哪裡寫得清楚？</p><div class="moods">';
     RXS.forEach(function (r) { h += '<button type="button" class="chip' + (from && g[from] === r.id ? ' on' : '') + '" data-act="clear3" data-v="' + r.id + '"' + (from ? '' : ' disabled') + '>' + r.n + '</button>'; });
     h += '</div>';
-    if (!from) h += '<p class="tip">先選你的代號。</p>';
-    else if (g[from]) h += '<p class="bigok kthx">' + ICON.check + '送出了。請把 iPad 還給 ' + esc(me) + ' 號。</p>';
+    if (!from) h += '<p class="tip">先選你的圖案。</p>';
+    else if (g[from]) h += '<p class="bigok kthx">' + ICON.check + '送出了。請把 iPad 還給 ' + Who.n(esc(me)) + '。</p>';
     return h;
   }
   VIEWS.share = {
@@ -5328,7 +5423,7 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
       if (!w.done) miss.push('短文');
       setTimeout(function () { if (S().view === 'end') { make(); showPic(); } }, 60);
       return '<section class="task"><h2>輸出我的作品</h2>' +
-        '<p class="lead">兩條線、鑰匙、證據和短文，都放在一張圖片裡。圖片上只有代號，沒有名字。</p>' +
+        '<p class="lead">兩條線、鑰匙、證據和短文，都放在一張圖片裡。圖片上只有圖案，沒有名字。</p>' +
         (miss.length ? '<p class="notice">還沒完成：' + miss.join('、') + '。可以按上面的步驟回去寫，也可以先輸出。</p>' : '') +
         '<p class="kstart"><button type="button" class="btn big" data-act="export">輸出並分享</button></p><p class="ksay" id="ksay" aria-live="polite">' + saidOut + '</p>' +
         '<p><button type="button" class="btn ghost" data-act="bigpic">看大圖、存圖片</button></p>' +
@@ -5348,7 +5443,7 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
     try { P.file = new File([P.blob], name, { type: 'image/png' }); } catch (e) {}
     return P;
   }
-  function showPic() { X.soft('ridge', '<button type="button" class="kpicbtn" data-act="bigpic" aria-label="看大圖"><img src="' + P.url + '" alt="' + S().me.c + ' 號的作品"></button>'); }
+  function showPic() { X.soft('ridge', '<button type="button" class="kpicbtn" data-act="bigpic" aria-label="看大圖"><img src="' + P.url + '" alt="' + Who.n(S().me.c) + '的作品"></button>'); }
   ACT.export = function () {
     var p = make(), d = { files: [p.file] }, can = false;
     try { can = !!(p.file && navigator.share && navigator.canShare && navigator.canShare(d)); } catch (e) {}
@@ -5365,7 +5460,7 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
   };
   ACT.bigpic = function () {
     var p = make();
-    pop('<div class="kbig"><div class="kbar"><p>長按圖片，選「加入照片」或「分享」。</p><a class="btn" data-act="saved" href="' + (window.URL && URL.createObjectURL ? URL.createObjectURL(p.blob) : p.url) + '" download="' + p.name + '">下載圖片</a><button type="button" class="btn ghost" data-act="unpop">關閉</button></div><img src="' + p.url + '" alt="' + S().me.c + ' 號的作品"></div>');
+    pop('<div class="kbig"><div class="kbar"><p>長按圖片，選「加入照片」或「分享」。</p><a class="btn" data-act="saved" href="' + (window.URL && URL.createObjectURL ? URL.createObjectURL(p.blob) : p.url) + '" download="' + p.name + '">下載圖片</a><button type="button" class="btn ghost" data-act="unpop">關閉</button></div><img src="' + p.url + '" alt="' + Who.n(S().me.c) + '的作品"></div>');
   };
   ACT.saved = function () { store.set('out', '1'); };
 
@@ -5380,16 +5475,38 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
   }
   ACT.askwipe = function () {
     var c = esc(S().me.c), w = wrote();
-    pop('<div class="kask"><h2>' + (w ? '要清空這臺 iPad 嗎？' : '重新選代號嗎？') + '</h2>' +
-      (w ? '<p><b>' + c + ' 號</b>的分數、卡片和短文都會清掉，救不回來。</p>' + (store.get('out') === '1' ? '' : '<p class="notice">' + c + ' 號還沒有輸出作品。</p>') : '<p>現在是 <b>' + c + ' 號</b>，還沒有寫東西。</p>') +
+    pop('<div class="kask"><h2>' + (w ? '要清空這臺 iPad 嗎？' : '重新選圖案嗎？') + '</h2>' +
+      (w ? '<p><b>' + Who.n(c) + '</b>的分數、卡片和短文都會清掉，救不回來。</p>' + (store.get('out') === '1' ? '' : '<p class="notice">' + Who.n(c) + '還沒有輸出作品。</p>') : '<p>現在是 <b>' + Who.n(c) + '</b>，還沒有寫東西。</p>') +
+      (w ? '<p class="kkeep"><button type="button" class="btn ghost" data-act="asknew">只換圖案，寫的都留著</button></p>' : '') +
       '<p class="kbtns"><button type="button" class="btn ghost" data-act="unpop">不要，回去</button><button type="button" class="btn' + (w ? ' danger' : '') + '" data-act="wipe">' + (w ? '清空，換下一位' : '重新選') + '</button></p></div>');
   };
   ACT.unpop = function () { pop(''); };
+  /* 兩個人選到同一個圖案：換一個，寫過的都留著 */
+  ACT.asknew = function () {
+    var h = '';
+    codesList(shown).forEach(function (c) { if (c !== S().me.c) h += '<button type="button" class="code" data-act="newme" data-c="' + c + '">' + Who.svg(c) + '<b>' + Who.n(c) + '</b></button>'; });
+    pop('<div class="kask"><h2>換成哪一個圖案？</h2><p>寫過的都會留著。</p><div class="codes">' + h + '</div><p class="kbtns"><button type="button" class="btn ghost" data-act="unpop">不換了</button></p></div>');
+  };
+  ACT.newme = function (el, d) {
+    var c = d('c'), k = rid(), r;
+    pop('');
+    DAHAI_BOOK.props.setProperties({}, true);
+    book();
+    r = JSON.parse(DAHAI_LOCAL.api(JSON.stringify({ a: 'join', c: c, k: k, force: 1 })));
+    if (!r.ok) return;
+    S().me = { c: c, k: k };
+    store.setJ('me', S().me);
+    S().taken = [c];
+    KINDS.forEach(function (x) { Saver.put(x, 100); });
+    P = null;
+    S().view = '';
+    X.route();
+  };
   ACT.wipe = function () {
     Saver.clear();
     setTimeout(function () { // 等正在存的那一筆存完再清
       X.lost('gone');
-      ['step', 'got', 'out', 'keyin', 'sort', 'frames'].forEach(function (k) { store.del(k); });
+      ['step', 'got', 'out', 'keyin', 'sort', 'frames', 'tag'].forEach(function (k) { store.del(k); });
       DAHAI_BOOK.props.setProperties({}, true);
       book();
       P = null; G = null; from = ''; saidOut = '';
