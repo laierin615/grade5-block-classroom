@@ -676,9 +676,6 @@ h1,h2,h3,p,ul,ol{margin:0}
 .ent-g th:first-child{width:122px}
 .ent-g tbody th{font-size:20px;text-align:left;padding-left:8px;height:62px}
 .ent-g tbody th .wi{width:42px;height:42px;vertical-align:-14px;margin-right:6px}
-.cv-who{display:flex;flex-wrap:wrap;margin:8px 0 0}
-.cv-who span{width:25%;font-size:19px;line-height:1.3;color:var(--forest);font-weight:700;padding:3px 0}
-.cv-who .wi{display:block;width:54px;height:54px;margin:0 auto}
 #cvold p{margin-top:8px}
 .sc-g span{width:52px;height:52px;padding:6px;line-height:0}
 .sc-g .wi{display:block;width:100%;height:100%;opacity:.28}
@@ -695,6 +692,33 @@ h1,h2,h3,p,ul,ol{margin:0}
 .ent-w b{display:block;margin:0}
 .cc-side .chip{margin:2px 3px;padding:2px 11px 2px 6px;min-height:36px;font-size:18px;white-space:nowrap}
 .cc-side p{line-height:1.35}
+
+/* ───── 封面：八個 QR Code 分散在山裡 ───── */
+.cv-m{width:1280px;height:640px}
+.cv-h{position:absolute;left:38px;top:20px;white-space:nowrap}
+.cv-h .cv-k{font-size:22px}
+.cv-h h1{font-size:52px;line-height:1.2;color:var(--forest);font-weight:800}
+.cv-h .cv-how{font-size:26px;margin-top:2px;color:var(--moss)}
+.cq{position:absolute;width:204px;padding:0 0 8px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(15,31,27,.28);text-align:center;color:var(--forest)}
+.cq>svg{display:block;width:204px;height:204px}
+.cq span{display:block;margin-top:-6px;font-size:27px;line-height:44px;font-weight:800;white-space:nowrap}
+.cq .wi{width:44px;height:44px;margin-right:8px;vertical-align:middle}
+.cq.bare{color:var(--forest);opacity:1;padding:14px 0 10px}
+.cq.bare .wi{display:block;width:120px;height:120px;margin:0 auto 4px}
+.cq.bare span{margin:0}
+.cv-b{position:absolute;left:690px;top:562px;width:326px;text-align:center}
+.cv-b .cv-url{margin:0;max-height:none}
+.cv-b .cv-url.warn{font-size:18px;line-height:1.4;background:#fff;border-radius:12px;padding:8px 12px}
+.cv-b .nokey{margin:0;background:#fff;border-radius:12px;padding:6px 10px;font-size:17px}
+.cv-b .cv-old .tiny{white-space:nowrap}
+.cv-b .cv-old{margin-top:6px;font-size:18px;line-height:1.5;background:#fff;border-radius:12px;padding:6px 8px}
+.cq-big{flex-direction:row;align-items:center;justify-content:center}
+.cq-big>svg{flex:none}
+.cq-n{width:300px;margin-left:40px;text-align:center;color:var(--forest);font-size:52px}
+.cq-n .wi{display:block;width:200px;height:200px;margin:0 auto 8px}
+.cq-n b{display:block}
+.cq-n .btn{margin-top:36px;font-size:24px}
+.look .wi{width:130px;height:130px}
 </style>
 </head>
 <body>
@@ -2341,6 +2365,7 @@ var Student = (function () {
       }
       route();
       if (S.me) Saver.flush();
+      Kid.arrive();
       loop();
     }).catch(function (e) {
       if (!active) return;
@@ -4587,23 +4612,28 @@ if (DAHAI_ROLE === 'teacher') (function () {
   })();
 
   /* ───── 封面 ───── */
-  var cover = SLIDE.cover.html, coverUp = SLIDE.cover.update;
+  var coverUp = SLIDE.cover.update;
+  /* 八個 QR Code 分開放：鏡頭不會同時照到兩個，孩子也不會擠在一起。[左, 上] */
+  var SPOT = [[38, 156], [330, 172], [654, 14], [1034, 44], [158, 436], [452, 452], [756, 292], [1042, 424]];
+  function one(c) { var u = kidUrl(); return u + (u.indexOf('#') < 0 ? '#' : '&') + 'c=' + c; } // 掃了就直接是那個圖案
   SLIDE.cover = {
     html: function () {
-      var h = cover();
-      return '<div class="cv-m">' + Peaks('0 0 840 420') + '</div>' + h.slice(0, h.indexOf('<div class="cv-r solo">')).replace(/<p class="cv-s">[\s\S]*?<\/p>/, '').replace(/<svg class="ridgeart"[\s\S]*?<\/svg>/, '') + '<div class="cv-r gh"><div class="qr" id="qr"></div><p class="cv-how" id="cvhow"></p><p class="cv-url" id="cvurl"></p><div class="cv-who" id="cvwho"></div><div id="cvold"></div></div>';
+      return '<div class="cv-m">' + Peaks('0 0 840 420') + '</div><div class="cv-h"><p class="cv-k">五年級國語　第十一課</p><h1>與達駭黑熊走入山林</h1><p class="cv-how" id="cvhow"></p></div>' +
+        '<div id="cvqr"></div><div class="cv-b"><p class="cv-url" id="cvurl"></p><div id="cvold"></div></div>';
     },
     update: function () {
-      var u = url(), svg = u ? QR.svg(kidUrl(), 300) : '', q = $('#qr');
+      var u = url(), can = !!u && !!QR.svg(one(1), 10);
       coverUp();
-      setHTML(q, svg);
-      if (q) q.style.display = svg ? '' : 'none';
-      setHTML($('#cvwho'), svg && !Book.key() ? '' : codesList(X.T().stage.n || Who.N).map(function (c) { return '<span>' + Who.svg(c) + Who.n(c) + '</span>'; }).join(''));
-      setHTML($('#cvhow'), svg ? '掃 QR Code，選你的圖案' : '還沒有孩子的網址');
-      setHTML($('#cvurl'), svg ? esc(u) + (Book.key() ? '' : '<b class="nokey">孩子的畫面還沒有課文。這是舊的網址，請改開結尾有「#k=」的老師網址。</b>') : (u ? '網址太長，畫不出 QR Code。請到選單換一個短一點的網址。' : '放上網路以後，這裡會自己出現 QR Code。也可以到選單，貼上孩子的網址。'));
-      $('#cvurl').className = 'cv-url' + (svg ? '' : ' warn');
+      setHTML($('#cvqr'), codesList(X.T().stage.n || Who.N).map(function (c, i) {
+        return '<button type="button" class="cq' + (can ? '' : ' bare') + '" style="left:' + SPOT[i][0] + 'px;top:' + SPOT[i][1] + 'px"' + (can ? ' data-act="bigqr" data-c="' + c + '"' : ' disabled') + ' aria-label="' + Who.n(c) + (can ? '的 QR Code，按一下放大' : '') + '">' +
+          (can ? QR.svg(one(c), 204) : '') + '<span>' + Who.svg(c) + Who.n(c) + '</span></button>';
+      }).join(''));
+      setHTML($('#cvhow'), can ? '掃自己的圖案，就可以開始' : '還沒有孩子的網址');
+      setHTML($('#cvurl'), can ? (Book.key() ? '' : '<b class="nokey">孩子的畫面還沒有課文。這是舊的網址，請改開結尾有「#k=」的老師網址。</b>') : (u ? '網址太長，畫不出 QR Code。請到選單換一個短一點的網址。' : '放上網路以後，這裡會自己出現 QR Code。也可以到選單，貼上孩子的網址。'));
+      $('#cvurl').className = 'cv-url' + (can ? '' : ' warn');
     }
   };
+  ACT.bigqr = function (el, d) { X.T().ui.zoom = { kind: 'pic', c: d('c') }; X.paintZoom(); };
   window.GhMenu = function () {
     return '<div class="mrow"><span class="ml">孩子的網址</span><input class="inp" id="murl" type="url" aria-label="孩子的網址" placeholder="https://" value="' + esc(X.T().stage.url || (location.protocol === 'https:' ? here : '')) + '"><button type="button" class="btn sm" data-act="saveurl">存起來</button>' + X.note('url') +
       '<p class="tip">第 1 頁的 QR Code 會用這個網址。</p></div><div class="mrow"><button type="button" class="btn sm ghost" data-act="kid">看孩子的畫面</button><button type="button" class="btn sm ghost" data-act="copykid">複製孩子的網址</button>' + X.note('copy') + '<p class="tip">' + (Book.key() ? '複製的網址有課文，掃不到 QR Code 時可以傳給孩子。只給班上用，不要公開。' : '還沒有課文。請用老師的完整網址再開一次。') + '</p></div>';
@@ -4696,6 +4726,7 @@ if (DAHAI_ROLE === 'teacher') (function () {
   ACT.pic = function (el, d) { show(parseInt(d('i'), 10)); };
   ACT.picgo = function (el, d) { show(X.T().ui.zoom.i + parseInt(d('v'), 10)); };
   window.GhPic = function (z) {
+    if (z.c) return '<div class="zoom gh-z"><div class="zoom-in cq-big">' + QR.svg(one(z.c), 560) + '<div class="cq-n">' + Who.svg(z.c) + '<b>' + Who.n(z.c) + '</b><button type="button" class="btn" data-act="unzoom">關閉</button></div></div></div>';
     return '<div class="zoom gh-z"><div class="zoom-in"><div class="zb"><img src="' + pics[z.i] + '" alt="孩子的作品"></div><div class="zf"><span class="grow">第 ' + (z.i + 1) + ' 張，共 ' + pics.length + ' 張　往下捲，看全部</span>' +
       (pics.length > 1 ? '<button type="button" class="btn ghost" data-act="picgo" data-v="-1">上一張</button><button type="button" class="btn ghost" data-act="picgo" data-v="1">下一張</button>' : '') +
       '<button type="button" class="btn" data-act="unzoom">關閉</button></div></div></div>';
@@ -5305,7 +5336,7 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
 
   VIEWS.watch = {
     html: function () {
-      return '<section class="ridge" id="ridge"></section><section class="task center"><div class="look">' + ICON.screen + '<h2>請看大螢幕</h2><p>聽老師說，也聽同學說。</p></div>' +
+      return '<section class="ridge" id="ridge"></section><section class="task center"><div class="look">' + Who.svg(S().me.c) + '<h2>你是' + Who.n(S().me.c) + '</h2><p>請看大螢幕，聽老師說，也聽同學說。</p></div>' +
         '<p class="kstart"><button type="button" class="btn big" data-act="go" data-v="sort">老師說開始了，進入第一關</button></p></section>';
     }
   };
@@ -5490,22 +5521,49 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
     codesList(shown).forEach(function (c) { if (c !== S().me.c) h += '<button type="button" class="code" data-act="newme" data-c="' + c + '">' + Who.svg(c) + '<b>' + Who.n(c) + '</b></button>'; });
     pop('<div class="kask"><h2>換成哪一個圖案？</h2><p>寫過的都會留著。</p><div class="codes">' + h + '</div><p class="kbtns"><button type="button" class="btn ghost" data-act="unpop">不換了</button></p></div>');
   };
-  ACT.newme = function (el, d) {
-    var c = d('c'), k = rid(), r;
-    pop('');
+  /** 這臺 iPad 改用這個圖案，存進去。 */
+  function sit(c) {
+    var k = rid(), r;
     DAHAI_BOOK.props.setProperties({}, true);
     book();
     r = JSON.parse(DAHAI_LOCAL.api(JSON.stringify({ a: 'join', c: c, k: k, force: 1 })));
-    if (!r.ok) return;
-    S().me = { c: c, k: k };
-    store.setJ('me', S().me);
+    if (r.ok) store.setJ('me', { c: c, k: k });
+    return r.ok;
+  }
+  ACT.newme = function (el, d) {
+    pop('');
+    become(d('c'));
+  };
+  function become(c) {
+    if (!sit(c)) return;
+    S().me = store.getJ('me');
     S().taken = [c];
     KINDS.forEach(function (x) { Saver.put(x, 100); });
     P = null;
     S().view = '';
     X.route();
   };
-  ACT.wipe = function () {
+  /* 掃了大螢幕上某個圖案的 QR Code：網址裡有 c=，直接用那個圖案，不用再選 */
+  var next = '', scan = /[#&]c=([1-8])(?=&|$)/.exec(location.hash);
+  function scanned() {
+    var c = scan[1], me = store.getJ('me');
+    try { history.replaceState(null, '', location.href.split('#')[0] + location.hash.replace(/([#&])c=[1-8](?=&|$)/, '').replace(/^&/, '#')); } catch (e) {} // 之後重新整理，不會又換回來
+    if (!me || !isCode(me.c)) sit(c);
+    else if (me.c !== c) next = c;
+  }
+  function arrive() { // 這臺 iPad 已經有人在用別的圖案
+    var c = next, me = S() && S().me;
+    if (!c || !me) return;
+    next = '';
+    if (!wrote() && at() < 0) { become(c); return; }
+    pop('<div class="kask"><h2>要換成' + Who.h(c) + '嗎？</h2><p>這臺 iPad 上有<b>' + Who.n(me.c) + '</b>做過的東西。</p>' + (store.get('out') === '1' ? '' : '<p class="notice">' + Who.n(me.c) + '還沒有輸出作品。</p>') +
+      '<p class="kkeep"><button type="button" class="btn ghost" data-act="unpop">不換，繼續用' + Who.n(me.c) + '</button></p>' +
+      '<p class="kkeep"><button type="button" class="btn ghost" data-act="newme" data-c="' + c + '">是同一個人，換圖案，做過的留著</button></p>' +
+      '<p class="kkeep"><button type="button" class="btn danger" data-act="wipe" data-c="' + c + '">換下一位，清空重新開始</button></p></div>');
+  }
+  window.addEventListener('hashchange', function () { if (/[#&]c=[1-8](?=&|$)/.test(location.hash)) location.reload(); }); // 網頁開著，又掃一次
+  ACT.wipe = function (el, d) {
+    var c = d('c');
     Saver.clear();
     setTimeout(function () { // 等正在存的那一筆存完再清
       X.lost('gone');
@@ -5517,7 +5575,7 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
       S().taken = [];
       S().stage = stage();
       document.body.classList.remove('popped');
-      X.route();
+      if (c) become(c); else X.route();
       window.scrollTo(0, 0);
     }, 60);
   };
@@ -5546,14 +5604,16 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
   Book.hold(function (ids) { if (framing()) { write(Book.toggle(slot(), said(), ids, false)); after(); } });
   Book.on(function () { // 課文打開了：正在評分或填卡片，就換成有課文的畫面
     if (!S() || !S().me || (S().view !== 'rate1' && S().view !== 'keys')) return;
-    var i = S().ui.ev;
+    var i = S().ui.ev, up = $('#kpop') ? $('#kpop').innerHTML : '';
     S().view = '';
     X.route();
     if (S().view === 'rate1' && i !== S().ui.ev) ACT.ev(null, function () { return String(i); });
+    if (up) X.soft('kpop', up); // 正在問的問題還在
   });
 
   if (!DAHAI_BOOK.props.getProperty('stage')) book();
-  return { stage: stage, head: head, foot: foot, after: after, peers: peers, got: gotHTML, evid: evid };
+  if (scan) scanned();
+  return { stage: stage, head: head, foot: foot, after: after, peers: peers, got: gotHTML, evid: evid, arrive: arrive };
 })() : null;
 Book.load();
 /* ── main.js ── */
