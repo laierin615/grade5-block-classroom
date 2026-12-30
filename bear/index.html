@@ -599,6 +599,13 @@ h1,h2,h3,p,ul,ol{margin:0}
 .tcard{display:block;width:152px;height:172px;margin:18px auto 0;border:3px solid var(--edge);border-radius:18px;background:#fff;padding:10px 4px;position:relative;text-align:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
 .tcard b{margin-top:8px}
 .tcard.ok{border-color:var(--moss);background:var(--mist);cursor:default}
+
+/* ───── 封面的山峰 ───── */
+.peaks{display:block;width:100%;height:100%}
+.join-hd .peaks{max-width:420px;height:195px;margin:0 auto 14px;border-radius:18px}
+.cv-m{position:absolute;left:0;bottom:0;width:812px;height:406px}
+.cv-r.gh{padding-left:30px;padding-right:30px}
+.cv-r.gh .cv-url{font-size:14.5px}
 </style>
 </head>
 <body>
@@ -2441,7 +2448,7 @@ var Student = (function () {
   }
   VIEWS.join = {
     html: function () {
-      return '<div class="join"><div class="join-hd">' + Chart.ridge(420, 150) + '<h1>把心情畫成一條線</h1><p class="sub">與達駭黑熊走入山林</p></div>' +
+      return '<div class="join"><div class="join-hd">' + Peaks('0 30 840 390') + '<h1>與達駭黑熊走入山林</h1></div>' +
         (S.notice ? '<p class="notice">' + esc(S.notice) + '</p>' : '') +
         '<h2>選你的代號</h2><div class="' + codesCls() + '" id="codes">' + codesHTML() + '</div><div id="ask">' + askHTML() + '</div>' +
         '<p class="fine">選自己的代號，不要寫名字。</p><p id="kmore"><button type="button" class="link" data-act="more">上面沒有我的代號</button></p><p class="foot"><button type="button" class="link" data-act="teacher">老師</button></p></div>';
@@ -3841,6 +3848,39 @@ var Teacher = (function () {
   return { start: start, stop: stop, x: { T: function () { return T; }, SLIDE: SLIDE, ACT: ACT, h1: h1, ask: ask, note: note, live: live, renderSlide: renderSlide, paintZoom: paintZoom } };
 })();
 
+/* ── peaks.js（封面的山峰） ── */
+/* ========== 封面的山峰（自己畫的圖案，和評分的折線無關） ========== */
+function Peaks(view) {
+  function tree(x, y, h, c) {
+    var w = h * 0.36, s = '', i, t, b, r;
+    for (i = 0; i < 3; i++) {
+      t = y - h + i * h * 0.24; b = t + h * 0.46; r = w * (0.5 + i * 0.25);
+      s += 'M' + x + ' ' + Math.round(t) + 'L' + Math.round(x + r) + ' ' + Math.round(b) + 'L' + Math.round(x - r) + ' ' + Math.round(b) + 'Z';
+    }
+    return '<path fill="' + c + '" d="' + s + 'M' + (x - 2) + ' ' + Math.round(y - h * 0.1) + 'h4V' + y + 'h-4Z"/>';
+  }
+  var s = '<svg class="peaks" viewBox="' + view + '" preserveAspectRatio="xMidYMax slice" aria-hidden="true">', i;
+  s += '<circle cx="640" cy="112" r="48" fill="#F7DCD7"/>';
+  // 遠山
+  s += '<path fill="#DCE8E2" d="M0 250L70 196L118 226L196 138L262 204L318 172L402 246L470 188L548 232L632 150L706 214L768 176L840 236V420H0Z"/>';
+  // 中間的山
+  s += '<path fill="#A9C6BA" d="M0 312L88 244L150 282L236 208L300 262L420 300L540 250L612 206L690 268L752 232L840 292V420H0Z"/>';
+  // 主峰：亮面、暗面、山頂的雪
+  s += '<path fill="#2F6B57" d="M120 420L268 214L306 236L420 60L438 170L402 232L452 300L420 420Z"/>';
+  s += '<path fill="#1E4239" d="M420 60L520 206L556 190L716 420H420L452 300L402 232L438 170Z"/>';
+  s += '<path fill="#FFFFFF" stroke="#8FB3A4" stroke-width="2" stroke-linejoin="round" d="M420 60L374 131L394 146L408 128L426 158L438 136L456 150L470 133Z"/>';
+  s += '<path fill="#CFE0D8" stroke="#8FB3A4" stroke-width="2" stroke-linejoin="round" d="M420 60L470 133L456 150L438 136L431 149Z"/>';
+  // 右邊的山
+  s += '<path fill="#3E7C67" d="M560 420L700 262L742 296L840 218V420Z"/><path fill="#2F6B57" d="M700 262L742 296L840 218V420H690L724 340Z"/>';
+  // 左邊的山
+  s += '<path fill="#3E7C67" d="M0 262L64 306L104 280L214 420H0Z"/><path fill="#2F6B57" d="M104 280L214 420H84L118 348Z"/>';
+  // 山腰的霧
+  s += '<path fill="#F7F9F7" opacity=".55" d="M0 352Q110 330 230 350T470 344T690 352T840 340V368Q730 382 600 368T340 372T120 374T0 372Z"/>';
+  // 近處的山坡和樹
+  s += '<path fill="#16332C" d="M0 392Q140 358 290 384T560 380T840 372V420H0Z"/>';
+  [[34, 392, 58], [66, 388, 76], [98, 384, 54], [150, 382, 44], [598, 384, 48], [640, 382, 68], [676, 380, 88], [712, 379, 62], [768, 378, 78], [806, 376, 54]].forEach(function (t) { s += tree(t[0], t[1], t[2], '#16332C'); });
+  return s + '</svg>';
+}
 /* ── sorter.js（拖拉排序） ── */
 /* ========== 拖拉排序：孩子的 iPad 和老師的大螢幕共用（手指、滑鼠都可以） ========== */
 var Sorter = (function () {
@@ -4268,7 +4308,7 @@ if (DAHAI_ROLE === 'teacher') (function () {
   SLIDE.cover = {
     html: function () {
       var h = cover();
-      return h.slice(0, h.indexOf('<div class="cv-r solo">')) + '<div class="cv-r gh"><div class="qr" id="qr"></div><p class="cv-how" id="cvhow"></p><p class="cv-url" id="cvurl"></p><div id="cvold"></div></div>';
+      return '<div class="cv-m">' + Peaks('0 0 840 420') + '</div>' + h.slice(0, h.indexOf('<div class="cv-r solo">')).replace(/<p class="cv-s">[\s\S]*?<\/p>/, '').replace(/<svg class="ridgeart"[\s\S]*?<\/svg>/, '') + '<div class="cv-r gh"><div class="qr" id="qr"></div><p class="cv-how" id="cvhow"></p><p class="cv-url" id="cvurl"></p><div id="cvold"></div></div>';
     },
     update: function () {
       var u = url(), svg = u ? QR.svg(u, 300) : '', q = $('#qr');
