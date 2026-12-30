@@ -3537,7 +3537,7 @@ var Teacher = (function () {
         };
         var more = function (list) { return list.length > 6 ? '<small>共 ' + list.length + ' 人</small>' : ''; };
         h = '<p class="pt">分數差最多</p><p class="evn">' + EVENTS[b].n + '</p>' +
-          '<div class="row">最高 ' + pill(st.ev[b].hi) + ' 分' + more(hiC) + '<br>' + chips(hiC) + '</div><div class="row">最低 ' + pill(st.ev[b].lo) + ' 分' + more(loC) + '<br>' + chips(loC) + '</div>';
+          '<div class="row">最高 ' + pill(st.ev[b].hi) + ' 分' + more(hiC) + ' ' + chips(hiC) + '</div><div class="row">最低 ' + pill(st.ev[b].lo) + ' 分' + more(loC) + ' ' + chips(loC) + '</div>';
         if (!hl) h += '<p class="pt">點圖案，看那個人的線。</p>'; // 已經點了圖案就不用再提示，位置留給下面的問題
         if (hl) {
           bar = '<span class="whoq"><b>' + Who.h(hl) + '</b>「' + EVENTS[b].n + '」給 ' + pill(r1[hl].s[b]) + ' 分' + (r1[hl].m[b] ? '，心情詞是「' + esc(r1[hl].m[b]) + '」' : '') +
