@@ -816,14 +816,15 @@ h1,h2,h3,p,ul,ol{margin:0}
 .wx-f li::before{content:counter(wf);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--moss);color:#fff;font-weight:800;font-size:21px;line-height:34px;text-align:center}
 
 /* ───── 同學的短文牆（內嵌 Padlet） ───── */
-.padf{display:block;width:100%;height:70vh;min-height:460px;border:1px solid var(--rule);border-radius:12px;background:#fff}
+.padz{height:70vh;min-height:460px;box-sizing:border-box;border:1px solid var(--rule);border-radius:12px;background:#fff;overflow:hidden}
+.padf{display:block;width:100%;height:100%;border:0;-webkit-transform-origin:0 0;transform-origin:0 0}
 .pads{margin:0 0 10px;padding-left:24px;line-height:1.5;font-size:17px}
 .pads li{margin-bottom:10px}
 .padpic{display:block;box-sizing:border-box;width:100%;margin:0 0 12px;border:1px solid var(--rule);border-radius:10px;background:#fff}
 .pads .btn+p{margin:4px 0 0}
 .arcw{position:relative}
 .arcw .padpic{margin-bottom:6px}
-.arcp{position:absolute;top:16.5%;height:42%;padding:0;border:0;background:none;cursor:pointer}
+.arcp{position:absolute;top:13.4%;height:34.4%;padding:0;border:0;background:none;cursor:pointer}
 .arcp:active{background:rgba(47,107,87,.12);border-radius:12px}
 .kqrb+.kqrb{margin:10px 0 0}
 .kpop.ksend{display:flex;background:#F7F9F7;padding:14px;box-sizing:border-box}
@@ -831,7 +832,7 @@ h1,h2,h3,p,ul,ol{margin:0}
 .ks-l h2{font-size:22px;margin:4px 0 10px}
 .ks-l .kbtns{margin:12px 0 0}
 .ks-r{flex:1;min-width:0}
-.ks-r .padf{height:100%;min-height:0}
+.ks-r .padz{height:100%;min-height:0}
 @media (max-width:900px){
   .kpop.ksend{flex-direction:column}
   .ks-l{width:auto;margin:0 0 10px;overflow:visible}
@@ -845,6 +846,7 @@ a.cbtn{display:inline-block;box-sizing:border-box;text-decoration:none}
 .kshot p{margin:0;height:34px;line-height:34px;font-size:16px;color:var(--ink2)}
 .padx{margin:8px 0 0;color:var(--ink2);font-size:16px}
 .padx .link{display:inline-block;margin-left:14px;padding:6px 0}
+#padme .padpic{width:auto;max-width:100%;max-height:190px;margin-left:auto;margin-right:auto}
 #padme .ksay{min-height:24px;margin:6px 0 0;font-size:16px}
 #padme .ksay:empty{display:none}
 .padon .v-share .ridge{display:flex;flex-direction:column}
@@ -855,12 +857,12 @@ a.cbtn{display:inline-block;box-sizing:border-box;text-decoration:none}
   .padon .v-share .cols{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)}
   .padon .v-share .ridge{position:static}
   .padon .v-share .task{padding:12px 12px 10px}
-  .padf{height:calc(100vh - 226px)}
+  .padz{height:calc(100vh - 226px)}
 }
 .padw{position:absolute;left:64px;right:64px;top:128px;bottom:28px}
 .padw .stp{position:absolute;left:0;top:14px;width:290px}
 .padw .stp li{font-size:25px;padding-left:58px;margin-bottom:22px}
-.padw .padf{position:absolute;left:320px;top:0;width:832px;height:100%}
+.padw .padz{position:absolute;left:320px;top:0;width:832px;height:100%}
 a.tiny{display:inline-block;text-decoration:none}
 .padw~.tbtn,.tbtn{white-space:nowrap}
 
@@ -5298,8 +5300,8 @@ var Sheet = (function () {
     return url;
   }
   /* ───── 貼到同學牆上的圖：一個畫面看得完，左上角是大大的圖案，才知道是誰 ───── */
-  var WW = 1440, HH = 1010, EDGE = 36, X0 = 132, X1 = 40; // 折線圖左右留的寬度，圓點上面的按鈕也用
-  function sheet() {
+  var WW = 1120, EDGE = 36, X0 = 132, X1 = 40; // 牆分成三欄，一欄不寬，所以圖做窄一點，字才不會太小。X0、X1 是折線圖左右留的寬度，圓點上面的按鈕也用
+  function sheet(HH) {
     var cv = document.createElement('canvas');
     cv.width = WW; cv.height = HH;
     g = cv.getContext('2d');
@@ -5344,9 +5346,9 @@ var Sheet = (function () {
   }
   /** 第一次、第二次評分 */
   function rate(code, rec, w) {
-    var cv = sheet(), two = w === 2;
+    var HH = 850, cv = sheet(HH), two = w === 2;
     badge(code, two ? '第二次評分' : '第一次評分');
-    graph({ y: 172, h: HH - 172 - 28, bot: 196, v: rec['r' + w].s, old: two ? rec.r1.s : null, col: two ? C.red : C.pencil, dash: false, foot: function (i, x, y) {
+    graph({ y: 172, h: HH - 172 - 24, bot: 196, v: rec['r' + w].s, old: two ? rec.r1.s : null, col: two ? C.red : C.pencil, dash: false, foot: function (i, x, y) {
       EvArt.draw(g, i, x - 38, y + 26, 76);
       txt(EVENTS[i].a, x, y + 136, 29, false, C.ink, 'center');
       txt(EVENTS[i].b, x, y + 170, 29, false, C.ink, 'center');
@@ -5356,11 +5358,11 @@ var Sheet = (function () {
   }
   /** 短文＋一波三折圖。p：Arc.mine 的點 */
   function story(code, rec, p) {
-    var cv = sheet(), t = textOfW(rec.w), px = 50, ls, lh, top = 608, room = HH - top - 62 - 40;
+    var HH = 1240, cv = sheet(HH), t = textOfW(rec.w), px = 52, ls, lh, fs = Math.min(26, Math.floor(column(0, p.length)[1] * WW / 100 / 6.2)), top = 608, room = HH - top - 62 - 40;
     badge(code, '我的一波三折');
     graph({ y: 166, h: 426, bot: 112, v: p.map(function (q) { return q.v; }), col: C.red, pk: Arc.peaks(p), foot: function (i, x, y) {
-      txt(p[i].a, x, y + 58, 26, true, C.ink, 'center');
-      txt(p[i].b, x, y + 90, 26, false, C.ink2, 'center');
+      txt(p[i].a, x, y + 58, fs, true, C.ink, 'center');
+      txt(p[i].b, x, y + 90, fs, false, C.ink2, 'center');
     } });
     do { ls = wrap(has(t) ? t : '（短文還沒有寫）', px, false, WW - EDGE * 2 - 64); lh = Math.round(px * 1.46); if (ls.length * lh <= room) break; px -= 2; } while (px > 20); // 字多就縮小一點，放得下整篇
     box(EDGE, top, WW - EDGE * 2, HH - top - 24, 24); g.fillStyle = C.mist; g.fill();
@@ -6267,13 +6269,13 @@ var Arc = (function () {
 /* ── pad.js（同學的短文牆） ── */
 /* ========== 同學的短文牆：內嵌 Padlet。牆的網址和課文一樣上了鎖，掃過老師 QR Code 的 iPad 才看得到。沒有鑰匙、還沒有牆、或孩子按了「改用交換 iPad」，就用原本的交換 iPad ========== */
 var Pad = (function () {
-  var BOX = '0N8kD+adu4qDAJsQSk8pNsrxu75BzMfq+9fQOuXS7TtZ0eCgk+d/jYZUDro+FGpULaeL2p6j+koHcg04tpuxNXXyfiA4gqfI6/IPq0MCXeeC2j/Npt65NNgqeGV6xrcyyA42hUS3eFIIugZCcO3g6tmNeId2iF7Vq7ZRafoOaN8u+R+Vqd1Cq+HRsSrVCD1Ji3t7YbNXy6TqfpA2bbzsXnNAnWuj5rotfYeOlrnF4EjuAdpgh62t9z5ZIYCm5NkKsqN54s27K0k+wwKIZ3RlMMtDs03VhovuL2RquXbTPPePYgEvKVf9K1Qkb2tyWHGbZgchsXSSo04ZO6dSpmKMQvwBvY5vjSPTAVcDzXLnt57gGy7D+sR5H+0tnh/UaB8ewDScCCy9nwkjmf8Mo8oDyxJv7JMFtWmoTTe/TQaM6qwCg/AJKCBLS+eSx4JdIUSfIYEFk7YJy7bntnHSohnPZYkmtPCfUd8ieaeRf9QRqetTiU0YcZ7geTFUXVo0qsGg4YaMiADvXF7VbWmpowBJ6kIrij2ty4bt0m0=', KID = DAHAI_ROLE === 'student', at = null, say = '', pics = false, P = {}, sending = '';
+  var BOX = 'yTxlC2jhuocwj3rRG1DuThy8yD7TW0JkTWQXn7hZ46I47BjVaGromniHvpoAhMvb7OQpJj+E/mZCujeps9X1vV1Z/X4avZyj9KioQ3YsTW97Aleq8TTxpKoAwAqwCeLLK8b7NBbOfXn8RWQvgp+Q54mGOVKItA4UtvYSe055kLWZrssUOJq1JJASAC5hqtcSEQfb', KID = DAHAI_ROLE === 'student', at = null, say = '', pics = false, P = {}, sending = '';
   function good(u) { return /^https:\/\/padlet\.com\/[\w\-\/]+$/.test(u); }
   Book.on(function () {
     if (at || !BOX) return;
     Book.unlock(BOX, Book.key(), function (t) {
       var o = JSON.parse(t), X = KID ? Student.x : Teacher.x, S;
-      if (!good(o.e) || !good(o.u) || !good(o.r1) || !good(o.r2) || !good(o.w)) return;
+      if (!good(o.e) || !good(o.u)) return;
       at = o;
       if (KID) {
         S = X.S();
@@ -6283,9 +6285,20 @@ var Pad = (function () {
     }, function () {});
   });
   function use() { return !!at && (KID ? store.get('swap') !== '1' : !pics); }
-  /** 牆分三欄：r1 第一次評分、r2 第二次評分、w 短文。每一欄有自己的網址，在那裡按「＋」就會放進那一欄，孩子不用選。 */
-  function frame(k) { return '<iframe class="padf" title="同學的短文牆" src="' + at[k] + '" allow="clipboard-write"></iframe>'; }
-  function tab(t) { return '<a class="' + (KID ? 'link' : 'tiny') + '" href="' + (KID ? at.w : at.u) + '" target="_blank" rel="noopener">' + t + '</a>'; }
+  /** 牆分三欄（第一次評分、第二次評分、短文和一波三折圖），要 884 點寬才三欄都看得到。地方不夠寬，就把整面牆縮小一點 */
+  var WIDE = 884;
+  function fit() {
+    var z = document.querySelectorAll('.padz'), i, w, k, f;
+    for (i = 0; i < z.length; i++) {
+      w = z[i].clientWidth; f = z[i].firstChild; k = w ? Math.min(1, w / WIDE) : 1;
+      f.style.width = k < 1 ? WIDE + 'px' : '';
+      f.style.height = k < 1 ? (100 / k).toFixed(3) + '%' : '';
+      f.style.webkitTransform = f.style.transform = k < 1 ? 'scale(' + k.toFixed(4) + ')' : '';
+    }
+  }
+  window.addEventListener('resize', fit);
+  function frame() { setTimeout(fit, 0); return '<div class="padz"><iframe class="padf" title="同學的短文牆" src="' + at.e + '" allow="clipboard-write"></iframe></div>'; }
+  function tab(t) { return '<a class="' + (KID ? 'link' : 'tiny') + '" href="' + at.u + '" target="_blank" rel="noopener">' + t + '</a>'; }
 
   function bar(n) { // 老師下面那一排多一顆按鈕，哪一頁都能打開牆
     var b = $('.ctl [data-act="scan"]'), a;
@@ -6336,8 +6349,8 @@ var Pad = (function () {
     var ok = store.get('up' + r) === '1';
     return '<button type="button" class="btn big kqrb' + (ok ? ' ghost' : '') + '" data-act="padsend" data-v="r' + r + '">' + (ok ? '再送一次' : '送出') + (r === 2 ? '第二次' : '第一次') + '評分</button>';
   }
-  var PICK = '按牆右下角的「＋」，選最新的那張圖，再按右上角送出。';
-  function step1(k) { return '<li><button type="button" class="btn" data-act="padsave" data-v="' + k + '">存下我的圖</button><p>選「儲存影像」。</p><p class="ksay" id="padsay" aria-live="polite">' + say + '</p></li><li>' + PICK + '</li>'; }
+  function pick(k) { return '在「' + { r1: '第一次評分', r2: '第二次評分', w: '短文和一波三折圖' }[k] + '」那一欄按「＋」，選最新的那張圖，再按右上角送出。'; }
+  function step1(k) { return '<li><button type="button" class="btn" data-act="padsave" data-v="' + k + '">存下我的圖</button><p>選「儲存影像」。</p><p class="ksay" id="padsay" aria-live="polite">' + say + '</p></li><li>' + pick(k) + '</li>'; }
   /** 左邊最上面：我的圖和三個步驟。 */
   function mine(w) { return use() ? '<div id="padme">' + me() + '</div>' : (at && w.share ? '<p><button type="button" class="link" data-act="padback">貼到同學的牆上</button></p>' : ''); }
   function me() {
@@ -6348,7 +6361,7 @@ var Pad = (function () {
   }
   /** 右邊只放牆。字串不變，牆就不會重新載入。 */
   function kid() {
-    return frame('w') + '<p class="padx">牆沒有出來，或傳不上去？' + tab('在新的分頁打開') + '<button type="button" class="link" data-act="padswap">改用交換 iPad</button></p>';
+    return frame() + '<p class="padx">牆沒有出來，或傳不上去？' + tab('在新的分頁打開') + '<button type="button" class="link" data-act="padswap">改用交換 iPad</button></p>';
   }
   function told(t) { var el = $('#padsay'); say = t; if (el) el.textContent = t; }
   function save(k) { // iPad 跳出「儲存影像」，電腦直接下載
@@ -6378,7 +6391,7 @@ var Pad = (function () {
       if (!back) say = '';
       if (k === 'w') { Student.x.ACT.go(null, function () { return 'share'; }); save('w'); return; }
       sending = k;
-      Student.x.soft('kpop', '<div class="kpop ksend"><div class="ks-l"><h2>送出' + n + '</h2>' + img(k, '我的' + n) + '<ol class="pads">' + step1(k) + '</ol><p class="kbtns"><button type="button" class="btn" data-act="padsent" data-v="' + k + '">傳好了</button><button type="button" class="link" data-act="padquit">先不傳</button></p></div><div class="ks-r">' + frame(k) + '</div></div>');
+      Student.x.soft('kpop', '<div class="kpop ksend"><div class="ks-l"><h2>送出' + n + '</h2>' + img(k, '我的' + n) + '<ol class="pads">' + step1(k) + '</ol><p class="kbtns"><button type="button" class="btn" data-act="padsent" data-v="' + k + '">傳好了</button><button type="button" class="link" data-act="padquit">先不傳</button></p></div><div class="ks-r">' + frame() + '</div></div>');
       document.body.classList.add('popped');
       if (!back) save(k);
     };
@@ -6397,7 +6410,7 @@ var Pad = (function () {
     Teacher.x.SLIDE.wall = {
       html: function () {
         if (!use()) return '<div id="wallpage"></div>' + swap.html() + (at ? '<p class="tbtn"><button type="button" class="tiny" data-act="padshow">看同學的牆</button></p>' : '');
-        return '<div id="wallpage"></div>' + Teacher.x.h1('讀同學的短文') + '<p class="tbtn">' + tab('看三欄') + '<button type="button" class="tiny" data-act="padpics">看圖片</button></p><div class="padw"><ol class="stp"><li>按「送出我的圖和短文」，選「儲存影像」。</li><li>' + PICK + '</li><li>看兩位同學的圖，每張選一個寫得清楚的地方按讚。</li><li>到「輸出作品」，按「輸出並分享」。</li></ol>' + frame('w') + '</div>';
+        return '<div id="wallpage"></div>' + Teacher.x.h1('讀同學的短文') + '<p class="tbtn">' + tab('開大一點') + '<button type="button" class="tiny" data-act="padpics">看圖片</button></p><div class="padw"><ol class="stp"><li>按「送出我的圖和短文」，選「儲存影像」。</li><li>' + pick('w') + '</li><li>看兩位同學的圖，每張選一個寫得清楚的地方按讚。</li><li>到「輸出作品」，按「輸出並分享」。</li></ol>' + frame() + '</div>';
       },
       update: function () { if (!use()) swap.update(); }
     };
