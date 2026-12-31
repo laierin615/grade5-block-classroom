@@ -41,6 +41,7 @@ main{flex:1 0 auto;width:100%;max-width:80rem;margin:0 auto;padding:.7rem 1.25re
 .stage{position:relative;height:22.5rem;border-radius:.9rem;background-color:var(--mat);background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:2rem 2rem;touch-action:none;cursor:grab;overflow:hidden}
 .stage canvas{position:absolute;left:0;top:0;display:block;width:100%;height:100%}
 .stage.mid{height:19.5rem}
+.scis{display:none;position:absolute;left:-2.1rem;top:-.66rem;width:4.2rem;height:4.2rem;transform-origin:50% .66rem;-webkit-transform-origin:50% .66rem;pointer-events:none;overflow:visible}
 .nog{color:#fff;padding:1.5rem;font-weight:700}
 .stage.bare{background:none}
 .stage.white{background:#fff;border:2px solid var(--line);touch-action:auto;cursor:default;text-align:center}
@@ -352,7 +353,7 @@ function Board(el, o) {
   el.setAttribute('aria-label', o.label || '立體圖，可以拖著轉');
   el.appendChild(cv);
   // rx 前後傾、ry 繞著 y 軸轉、rz 繞著 z 軸轉；ox、oy 是手指多轉的；zs＝1 時手指左右拖是繞 z 軸轉
-  B = { el: el, rx: o.rx || 0, ry: o.ry || 0, rz: 0, ox: 0, oy: 0, zs: 0, D: 10, S: 40, cx: 0, cy: 0, w: 0, h: 0, draw: draw, turn: turn, v: v, s: s, free: free, paint: o.paint, onTap: null, now: now };
+  B = { el: el, rx: o.rx || 0, ry: o.ry || 0, rz: 0, ox: 0, oy: 0, zs: 0, D: 10, S: 40, cx: 0, cy: 0, w: 0, h: 0, draw: draw, turn: turn, v: v, s: s, free: free, paint: o.paint, onTap: null, onHover: null, kind: '', now: now };
   if (!g) el.insertAdjacentHTML && el.insertAdjacentHTML('beforeend', '<p class="nog">這臺裝置畫不出立體圖。看老師的大螢幕，一樣可以作答。</p>');
   function v(p) { return spin(p, B.rx + B.ox, B.ry + B.oy * (1 - B.zs), B.rz + B.oy * B.zs); }
   function s(q) { var k = B.S * B.D / (B.D - q[2]); return [W / 2 + B.cx + q[0] * k, H / 2 + B.cy - q[1] * k]; }
@@ -373,15 +374,21 @@ function Board(el, o) {
   }
   function at(e) { var b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * (W / (b.width || 1)), (e.clientY - b.top) * (H / (b.height || 1))]; }
   if (o.still) el.style.touchAction = 'auto';
-  el.addEventListener('pointerdown', function (e) { moved = 0; if (o.still) return; stopTurn(); drag = [e.clientX, e.clientY]; try { el.setPointerCapture(e.pointerId); } catch (x) {} });
+  el.addEventListener('pointerdown', function (e) { moved = 0; B.kind = e.pointerType || ''; if (o.still) return; hover(e); stopTurn(); drag = [e.clientX, e.clientY]; try { el.setPointerCapture(e.pointerId); } catch (x) {} });
   el.addEventListener('pointermove', function (e) {
-    if (!drag) return;
+    if (!drag) return hover(e);
     var dx = e.clientX - drag[0], dy = e.clientY - drag[1];
     drag = [e.clientX, e.clientY];
     moved += Math.abs(dx) + Math.abs(dy);
-    if (moved > 8) { B.oy += dx * 0.01; B.ox = Math.max(-1.6, Math.min(1.6, B.ox + dy * 0.01)); draw(); }
+    if (moved > 8) { hover(null); B.oy += dx * 0.01; B.ox = Math.max(-1.6, Math.min(1.6, B.ox + dy * 0.01)); draw(); }
   });
   ['pointerup', 'pointercancel'].forEach(function (t) { el.addEventListener(t, function () { drag = null; }); });
+  el.addEventListener('pointerleave', function (e) { if (B.onHover) B.onHover(null, null, e.pointerType || ''); });
+  function hover(e) { // 游標在哪裡；離開畫布或拖著轉的時候沒有位置
+    if (!B.onHover) return;
+    if (!e) return B.onHover(null);
+    var p = at(e); B.onHover(p[0], p[1], e.pointerType || '');
+  }
   el.addEventListener('click', function (e) { if (moved <= 8 && B.onTap) { var p = at(e); B.onTap(p[0], p[1]); } });
   function resize() { if (dead) return; if (el.clientWidth !== W || el.clientHeight !== H) draw(); }
   var ro = window.ResizeObserver ? new ResizeObserver(resize) : null;
@@ -1073,7 +1080,7 @@ function cells(list, cls) { // 小小的展開圖
   STAGES.push({ id: 'cut', tab: '剪盒子', title: '第一關：剪開盒子', time: '第 0–3 分', ask: '沿著邊剪開、攤平，會是幾個圖形連在一起？要剪幾條邊？',
     lead: '點盒子的邊，把它剪開。六個面都要連在一起。',
     open: function (c) {
-      var SIZE = [2.6, 1.7, 1.2], ALL = [[0, 2], [0, 3], [0, 4], [0, 5], [1, 3]], s = c.s, F, r, polys = Geo.boxFaces(SIZE[0], SIZE[1], SIZE[2]), seg = [], out, hot = -1;
+      var SIZE = [2.6, 1.7, 1.2], ALL = [[0, 2], [0, 3], [0, 4], [0, 5], [1, 3]], s = c.s, F, r, polys = Geo.boxFaces(SIZE[0], SIZE[1], SIZE[2]), seg = [], out, st, sc, hold = 0, later = 0;
       if (!s.cut) s.cut = [];
       c.el.innerHTML = layout('<div class="stage" id="st"></div>' + SLIDE, '<p class="cnt">剪開了 <b id="n">0</b> 條邊</p><div class="say" aria-live="polite"></div><div class="row" id="tools"><button type="button" class="btn ghost" id="help">幫我剪一條</button><button type="button" class="btn ghost" id="redo">重新剪</button></div><div id="q"></div>');
       out = c.$('.say');
@@ -1095,12 +1102,43 @@ function cells(list, cls) { // 小小的展開圖
         });
         g.setLineDash([]); g.globalAlpha = 1;
       };
+      function near(x, y, mouse) { // 最近的邊，看得到的優先；手指比較粗，範圍放大
+        var best = -1, d = mouse ? 16 : 30;
+        seg.forEach(function (e, k) { var q = far(e.p, x, y) + (e.see ? 0 : mouse ? 5 : 9); if (q < d) { d = q; best = k; } });
+        return best;
+      }
       F.onTap = function (x, y) {
-        var best = -1, d = 30; // 離手指最近的邊，看得到的優先
-        seg.forEach(function (e, k) { var q = far(e.p, x, y) + (e.see ? 0 : 9); if (q < d) { d = q; best = k; } });
-        if (best >= 0) snip(best);
+        var k = near(x, y, F.B.kind === 'mouse');
+        if (k >= 0) snip(k);
         return true;
       };
+      /* 游標碰到線就變成剪刀，刀口順著線。剪開過的線是手指，再點會黏回去。iPad 沒有游標，手指按到線時出現。 */
+      st = c.$('#st');
+      st.insertAdjacentHTML('beforeend', '<svg class="scis" viewBox="-32 0 64 64" aria-hidden="true"><g stroke="#16324f" stroke-width="2.4" stroke-linejoin="round"><g class="bl"><path d="M-1 1Q6 14 3.4 35L-3.4 35Q-4.6 14 -1 1Z" fill="#fff"/><path d="M-3 33L3 33 8.5 41 3.6 44.5Z" fill="#e8590c"/><ellipse cx="9.5" cy="50" rx="7.2" ry="9.4" transform="rotate(-18 9.5 50)" fill="none" stroke-width="8.6"/><ellipse cx="9.5" cy="50" rx="7.2" ry="9.4" transform="rotate(-18 9.5 50)" fill="none" stroke="#e8590c" stroke-width="4.4"/></g><g class="br"><path d="M1 1Q-6 14 -3.4 35L3.4 35Q4.6 14 1 1Z" fill="#e9f1f5"/><path d="M3 33L-3 33 -8.5 41 -3.6 44.5Z" fill="#e8590c"/><ellipse cx="-9.5" cy="50" rx="7.2" ry="9.4" transform="rotate(18 -9.5 50)" fill="none" stroke-width="8.6"/><ellipse cx="-9.5" cy="50" rx="7.2" ry="9.4" transform="rotate(18 -9.5 50)" fill="none" stroke="#e8590c" stroke-width="4.4"/></g><circle cy="33" r="2.6" fill="#16324f"/></g></svg>');
+      sc = c.$('.scis');
+      function blades(a) { c.$('.bl').setAttribute('transform', 'rotate(' + -a + ' 0 33)'); c.$('.br').setAttribute('transform', 'rotate(' + a + ' 0 33)'); }
+      function away() { sc.style.display = 'none'; st.style.cursor = ''; }
+      F.B.onHover = function (x, y, kind) {
+        var finger = kind === 'touch', k = x == null ? -1 : near(x, y, kind === 'mouse'), p, dx, dy, t;
+        if (hold) return;
+        clearTimeout(later);
+        if (x == null && finger) { later = setTimeout(away, 350); return; } // 手指放開，等一下再收起來
+        if (k < 0) return away();
+        if (s.cut.indexOf(k) >= 0) { away(); st.style.cursor = 'pointer'; return; }
+        p = seg[k].p; dx = p[1][0] - p[0][0]; dy = p[1][1] - p[0][1];
+        if (Math.abs(dy) > Math.abs(dx) * 0.15 ? dy > 0 : dx > 0) { dx = -dx; dy = -dy; } // 刀口朝上，握把在下面
+        if (finger) { // 手指會蓋住下面，換成刀口朝下，貼在線上
+          t = Math.max(0.12, Math.min(0.88, ((x - p[0][0]) * (p[1][0] - p[0][0]) + (y - p[0][1]) * (p[1][1] - p[0][1])) / (dx * dx + dy * dy || 1)));
+          x = p[0][0] + (p[1][0] - p[0][0]) * t; y = p[0][1] + (p[1][1] - p[0][1]) * t; dx = -dx; dy = -dy;
+        }
+        blades(15); sc.style.display = 'block'; st.style.cursor = 'none';
+        sc.style.transform = sc.style.webkitTransform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + (Math.atan2(dx, -dy) * 180 / Math.PI).toFixed(1) + 'deg)';
+      };
+      function bite() { // 剪下去，刀口合起來一下
+        if (sc.style.display !== 'block') return;
+        clearTimeout(later); blades(2); hold = setTimeout(function () { hold = 0; away(); }, 260);
+      }
+      c.free(function () { clearTimeout(hold); clearTimeout(later); });
       function far(p, x, y) { // 手指到這條邊的距離，靠近頂點的兩端不算
         var dx = p[1][0] - p[0][0], dy = p[1][1] - p[0][1], t = Math.max(0.12, Math.min(0.88, ((x - p[0][0]) * dx + (y - p[0][1]) * dy) / (dx * dx + dy * dy || 1)));
         return Math.sqrt(Math.pow(x - p[0][0] - dx * t, 2) + Math.pow(y - p[0][1] - dy * t, 2));
@@ -1109,7 +1147,7 @@ function cells(list, cls) { // 小小的展開圖
         var at = s.cut.indexOf(k);
         if (at >= 0) { s.cut.splice(at, 1); say(out, '黏回去了：' + name(k) + '。'); }
         else if (!Geo.connected(rest(k))) say(out, '這條先留著。再剪下去，會有面掉下來。', 'bad');
-        else { s.cut.push(k); if (s.cut.length < 7) say(out, '剪開了' + name(k) + '。還攤不平，再剪。'); else { flat(true); } }
+        else { bite(); s.cut.push(k); if (s.cut.length < 7) say(out, '剪開了' + name(k) + '。還攤不平，再剪。'); else { flat(true); } }
         c.save(); paint();
       }
       function flat(move) {
