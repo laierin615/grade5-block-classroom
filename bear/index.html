@@ -742,6 +742,23 @@ h1,h2,h3,p,ul,ol{margin:0}
 .keybtn .kico{position:absolute;left:14px;top:12px;width:74px;height:74px}
 .keysref .kref{position:relative;min-height:48px;padding-left:58px;margin-bottom:12px}
 .kref .kico{position:absolute;left:0;top:2px;width:46px;height:46px}
+
+/* 七個事件的圖示 */
+.evi{display:inline-block;flex:none;pointer-events:none}
+.scard{padding:5px 14px 5px 8px}
+.scard .evi{width:50px;height:50px;margin-right:14px}
+.evhd{align-items:center}
+.evhd .evi{width:58px;height:58px;margin-right:14px}
+.chip .evi{width:30px;height:30px;vertical-align:-9px;margin:-5px 7px -5px -9px}
+@media (max-width:520px){.scard .evi{width:42px;height:42px;margin-right:9px}.scard span{white-space:normal;line-height:1.25}}
+.tcard{height:252px}
+.tcard .evi{width:90px;height:90px;margin-top:2px}
+.tcard b{margin-top:4px}
+.tcard span{margin-top:4px}
+.tn>.evi{display:block;width:112px;height:112px;margin:20px auto 0}
+.cc-side .evn .evi{width:44px;height:44px;vertical-align:-10px;margin-right:12px}
+.ent-w .evi{width:34px;height:34px;vertical-align:-9px;margin-right:8px}
+.ch{overflow:visible}
 </style>
 </head>
 <body>
@@ -2075,7 +2092,7 @@ var Chart = (function () {
     var W = pick(o.w, 640), H = pick(o.h, 290), L = pick(o.l, 80), R = pick(o.r, 18), T = pick(o.t, 30), B = pick(o.b, 62), pad = pick(o.pad, 30);
     var pw = W - L - R - pad * 2, ph = H - T - B;
     return {
-      W: W, H: H, L: L, R: R, T: T, B: B, colW: pw / 6,
+      W: W, H: H + 38, L: L, R: R, T: T, B: B + 38, colW: pw / 6,
       x: function (i) { return L + pad + i * pw / 6; },
       y: function (v) { return T + (5 - v) * ph / 4; }
     };
@@ -2125,9 +2142,10 @@ var Chart = (function () {
     }
     for (i = 0; i < 7; i++) {
       var cls = 'ch-xl' + (o.sel === i ? ' sel' : '');
-      s.push('<text class="' + cls + '" x="' + n1(g.x(i)) + '" y="' + (g.H - g.B + 28) + '" text-anchor="middle">' + EVENTS[i].a + '</text>');
-      s.push('<text class="' + cls + '" x="' + n1(g.x(i)) + '" y="' + (g.H - g.B + 49) + '" text-anchor="middle">' + EVENTS[i].b + '</text>');
-      if (o.foot && o.foot[i]) s.push('<text class="ch-foot" x="' + n1(g.x(i)) + '" y="' + (g.H - g.B + 73) + '" text-anchor="middle">' + esc(o.foot[i]) + '</text>');
+      s.push(EvArt.at(i, g.x(i), g.H - g.B + 12, 34));
+      s.push('<text class="' + cls + '" x="' + n1(g.x(i)) + '" y="' + (g.H - g.B + 66) + '" text-anchor="middle">' + EVENTS[i].a + '</text>');
+      s.push('<text class="' + cls + '" x="' + n1(g.x(i)) + '" y="' + (g.H - g.B + 87) + '" text-anchor="middle">' + EVENTS[i].b + '</text>');
+      if (o.foot && o.foot[i]) s.push('<text class="ch-foot" x="' + n1(g.x(i)) + '" y="' + (g.H - g.B + 111) + '" text-anchor="middle">' + esc(o.foot[i]) + '</text>');
     }
 
     var series = o.series || [];
@@ -2682,8 +2700,8 @@ var Student = (function () {
     if (w === 1) {
       n = countOf(r1.s);
       for (i = 0; i < 7; i++) if (filled(r1.e[i])) e++;
-      if (n === 7 && e >= 2) return '<p class="ok">' + ICON.check + '七件事都有分數，也有 ' + e + ' 件事的證據。還可以回去改。</p>';
-      return '<p>有分數 <b>' + n + '</b>／7　課文證據 <b>' + e + '</b> 件（至少 2 件）</p>';
+      if (n === 7 && e >= 1) return '<p class="ok">' + ICON.check + '七件事都有分數，也有 ' + e + ' 件事的證據。還可以回去改。</p>';
+      return '<p>有分數 <b>' + n + '</b>／7　課文證據 <b>' + e + '</b> 件（1 件就可以）</p>';
     }
     for (i = 0; i < 7; i++) if (r1.s[i] && r2.s[i] && r1.s[i] !== r2.s[i]) n++;
     return n ? '<p>你改了 <b>' + n + '</b> 件事的分數。想一想：是什麼讓你改變？</p>' : '<p>分數都沒有改。不改也可以，說得出理由最重要。</p>';
@@ -2691,12 +2709,12 @@ var Student = (function () {
   function rateTask(w) {
     var i = S.ui.ev, ev = EVENTS[i], r1 = S.rec.r1, cur = w === 1 ? r1.s[i] : S.rec.r2.s[i], h = '';
     h += '<div class="steps" id="steps">' + stepsHTML(w) + '</div>';
-    h += '<div class="evhd"><span class="evno">第 ' + (i + 1) + ' 件事</span><h2>' + ev.n + '</h2><span class="para">課本' + ev.p + '</span></div>';
+    h += '<div class="evhd">' + EvArt.svg(i) + '<span class="evno">第 ' + (i + 1) + ' 件事</span><h2>' + ev.n + '</h2><span class="para">課本' + ev.p + '</span></div>';
     h += '<p class="q">「我」有多緊張？</p><div id="scores">' + scoresHTML(cur, w === 2 ? r1.s[i] : 0) + '</div>';
     if (w === 1) {
       h += '<p class="q">心情詞<small>可以選不只一個，也可以寫族語</small></p><div class="moods" id="moods">' + moodsHTML(i) + '</div>';
       h += '<input class="inp" type="text" data-in="moodx" maxlength="24" placeholder="自己寫心情詞" aria-label="自己寫心情詞" value="' + esc(moodParts(i).custom) + '">';
-      h += '<p class="q">課文證據<small>至少兩件事要有</small></p>' + Kid.evid(taHTML('data-in="evid" maxlength="120" rows="2" aria-label="課文證據"', r1.e[i], '課文寫「……」'));
+      h += '<p class="q">課文證據<small>選一件事就可以</small></p>' + Kid.evid(taHTML('data-in="evid" maxlength="120" rows="2" aria-label="課文證據"', r1.e[i], '課文寫「……」'));
     } else {
       h += '<div class="recall">' + recallHTML(i) + '</div>' + keysRefHTML();
     }
@@ -2777,7 +2795,7 @@ var Student = (function () {
   function evSelHTML() {
     var h = '';
     EVENTS.forEach(function (e, i) {
-      h += '<button type="button" class="chip' + (S.rec.key.ev === i ? ' on' : '') + '" data-act="kev" data-i="' + i + '">' + e.n + '</button>';
+      h += '<button type="button" class="chip' + (S.rec.key.ev === i ? ' on' : '') + '" data-act="kev" data-i="' + i + '">' + EvArt.svg(i) + e.n + '</button>';
     });
     return h;
   }
@@ -3467,7 +3485,7 @@ var Teacher = (function () {
     return { codes: codes, cnt: cnt, ev: ev, best: best };
   }
   function tLine(o) {
-    var opt = { w: 640, h: 300, series: [{ vals: TEACHER_LINE, cls: 'after', area: true, byScore: true }], label: '老師的心情指標折線圖' };
+    var opt = { w: 640, h: 274, series: [{ vals: TEACHER_LINE, cls: 'after', area: true, byScore: true }], label: '老師的心情指標折線圖' };
     Object.keys(o || {}).forEach(function (k) { opt[k] = o[k]; });
     return Chart.line(opt);
   }
@@ -3539,19 +3557,19 @@ var Teacher = (function () {
     html: function () {
       var h = h1('心情指標：「我」有多緊張？') + '<div class="sc-l">';
       for (var v = 5; v >= 1; v--) h += '<div class="scr"><i class="ball s' + v + '">' + v + '</i>' + SCALE[v].d + '</div>';
-      return h + '</div><div class="sc-r"><p class="pt">每一個點，要有三樣</p><ul><li>分數</li><li>心情詞</li><li>課文證據</li></ul><p class="note">沒有標準答案，但要有理由。</p></div>';
+      return h + '</div><div class="sc-r"><p class="pt">每一個點，要有三樣</p><ul><li>分數</li><li>心情詞</li><li>課文證據</li></ul><p class="note">課文證據，選一件事就可以。<br>沒有標準答案，但要有理由。</p></div>';
     }
   };
   SLIDE.seven = {
     html: function () {
       var h = h1('七個事件，照時間排好') + '<div class="tl">';
-      EVENTS.forEach(function (e, i) { h += '<div class="tn"><i>' + (i + 1) + '</i><b>' + e.a + '<br>' + e.b + '</b><span>' + e.p + '</span></div>'; });
+      EVENTS.forEach(function (e, i) { h += '<div class="tn"><i>' + (i + 1) + '</i>' + EvArt.svg(i) + '<b>' + e.a + '<br>' + e.b + '</b><span>' + e.p + '</span></div>'; });
       return h + '</div>' + ask('越往右，事情越晚發生。哪一件事，最讓「我」緊張？');
     }
   };
   SLIDE.rate1 = {
     html: function () {
-      return h1('第一次評分（5分鐘）') + '<div class="two"><ol class="stp"><li>重讀課文，找出「我」當時的心情。</li><li>在自己的 iPad 上選分數和心情詞。</li><li>至少兩件事，在課文上框出證據。</li><li>七件事都評完，按「給老師看我的分數」。</li></ol>' +
+      return h1('第一次評分（5分鐘）') + '<div class="two"><ol class="stp"><li>重讀課文，找出「我」當時的心情。</li><li>在自己的 iPad 上選分數和心情詞。</li><li>選一件事，在課文上框出證據。</li><li>七件事都評完，按「給老師看我的分數」。</li></ol>' +
         '<div class="side"><p class="pt">心情詞庫</p><p class="words">' + MOODS.slice(0, 7).join('　') + '<br>' + MOODS.slice(7).join('　') + '</p><p class="note">可以選不只一個，也可以寫族語。</p></div></div>' +
         '<div class="live"><p class="lv-t" id="r1sum"></p><div class="dots" id="r1dots"></div></div>';
     },
@@ -3574,7 +3592,7 @@ var Teacher = (function () {
       st.codes.forEach(function (c) { if (c !== hl) series.push({ vals: r1[c].s, cls: 'ghost', dots: false }); });
       if (hl) series.push({ vals: r1[hl].s, cls: 'hl', r: 6, tag: Who.n(hl) + '' });
       for (i = 0; i < 7; i++) for (v = 1; v <= 5; v++) if (st.cnt[i][v]) bub.push({ i: i, v: v, n: st.cnt[i][v] });
-      setHTML($('#c1chart'), Chart.line({ w: 640, h: 300, r: 46, series: series, bubbles: bub, band: st.best, bandTag: st.best >= 0 ? '分數差最多' : '', label: '全班第一次評分' }) +
+      setHTML($('#c1chart'), Chart.line({ w: 640, h: 288, r: 46, series: series, bubbles: bub, band: st.best, bandTag: st.best >= 0 ? '分數差最多' : '', label: '全班第一次評分' }) +
         '<p class="legend">圓圈越大，給這個分數的人越多。細線是每個人的線。</p>');
       var h = '', b = st.best, bar = '我給<u></u>分，心情詞是<u></u>，因為課文寫「<u class="w"></u>」。';
       if (!st.codes.length) h = '<p class="empty">還沒有分數。按「收分數」，請孩子把 QR Code 給鏡頭看；也可以按「填分數」。</p>';
@@ -3590,7 +3608,7 @@ var Teacher = (function () {
           return list.slice(0, 6).map(function (c) { return '<button type="button" class="chip' + (c === hl ? ' on' : '') + '" data-act="hl" data-c="' + c + '">' + Who.h(c) + '</button>'; }).join('');
         };
         var more = function (list) { return list.length > 6 ? '<small>共 ' + list.length + ' 人</small>' : ''; };
-        h = '<p class="pt">分數差最多</p><p class="evn">' + EVENTS[b].n + '</p>' +
+        h = '<p class="pt">分數差最多</p><p class="evn">' + EvArt.svg(b) + EVENTS[b].n + '</p>' +
           '<div class="row">最高 ' + pill(st.ev[b].hi) + ' 分' + more(hiC) + ' ' + chips(hiC) + '</div><div class="row">最低 ' + pill(st.ev[b].lo) + ' 分' + more(loC) + ' ' + chips(loC) + '</div>';
         if (!hl) h += '<p class="pt">點圖案，看那個人的線。</p>'; // 已經點了圖案就不用再提示，位置留給下面的問題
         if (hl) {
@@ -3705,7 +3723,7 @@ var Teacher = (function () {
         if (cmp[c].pk.length) n++;
         cmp[c].pk.forEach(function (i) { cnt[i]++; });
       });
-      setHTML($('#pkchart'), tLine({ peaks: { vals: TEACHER_LINE, idx: [1, 3, 5] }, foot: n ? cnt.map(function (x) { return x ? x + ' 人' : ''; }) : null, b: n ? 88 : 62, h: n ? 326 : 300 }));
+      setHTML($('#pkchart'), tLine({ peaks: { vals: TEACHER_LINE, idx: [1, 3, 5] }, foot: n ? cnt.map(function (x) { return x ? x + ' 人' : ''; }) : null, b: n ? 88 : 62, h: n ? 290 : 274 }));
       setText('pknote', n ? '事件下面的數字：全班有幾個人，把這件事圈成自己的高點。' : '在自己的圖上，圈出三個高點。');
     }
   };
@@ -3992,6 +4010,38 @@ var Teacher = (function () {
   return { start: start, stop: stop, x: { T: function () { return T; }, SLIDE: SLIDE, ACT: ACT, h1: h1, ask: ask, note: note, live: live, renderSlide: renderSlide, paintZoom: paintZoom, go: go } };
 })();
 
+/* ── events.js（七個事件的圖示） ── */
+/* ========== 七個事件的圖示。順序和 EVENTS 一樣，照課文畫 ========== */
+var EvArt = (function () {
+  var ART = [[["#2D3870","M18 0L82 0Q100 0 100 18L100 82Q100 100 82 100L18 100Q0 100 0 82L0 18Q0 0 18 0Z"],["#fff","M10.4 20a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0z"],["#fff","M88.2 82a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"],["#fff","M72.7 90a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0z"],["#EDF0FB","M12.5 80a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0z"],["#EDF0FB","M5.9 91a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0z"],["#EDF0FB","M11 45a21 21 0 1 0 42 0a21 21 0 1 0 -42 0z"],["#EDF0FB","M29 32a25 25 0 1 0 50 0a25 25 0 1 0 -50 0z"],["#EDF0FB","M56 44a20 20 0 1 0 40 0a20 20 0 1 0 -40 0z"],["#EDF0FB","M28 56a24 24 0 1 0 48 0a24 24 0 1 0 -48 0z"],["#EDF0FB","M21 60a15 15 0 1 0 30 0a15 15 0 1 0 -30 0z"],["#EDF0FB","M55 60a17 17 0 1 0 34 0a17 17 0 1 0 -34 0z"],["#6B4526","M31 58L42 58L42 70L31 70Z"],["#D9B083","M31 58a5.5 2.4 0 1 0 11 0a5.5 2.4 0 1 0 -11 0z"],["#8A5B33","M37.9 58.6L67.2 43.4L70.2 48.6L44.1 65.4Z"],["#2F7D4F","M66.1 40a13 13 0 1 0 26 0a13 13 0 1 0 -26 0z"],["#2F7D4F","M57.2 34.5a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0z"],["#2F7D4F","M68.2 53.5a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0z"],["#2F7D4F","M57 47a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"],["#57A86F","M72.8 37.3a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"],["#57A86F","M72.4 50.4a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0z"],["","M44 24Q55 14 68 18","#8C97CC",2.6],["","M40 34Q46 26 54 24","#8C97CC",2.6]],[["#CDE7EE","M18 0L82 0Q100 0 100 18L100 82Q100 100 82 100L18 100Q0 100 0 82L0 18Q0 0 18 0Z"],["#9CC7B4","M0 46Q18 26 34 38Q52 18 70 36Q86 26 100 42L100 70L0 70Z"],["#5F9F7C","M0 50Q28 38 52 46Q78 38 100 50L100 82Q100 100 82 100L18 100Q0 100 0 82Z"],["#F4E4B4","M24 100Q24 84 50 79Q74 73 62 65Q46 59 38 55Q32 50 50 45L53.5 45Q46 51 56 54Q84 60 86 69Q88 81 70 87Q60 91 62 100Z"],["","M43 97Q44 90 56 86M70 78Q75 73 69 68M54 60Q46 57 44 54","#C9A862",2.0],["","M7 74Q7 68 4 64M12 74Q12 66 12 61M17 74Q17 68 20 64","#1F5A3C",2.6],["","M22 68Q22 63.2 19.6 60M26 68Q26 61.6 26 57.6M30 68Q30 63.2 32.4 60","#1F5A3C",2.1],["","M83 92Q83 86 80 82M88 92Q88 84 88 79M93 92Q93 86 96 82","#1F5A3C",2.6],["","M73.5 98Q73.5 92.6 70.8 89M78 98Q78 90.8 78 86.3M82.5 98Q82.5 92.6 85.2 89","#1F5A3C",2.3],["","M7.5 94Q7.5 88.6 4.8 85M12 94Q12 86.8 12 82.3M16.5 94Q16.5 88.6 19.2 85","#1F5A3C",2.3],["","M86.5 62Q86.5 57.8 84.4 55M90 62Q90 56.4 90 52.9M93.5 62Q93.5 57.8 95.6 55","#1F5A3C",1.8],["","M19 54Q19 50.4 17.2 48M22 54Q22 49.2 22 46.2M25 54Q25 50.4 26.8 48","#1F5A3C",1.6],["","M71 54Q71 50.4 69.2 48M74 54Q74 49.2 74 46.2M77 54Q77 50.4 78.8 48","#1F5A3C",1.6]],[["#F5D88F","M18 0L82 0Q100 0 100 18L100 82Q100 100 82 100L18 100Q0 100 0 82L0 18Q0 0 18 0Z"],["#8B4A2B","M50 36Q30 26 6 31L6 82Q32 76 50 87Q68 76 94 82L94 31Q70 26 50 36Z"],["#FFFDF3","M50 32Q32 21 11 27L11 75Q32 69 50 80Z"],["#FFF6DD","M50 32Q68 21 89 27L89 75Q68 69 50 80Z"],["#8CC2A2","M15 66L27 42L37 62L44 52L47 70Q32 62 15 66Z"],["#3E8461","M15 66L24 50L32 64Q24 63.5 15 66Z"],["","M50 32L50 80","#C9AE86",2.0],["#7A4F2A","M57.6 63.8a5 4 0 1 0 9.9 0a5 4 0 1 0 -9.9 0z"],["#7A4F2A","M56.2 57.7a1.8 2.4 0 1 0 3.7 0a1.8 2.4 0 1 0 -3.7 0z"],["#7A4F2A","M60.5 55.6a1.8 2.4 0 1 0 3.7 0a1.8 2.4 0 1 0 -3.7 0z"],["#7A4F2A","M64.8 56.6a1.8 2.4 0 1 0 3.7 0a1.8 2.4 0 1 0 -3.7 0z"],["#7A4F2A","M67.6 60.6a1.8 2.4 0 1 0 3.7 0a1.8 2.4 0 1 0 -3.7 0z"],["#7A4F2A","M73.6 50.8a5 4 0 1 0 9.9 0a5 4 0 1 0 -9.9 0z"],["#7A4F2A","M72.2 44.7a1.8 2.4 0 1 0 3.7 0a1.8 2.4 0 1 0 -3.7 0z"],["#7A4F2A","M76.5 42.6a1.8 2.4 0 1 0 3.7 0a1.8 2.4 0 1 0 -3.7 0z"],["#7A4F2A","M80.8 43.6a1.8 2.4 0 1 0 3.7 0a1.8 2.4 0 1 0 -3.7 0z"],["#7A4F2A","M83.6 47.6a1.8 2.4 0 1 0 3.7 0a1.8 2.4 0 1 0 -3.7 0z"],["#57A86F","M50 24Q40 20 40 9Q51 11 50 24Z"],["#3E8461","M50 24Q50 10 62 6Q64 19 50 24Z"],["","M50 32L50 20","#3E8461",2.4]],[["#5D7486","M18 0L82 0Q100 0 100 18L100 82Q100 100 82 100L18 100Q0 100 0 82L0 18Q0 0 18 0Z"],["#43596A","M0 74Q18 54 34 68Q54 48 72 66Q88 56 100 70L100 82Q100 100 82 100L18 100Q0 100 0 82Z"],["","M20 56L15 70M34 58L29 72M74 56L69 70M87 54L82 68M24 78L19 92M76 78L71 92M60 82L56 93M38 82L34 93","#C6E8F8",3.0],["#B4C2CC","M11 40a15 15 0 1 0 30 0a15 15 0 1 0 -30 0z"],["#B4C2CC","M60 41a14 14 0 1 0 28 0a14 14 0 1 0 -28 0z"],["#B4C2CC","M32 40a18 18 0 1 0 36 0a18 18 0 1 0 -36 0z"],["#E6EDF1","M16 34a14 14 0 1 0 28 0a14 14 0 1 0 -28 0z"],["#E6EDF1","M32 26a18 18 0 1 0 36 0a18 18 0 1 0 -36 0z"],["#E6EDF1","M57 35a14 14 0 1 0 28 0a14 14 0 1 0 -28 0z"],["#E6EDF1","M28 32L72 32L72 46L28 46Z"],["#FFD23F","M53 42L38 66L49 66L42 90L66 58L54 58L62 42Z","#8A6410",1.6]],[["#223056","M18 0L82 0Q100 0 100 18L100 82Q100 100 82 100L18 100Q0 100 0 82L0 18Q0 0 18 0Z"],["#fff","M54.6 40a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z"],["#fff","M72.8 45a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z"],["#fff","M86.5 40a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0z"],["#574B43","M0 80Q50 74 100 80L100 82Q100 100 82 100L18 100Q0 100 0 82Z"],["#85776A","M0 18Q0 0 18 0L82 0Q100 0 100 18L100 27Q86 34 70 28Q46 22 35 38Q22 54 21 82L0 82Z"],["#6B5F54","M0 40Q10 38 14 28Q22 12 42 12Q30 22 26 34Q16 50 14 82L0 82Z"],["rgba(255,190,90,.16)","M28 72a30 25 0 1 0 60 0a30 25 0 1 0 -60 0z"],["rgba(255,190,90,.2)","M38 74a20 17 0 1 0 40 0a20 17 0 1 0 -40 0z"],["#3F6B7A","M21.8 88Q20.8 70.7 33 69.6Q45.2 70.7 44.2 88Z"],["#D8D8D2","M24.2 62.5a8.8 8.8 0 1 0 17.5 0a8.8 8.8 0 1 0 -17.5 0z"],["#E3B189","M26.7 65.2a6.3 6.1 0 1 0 12.6 0a6.3 6.1 0 1 0 -12.6 0z"],["#6E8F4E","M74.8 88Q73.9 73.7 84 72.9Q94.1 73.7 93.2 88Z"],["#2A211E","M76.8 67a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0z"],["#E3B189","M78.8 69.2a5.2 5 0 1 0 10.4 0a5.2 5 0 1 0 -10.4 0z"],["#F07C2B","M58 50Q72 64 69 77Q66 86 58 86Q50 86 47 77Q45 69 52 64Q53 57 58 50Z"],["#FFD257","M59 64Q66 72 64 79Q62 85 58 85Q53 84 53 78Q53 72 59 64Z"],["","M45 90L71 84M45 84L71 90","#8A5B33",4.6]],[["#D7E6CF","M18 0L82 0Q100 0 100 18L100 82Q100 100 82 100L18 100Q0 100 0 82L0 18Q0 0 18 0Z"],["#8DB08B","M0 70Q50 60 100 70L100 82Q100 100 82 100L18 100Q0 100 0 82Z"],["#1E1A1B","M34 86Q34 48 64 48Q92 50 92 86Z"],["#1E1A1B","M12.5 40a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0z"],["#1E1A1B","M40.5 40a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0z"],["#6A4A3C","M16.4 40a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0z"],["#6A4A3C","M44.4 40a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0z"],["#1E1A1B","M13 58a21 19.5 0 1 0 42 0a21 19.5 0 1 0 -42 0z"],["#C9A27C","M24.5 66a9.5 7.5 0 1 0 19 0a9.5 7.5 0 1 0 -19 0z"],["#0E0B0C","M30.2 62.6a3.8 2.7 0 1 0 7.6 0a3.8 2.7 0 1 0 -7.6 0z"],["","M20 53Q24 60 28 54.5M40 54.5Q44 60 48 53","#fff",2.2],["","M34 65.5L34 69","#5A3B2A",1.8],["#1E1A1B","M19 86a9 5 0 1 0 18 0a9 5 0 1 0 -18 0z"],["#1E1A1B","M70 87a10 5 0 1 0 20 0a10 5 0 1 0 -20 0z"],["","M50 91Q70 66 90 22","#6B4526",8.0],["","M69 63Q62 52 62 42M80 45Q88 44 93 38","#6B4526",4.0],["#3F8D57","M62 44Q52.9 38.6 56.7 27.8Q66.2 34.2 62 44Z"],["#3F8D57","M62 46Q60.9 37.6 69.6 34.7Q70.2 43.8 62 46Z"],["#3F8D57","M88 26Q77.9 22.6 79.5 11.3Q90.1 15.6 88 26Z"],["#3F8D57","M90 24Q85.3 15.6 93.2 9Q97.7 18.3 90 24Z"],["#3F8D57","M92 40Q91.8 31 101.3 28.9Q100.9 38.6 92 40Z"],["#3F8D57","M80 42Q71.5 42.2 69.6 33.3Q78.7 33.6 80 42Z"]],[["#BFE4EC","M18 0L82 0Q100 0 100 18L100 82Q100 100 82 100L18 100Q0 100 0 82L0 18Q0 0 18 0Z"],["#FFE08A","M9.5 20a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0z"],["#8DC0A0","M0 54Q16 36 34 48Q54 30 74 44Q88 38 100 48L100 74L0 74Z"],["#6FAE80","M0 66Q50 58 100 66L100 82Q100 100 82 100L18 100Q0 100 0 82Z"],["#F4E4B4","M16 100Q34 82 66 78L82 78Q66 88 60 100Z"],["#F0D3A6","M52 48L89 48L89 80L52 80Z"],["#A24A33","M45 51L70.5 26L96 51Z"],["#6B4526","M64 58L77 58L77 80L64 80Z"],["#FFE9A0","M80 56L86 56L86 63L80 63Z"],["#FFE9A0","M55 56L61 56L61 63L55 63Z"],["#4A3B33","M14.9 81.8L19.6 81.8L19.4 92L14.9 92Z"],["#4A3B33","M22.4 81.8L27.1 81.8L27.1 92L22.6 92Z"],["#3F6B7A","M12.3 83.9Q11.3 65.5 21 64.5Q30.7 65.5 29.7 83.9Z"],["#D8D8D2","M12.2 57.4a8.8 8.8 0 1 0 17.5 0a8.8 8.8 0 1 0 -17.5 0z"],["#E3B189","M14.7 60a6.3 6.1 0 1 0 12.6 0a6.3 6.1 0 1 0 -12.6 0z"],["#4A3B33","M36.2 83.6L39.9 83.6L39.7 91.6L36.2 91.6Z"],["#4A3B33","M42.1 83.6L45.8 83.6L45.8 91.6L42.3 91.6Z"],["#6E8F4E","M34.2 85.2Q33.4 70.8 41 70Q48.6 70.8 47.8 85.2Z"],["#2A211E","M34.1 64.4a6.9 6.9 0 1 0 13.8 0a6.9 6.9 0 1 0 -13.8 0z"],["#E3B189","M36 66.5a5 4.8 0 1 0 9.9 0a5 4.8 0 1 0 -9.9 0z"],["","M29 74Q33 78 35.5 76","#E3B189",3.2]]], memo = {};
+  function paths(i) {
+    if (!memo[i]) memo[i] = (ART[i] || []).map(function (s) {
+      return '<path d="' + s[1] + '" fill="' + (s[0] || 'none') + '"' + (s[2] ? ' stroke="' + s[2] + '" stroke-width="' + s[3] + '" stroke-linecap="round" stroke-linejoin="round"' : '') + '/>';
+    }).join('');
+    return memo[i];
+  }
+  /** 放在字旁邊或卡片上，大小由 CSS 決定。 */
+  function svg(i) { return '<svg class="evi" viewBox="0 0 100 100" aria-hidden="true">' + paths(i) + '</svg>'; }
+  /** 放在折線圖裡面，x 是中間。 */
+  function at(i, x, y, size) {
+    return '<svg x="' + Math.round((x - size / 2) * 10) / 10 + '" y="' + y + '" width="' + size + '" height="' + size + '" viewBox="0 0 100 100">' + paths(i) + '</svg>';
+  }
+  /** 畫在輸出的圖片上。 */
+  function draw(g, i, x, y, size) {
+    if (!ART[i] || !window.Path2D) return;
+    g.save();
+    g.translate(x, y);
+    g.scale(size / 100, size / 100);
+    g.lineCap = g.lineJoin = 'round';
+    ART[i].forEach(function (s) {
+      var p = new Path2D(s[1]);
+      if (s[0]) { g.fillStyle = s[0]; g.fill(p); }
+      if (s[2]) { g.strokeStyle = s[2]; g.lineWidth = s[3]; g.stroke(p); }
+    });
+    g.restore();
+  }
+  return { svg: svg, at: at, draw: draw };
+})();
 /* ── keys.js（三把文化鑰匙的圖案） ── */
 /* ========== 三把文化鑰匙的圖案：古老的金鑰匙，鑰匙頭裡是夢、鳥、黑熊。順序和 KEYS 一樣 ========== */
 var KeyArt = (function () {
@@ -4497,7 +4547,7 @@ var Solo = DAHAI_ROLE === 'teacher' ? (function () {
         for (i = 0; i < 7; i++) h += '<td><button type="button" class="ec' + (c === E.c && i === E.i ? ' on' : '') + '" data-act="entcell" data-c="' + c + '" data-i="' + i + '" aria-label="' + Who.n(c) + '，' + EVENTS[i].n + '">' + CELL(s[i], w[i]) + '</button></td>';
         h += '</tr>';
       }
-      h += '</tbody></table></div><div class="ent-k"><p class="ent-w"><b>' + Who.h(E.c) + '</b>' + EVENTS[E.i].n + '</p>';
+      h += '</tbody></table></div><div class="ent-k"><p class="ent-w"><b>' + Who.h(E.c) + '</b>' + EvArt.svg(E.i) + EVENTS[E.i].n + '</p>';
       for (i = 5; i >= 1; i--) h += '<button type="button" class="ek s' + i + '" data-act="entnum" data-v="' + i + '"><b>' + i + '</b>' + SCALE[i].t + '</button>';
       h += '<button type="button" class="btn sm ghost" data-act="entnum" data-v="0">擦掉這一格</button>';
       if (r === 2) h += '<button type="button" class="btn sm ghost" data-act="entsame">' + Who.n(E.c) + ' 其他照第一次</button><button type="button" class="btn sm ghost" data-act="entall">全班空格照第一次</button>';
@@ -4791,7 +4841,7 @@ if (DAHAI_ROLE === 'teacher') (function () {
     var h = '<div class="tl tsort" id="tsort">';
     G.o.forEach(function (e, p) {
       var fix = G.lock.indexOf(e) >= 0;
-      h += '<div class="tn"><i>' + (p + 1) + '</i><button type="button" class="tcard' + (fix ? ' ok' : '') + (G.sel === p ? ' sel' : '') + '" data-act="tcard" data-pos="' + p + '"' + (fix ? ' data-lock="1"' : '') + '><b>' + EVENTS[e].a + '<br>' + EVENTS[e].b + '</b><span>' + (G.hint ? (fix ? '✓ ' : '') + EVENTS[e].p : '') + '</span></button></div>';
+      h += '<div class="tn"><i>' + (p + 1) + '</i><button type="button" class="tcard' + (fix ? ' ok' : '') + (G.sel === p ? ' sel' : '') + '" data-act="tcard" data-pos="' + p + '"' + (fix ? ' data-lock="1"' : '') + '>' + EvArt.svg(e) + '<b>' + EVENTS[e].a + '<br>' + EVENTS[e].b + '</b><span>' + (G.hint ? (fix ? '✓ ' : '') + EVENTS[e].p : '') + '</span></button></div>';
     });
     return h + '</div>';
   }
@@ -4958,7 +5008,7 @@ var Sheet = (function () {
   }
 
   function lines(r1, r2, pk) {
-    var H = 452, L = 128, R = 40, top = 58, bot = 86, pad = 44;
+    var H = 506, L = 128, R = 40, top = 58, bot = 140, pad = 44;
     function px(x, i) { return x + L + pad + i * (IN - L - R - pad * 2) / 6; }
     function py(y, v) { return y + top + (5 - v) * (H - top - bot) / 4; }
     function run(x, y, s, fn) { // 沒有分數的地方斷開
@@ -4982,8 +5032,9 @@ var Sheet = (function () {
       txt('擔心', x + 22, py(y, 3) + 7, 20, false, C.ink2);
       txt('安心', x + 22, py(y, 1) + 7, 20, false, C.ink2);
       for (i = 0; i < 7; i++) {
-        txt(EVENTS[i].a, px(x, i), y + H - bot + 45, 22, false, C.ink, 'center');
-        txt(EVENTS[i].b, px(x, i), y + H - bot + 72, 22, false, C.ink, 'center');
+        EvArt.draw(g, i, px(x, i) - 24, y + H - bot + 18, 48);
+        txt(EVENTS[i].a, px(x, i), y + H - bot + 99, 22, false, C.ink, 'center');
+        txt(EVENTS[i].b, px(x, i), y + H - bot + 126, 22, false, C.ink, 'center');
       }
       g.lineJoin = 'round'; g.lineCap = 'round';
       for (i = 0; i < 7; i++) if (r1[i] && r2[i] && r1[i] !== r2[i]) {
@@ -5518,7 +5569,7 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
     var g = game(), h = '';
     g.o.forEach(function (e, p) {
       var fix = g.ok || g.lock.indexOf(e) >= 0;
-      h += '<div class="srow"><i>' + (p + 1) + '</i><button type="button" class="scard' + (fix ? ' ok' : '') + (g.sel === p ? ' sel' : '') + '" data-act="scard" data-pos="' + p + '"' + (fix ? ' data-lock="1"' : '') + ' aria-label="第 ' + (p + 1) + ' 個：' + EVENTS[e].n + '"><b>' + EVENTS[e].n + '</b>' +
+      h += '<div class="srow"><i>' + (p + 1) + '</i><button type="button" class="scard' + (fix ? ' ok' : '') + (g.sel === p ? ' sel' : '') + '" data-act="scard" data-pos="' + p + '"' + (fix ? ' data-lock="1"' : '') + ' aria-label="第 ' + (p + 1) + ' 個：' + EVENTS[e].n + '">' + EvArt.svg(e) + '<b>' + EVENTS[e].n + '</b>' +
         (g.hint || g.ok ? '<span>課本' + EVENTS[e].p + '</span>' : '') + '<em>' + (fix ? ICON.check : '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>') + '</em></button></div>';
     });
     return h;
