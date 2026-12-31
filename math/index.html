@@ -179,6 +179,8 @@ footer .none{min-width:6rem}
 .card.duo{display:grid;grid-template-columns:19rem minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-column-gap:1.2rem}
 .wl{overflow-y:auto;-webkit-overflow-scrolling:touch}.wr{min-width:0;height:100%}
 .cutpic{display:block;width:100%;border-radius:.6rem;margin-top:.5rem;-webkit-touch-callout:default}
+.cutpic.tall{max-height:15rem;width:auto;max-width:100%;border:1px solid var(--line)}
+.pick3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:.5rem;border:2px solid var(--ink);border-radius:.8rem;overflow:hidden}.pick3 button{min-height:2.75rem;border:0;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:.2rem}.pick3 button+button{border-left:2px solid var(--ink)}.pick3 button[aria-pressed=true]{background:var(--ink);color:#fff}.pick3 button:disabled{color:#7b8890;background:#eef1f3;cursor:default}
 .steps{margin:.7rem 0 0;padding-left:1.5rem}.steps li{margin-top:.45rem}.steps li::marker{font-weight:700}
 .card .hint{font-size:1rem;margin-top:.6rem}.card .end{display:flex;align-items:center;margin-top:.6rem}
 
@@ -1328,7 +1330,7 @@ var Draw = {
       $('#pp').className = 'stage paper mine'; $('#pp').innerHTML = Shape.face(S, 8); $('#tp').innerHTML = '';
       say(out, seen ? '老師看過了。' + name + '就是你的代號。' : '畫對了！' + (I.round ? name + '就是你的代號。' : name + '有 ' + I.edges + ' 條邊，你一條都沒少。'), 'good');
       $('#ck').textContent = played ? '回到闖關' : '開始闖關'; $('#ck').className = 'btn big next ready'; $('#ck').onclick = done;
-      $('#er').className = 'two'; $('#er').innerHTML = '<button type="button" class="btn ghost" data-do="redraw">重畫一次</button><button type="button" class="btn ghost" data-do="other">換一個形體</button>'; $('#hp').hidden = true;
+      $('#er').className = 'two'; $('#er').innerHTML = '<button type="button" class="btn ghost" data-do="redraw">重畫一次</button><button type="button" class="btn ghost" data-do="other">換一個形體</button>'; $('#hp').hidden = !WALL; if (WALL) { $('#hp').innerHTML = '<button type="button" class="btn ghost" id="avw">貼到 Padlet 的「我畫的形體」</button>'; $('#avw').onclick = function () { Wall.mine('av'); }; }
       $('.hd .who').hidden = true;
     }
     $('#ck').onclick = function () {
@@ -1593,16 +1595,26 @@ function link(p) { try { return URL.createObjectURL(p.blob); } catch (e) { retur
 function canSend(p) { try { return !!(p.file && navigator.share && navigator.canShare && navigator.canShare({ files: [p.file] })); } catch (e) { return false; } }
 function code(me) { return TEACHER ? 'teacher' : (me.length < 2 && /\d/.test(me) ? '0' : '') + me; }
 
-/** 每個人剪法不一樣：自己的展開圖變成一張圖，貼到 Padlet。沒有牆的號碼時，只有存圖片。 */
+/** 牆上有三欄，一欄放一種圖。欄位的名稱要和 Padlet 上的一樣。 */
+var COLS = {
+  av: { n: '我畫的形體', tab: '頭像', file: 'shape-', alt: '我畫的形體', see: '看看大家各是哪一種形體。', make: function (S) { return Sheet.shape(S); }, has: function (S) { return !!(S.av && S.av.ok === 1); }, yet: '畫好頭像就有這張圖。' },
+  cut: { n: '我的剪法', tab: '剪法', file: 'cut-', alt: '我剪出來的展開圖', see: '找找看，誰的展開圖和你的不一樣？', make: function (S) { return Sheet.cut(S); }, has: function (S) { var c = S.st.cut; return !!(c && c.cut && c.cut.length === 7); }, yet: '第一關剪完盒子就有這張圖。' },
+  end: { n: '我的成果圖', tab: '成果圖', file: 'math-', alt: '我的成果圖', see: '讀一讀，同學今天知道了什麼？', make: function (S) { return Sheet.make(S); }, has: function (S) { return !!S.done.end; }, yet: '走到最後一關就有這張圖。' }
+};
+/** 自己做的圖，貼到 Padlet 的那一欄。沒有牆的號碼時，只有存圖片。 */
 var Wall = {
   frame: function () { return '<iframe class="wall" title="Padlet 分享牆" src="https://padlet.com/embed/' + WALL + '" allow="camera;microphone;geolocation;display-capture;clipboard-write"></iframe>'; },
   tab: function (t) { return '<a class="link" href="https://padlet.com/embed/' + WALL + '" target="_blank" rel="noopener">' + t + '</a>'; },
   open: function () { // 最上面的 Padlet 按鈕
-    var S = App.state(), t = S.st.cut, shut = '<button type="button" class="btn ghost" data-do="unpop">關閉</button>';
+    var S = App.state(), shut = '<button type="button" class="btn ghost" data-do="unpop">關閉</button>';
     if (window.top !== window.self) return App.pop('<h2>這裡是預覽頁</h2><p>Padlet 要在公開網頁上才打得開。</p><p class="two">' + shut + '<a class="btn" href="' + HOME + (TEACHER ? '?role=teacher' : '') + '" target="_blank" rel="noopener">打開公開網頁</a></p>');
     if (!WALL && TEACHER) return App.pop('<h2>先連上 Padlet 牆</h2><p>把老師的專用網址，或 Padlet 牆的網址貼在這裡。這臺裝置連一次就好。</p><p><input type="text" class="wurl" id="wurl" aria-label="專用網址或 Padlet 網址" autocomplete="off" autocapitalize="off" spellcheck="false"></p><p class="warn" id="wbad" hidden>這個網址找不到牆，再貼一次。</p><p class="two">' + shut + '<button type="button" class="btn" data-do="putwall">連上</button></p>');
     if (!WALL) return App.pop('<h2>請掃老師的 QR Code</h2><p>老師用專用網址打開大螢幕，再用 iPad 的相機掃封面的 QR Code。掃了以後，這裡就會打開 Padlet 牆。</p><p>' + shut + '</p>');
-    if (!TEACHER && S.me && t && t.cut && t.cut.length === 7) return Wall.mine({ me: S.me, all: S });
+    if (!TEACHER) { // 現在這一關的圖先出來，沒有的話，拿最新的一張
+      if (S.at === 'end' && COLS.end.has(S)) return Wall.mine('end');
+      if (COLS.cut.has(S)) return Wall.mine('cut');
+      if (COLS.av.has(S)) return Wall.mine('av');
+    }
     Wall.all();
   },
   put: function () { // 老師在這臺裝置貼上網址
@@ -1613,25 +1625,35 @@ var Wall = {
     App.route(); Wall.all();
   },
   all: function () { // 看大家的
-    App.pop('<div class="wtop"><h2>大家的剪法</h2>' + (TEACHER ? '' : '<span>到第一關剪完盒子，就能貼自己的。</span>') + Wall.tab('用新分頁打開') + '<button type="button" class="btn" data-do="unpop">關閉</button></div>' + Wall.frame(), 'wide');
+    App.pop('<div class="wtop"><h2>大家的作品</h2>' + (TEACHER ? '' : '<span>畫好頭像，就能貼自己的。</span>') + Wall.tab('用新分頁打開') + '<button type="button" class="btn" data-do="unpop">關閉</button></div>' + Wall.frame(), 'wide');
   },
-  mine: function (c) { // 孩子：存圖、貼圖、看別人的
-    var p, out, me = esc(named(c.all));
-    try { p = filed(Sheet.cut(c.all), 'cut-' + code(c.me) + '.png'); } catch (e) { if (window.console) console.error(e); }
-    App.pop('<div class="wl"><h2>我的剪法</h2>' + (p ? '<img class="cutpic" alt="我剪出來的展開圖" src="' + p.url + '">' : '<p>這臺裝置畫不出圖，請用螢幕截圖。</p>') +
-      (WALL ? '<ol class="steps"><li><button type="button" class="btn" id="sv">存下我的圖</button></li><li>在牆上按 <b>＋</b></li><li>標題寫「<b>' + me + '</b>」，放上剛剛存的圖，按右上角送出</li><li>找找看，誰的展開圖和你的不一樣？</li></ol>' : '<p><button type="button" class="btn" id="sv">存下我的圖</button></p>') +
-      '<p class="hint" id="svs" aria-live="polite">圖上只有形體的名稱和頭像，沒有名字。</p><p class="end"><button type="button" class="btn ghost" data-do="unpop">關閉</button>' + (WALL ? Wall.tab('牆打不開？按這裡') : '') + '</p></div>' + (WALL ? '<div class="wr">' + Wall.frame() + '</div>' : ''), WALL ? 'wide duo' : '');
+  mine: function (k) { // 孩子：選一張圖、存圖、貼到那一欄、看別人的
+    App.pop('<div class="wl" id="wl"></div>' + (WALL ? '<div class="wr">' + Wall.frame() + '</div>' : ''), WALL ? 'wide duo' : '');
+    Wall.one(k);
+  },
+  one: function (k) { // 只換左邊，右邊的牆不要重新打開
+    var S = App.state(), C = COLS[k], p, out, me = esc(named(S)), first = '<button type="button" class="btn" id="sv">存下這張圖</button>';
+    try { p = filed(C.make(S), C.file + code(S.me) + '.png'); } catch (e) { if (window.console) console.error(e); }
+    $('#wl').innerHTML = '<h2>' + C.n + '</h2><div class="pick3" role="group" aria-label="選要貼的圖">' + ['av', 'cut', 'end'].map(function (x) {
+      var on = COLS[x].has(S);
+      return '<button type="button" data-pic="' + x + '" aria-pressed="' + (x === k) + '"' + (on ? '' : ' disabled title="' + COLS[x].yet + '"') + '>' + COLS[x].tab + '</button>';
+    }).join('') + '</div>' + (p ? '<img class="cutpic' + (k === 'cut' ? '' : ' tall') + '" alt="' + C.alt + '" src="' + p.url + '">' : '<p>這臺裝置畫不出圖，請用螢幕截圖。</p>') +
+      (WALL ? '<ol class="steps"><li>' + first + '</li><li>找到「<b>' + C.n + '</b>」那一欄，按 <b>＋</b></li><li>標題寫「<b>' + me + '</b>」，放上剛剛存的圖，按右上角送出</li><li>' + C.see + '</li></ol>' : '<p>' + first + '</p>') +
+      '<p class="hint" id="svs" aria-live="polite">圖上只有形體的名稱和頭像，沒有名字。</p><p class="end"><button type="button" class="btn ghost" data-do="unpop">關閉</button>' + (WALL ? Wall.tab('牆打不開？按這裡') : '') + '</p>';
+    $$('[data-pic]', $('#wl')).forEach(function (b) { b.onclick = function () { if (b.getAttribute('data-pic') !== k) Wall.one(b.getAttribute('data-pic')); }; });
     out = $('#svs');
     if (!p) { $('#sv').disabled = true; return; }
-    function press() { out.innerHTML = '用手指長按上面的圖，選「加入照片」。'; }
+    function got(t) { out.innerHTML = t; if (k === 'end' && !S.out) { S.out = 1; App.save(); if (Wall.out) Wall.out(); } } // 存了成果圖，遊戲也打開
+    function press() { got('用手指長按上面的圖，選「加入照片」。'); }
     $('#sv').onclick = function () {
-      if (canSend(p) && window.matchMedia('(pointer:coarse)').matches) return navigator.share({ files: [p.file] }).then(function () { out.innerHTML = '存好了。' + (WALL ? '現在到牆上按 ＋。' : ''); }, function (e) { if (e && e.name === 'AbortError') out.innerHTML = '還沒有存。再按一次，選「儲存影像」。'; else press(); });
+      if (canSend(p) && window.matchMedia('(pointer:coarse)').matches) return navigator.share({ files: [p.file] }).then(function () { got('存好了。' + (WALL ? '現在到「' + C.n + '」那一欄按 ＋。' : '')); }, function (e) { if (e && e.name === 'AbortError') out.innerHTML = '還沒有存。再按一次，選「儲存影像」。'; else press(); });
       if (window.top !== window.self) return press();
       var a = document.createElement('a');
       a.href = link(p); a.download = p.name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      out.innerHTML = '存到「下載」了。也可以長按上面的圖，選「加入照片」。';
+      got('存到「下載」了。也可以長按上面的圖，選「加入照片」。');
     };
-  }
+  },
+  out: null // 成果頁開著的時候，存了圖要把遊戲的按鈕打開
 };
 
 /* ========== 點數和遊戲：過關拿點數，輸出成果圖以後，用點數換遊戲玩 ========== */
@@ -1799,7 +1821,7 @@ var Play = (function () {
     open: function (c) {
       var SIZE = [2.6, 1.7, 1.2], ALL = [[0, 2], [0, 3], [0, 4], [0, 5], [1, 3]], s = c.s, F, r, polys = Geo.boxFaces(SIZE[0], SIZE[1], SIZE[2]), seg = [], out, st, sc, hold = 0, later = 0;
       if (!s.cut) s.cut = [];
-      c.el.innerHTML = layout('<div class="stage" id="st"></div>' + SLIDE, '<p class="cnt">剪開了 <b id="n">0</b> 條邊</p><div class="say" aria-live="polite"></div><div class="row" id="tools"><button type="button" class="btn ghost" id="help">幫我剪一條</button><button type="button" class="btn ghost" id="redo">重新剪</button>' + (TEACHER ? (WALL ? '<button type="button" class="btn" id="wall">看大家的剪法</button>' : '') : '<button type="button" class="btn" id="mine">分享我的剪法</button>') + '</div><div id="q"></div>');
+      c.el.innerHTML = layout('<div class="stage" id="st"></div>' + SLIDE, '<p class="cnt">剪開了 <b id="n">0</b> 條邊</p><div class="say" aria-live="polite"></div><div class="row" id="tools"><button type="button" class="btn ghost" id="help">幫我剪一條</button><button type="button" class="btn ghost" id="redo">重新剪</button>' + (TEACHER ? (WALL ? '<button type="button" class="btn" id="wall">看大家的作品</button>' : '') : '<button type="button" class="btn" id="mine">分享我的剪法</button>') + '</div><div id="q"></div>');
       out = c.$('.say');
       F = FoldView(c.$('#st'), { stand: STAND[3], label: '長方體盒子，點邊可以剪開，拖著可以轉' });
       c.free(F.free);
@@ -1883,7 +1905,7 @@ var Play = (function () {
       }
       c.$('#help').onclick = function () { var ok = []; Geo.BOXE.forEach(function (_, k) { if (s.cut.indexOf(k) < 0 && Geo.connected(rest(k))) ok.push(k); }); if (ok.length) snip(mix(ok)[0]); };
       c.$('#redo').onclick = function () { c.again(); };
-      if (c.$('#mine')) c.$('#mine').onclick = function () { Wall.mine(c); };
+      if (c.$('#mine')) c.$('#mine').onclick = function () { Wall.mine('cut'); };
       if (c.$('#wall')) c.$('#wall').onclick = Wall.all;
       if (s.cut.length === 7) flat(false);
       else { var box = Geo.boxNet(SIZE[0], SIZE[1], SIZE[2], ALL); F.show(box, { labels: box.faces.map(function (f) { return Geo.BOXN[f.id]; }), f: 1 }); say(out, '想想看：要剪幾條邊，盒子才能攤平？'); }
@@ -2244,7 +2266,7 @@ var Play = (function () {
     lead: '先寫練習單第四、七、九題。寫完，在這裡留一句話，再輸出成果圖。',
     open: function (c) {
       var P = null, out, t;
-      c.el.innerHTML = layout('<button type="button" class="prev" id="pv" aria-label="看大圖"><img alt="我的成果圖"></button>', '<label class="q" for="nt">我今天知道……</label><textarea id="nt" rows="3" maxlength="60" placeholder="寫一件今天學會的事"></textarea><p><button type="button" class="btn big" id="ex">輸出並分享</button></p><div class="say" aria-live="polite">圖上只有形體的名稱和頭像，沒有名字。</div><div class="row"><button type="button" class="btn ghost" id="bg">看大圖、存圖片</button><button type="button" class="btn ghost" id="pl" data-do="play"></button></div>');
+      c.el.innerHTML = layout('<button type="button" class="prev" id="pv" aria-label="看大圖"><img alt="我的成果圖"></button>', '<label class="q" for="nt">我今天知道……</label><textarea id="nt" rows="3" maxlength="60" placeholder="寫一件今天學會的事"></textarea><p><button type="button" class="btn big" id="ex">輸出並分享</button></p><div class="say" aria-live="polite">圖上只有形體的名稱和頭像，沒有名字。</div><div class="row"><button type="button" class="btn ghost" id="bg">看大圖、存圖片</button>' + (WALL && !TEACHER ? '<button type="button" class="btn ghost" id="wl10">貼到 Padlet</button>' : '') + '<button type="button" class="btn ghost" id="pl" data-do="play"></button></div>');
       out = c.$('.say'); var nt = c.$('#nt');
       nt.value = c.all.note || '';
       function unlock() { var b = c.$('#pl'), on = Play.open(); b.disabled = !on; b.className = 'btn' + (on ? '' : ' ghost'); b.textContent = on ? (TEACHER ? '看遊戲' : '用 ' + Points.left(c.all) + ' 點玩遊戲') : '輸出以後，用 ' + Points.left(c.all) + ' 點玩遊戲'; }
@@ -2267,6 +2289,8 @@ var Play = (function () {
         navigator.share({ files: [p.file] }).then(function () { c.all.out = 1; c.save(); unlock(); say(out, '傳出去了。老師沒收到的話，再按一次。' + (TEACHER ? '' : '遊戲打開了！'), 'good'); }, function (e) { if (e && e.name === 'AbortError') say(out, '還沒有傳出去，可以再按一次。'); else big(); });
       };
       c.$('#bg').onclick = c.$('#pv').onclick = big;
+      if (c.$('#wl10')) c.$('#wl10').onclick = function () { Wall.mine('end'); };
+      Wall.out = unlock; c.free(function () { Wall.out = null; });
       unlock();
       setTimeout(function () { if (c.$('#pv')) show(); }, 60);
       c.pass();
@@ -2377,7 +2401,19 @@ var Sheet = (function () {
     url = cv.toDataURL('image/png'); cv.width = cv.height = 1;
     return url;
   }
-  return { make: make, cut: cut };
+  /** 貼到「我畫的形體」那一欄：頭像和名稱。 */
+  function shape(S) {
+    var cv = document.createElement('canvas'), name = named(S), w, url;
+    cv.width = 900; cv.height = 1000; g = cv.getContext('2d'); g.textBaseline = 'alphabetic';
+    g.fillStyle = '#ffc24a'; g.fillRect(0, 0, 900, 1000);
+    Shape.stamp(g, S, 70, 40, 760);
+    g.font = '700 84px ' + FONT; w = g.measureText(name).width + 100;
+    box(450 - w / 2, 832, w, 128, 64); g.fillStyle = COL.ink; g.fill();
+    txt(name, 450, 925, 84, true, '#fff', 'center');
+    url = cv.toDataURL('image/png'); cv.width = cv.height = 1;
+    return url;
+  }
+  return { make: make, cut: cut, shape: shape };
 })();
 
 App.route();
