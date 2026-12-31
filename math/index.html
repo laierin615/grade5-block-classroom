@@ -134,7 +134,7 @@ footer .none{min-width:6rem}
 .paper{height:33rem;background:#fff;border:2px solid var(--line);cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .paper svg{display:block;width:100%;height:100%;touch-action:none}
 .think{margin:.4rem 0 .7rem;padding-left:1.6rem}.think li{margin-top:.35rem}.think li::marker{font-weight:700}.think .told{font-weight:700}
-.tri{grid-template-columns:repeat(3,minmax(0,1fr))}.tri .btn{padding:.5rem .2rem;font-size:1.05rem}.btn.on{background:var(--ink);color:#fff}
+.two.tri{grid-template-columns:repeat(3,minmax(0,1fr))}.tri .btn{padding:.5rem .2rem;font-size:1.05rem}.btn.on{background:var(--ink);color:#fff}
 .mine{cursor:default}.mine .ava{padding:1rem}
 .ava{display:block;flex:none}
 .who{display:flex;align-items:center}.who .ava{width:2.6rem;height:2.6rem;margin:-.15rem .5rem -.15rem -.75rem}
@@ -1286,7 +1286,7 @@ var Draw = {
       var all = Shape.read(k, a.s, reach());
       $('#ln').innerHTML = all.map(function (s) { return s.map(function (p) { return '<path d="' + Shape.curve(p) + '"/>'; }).join(''); }).join('');
       var G = I.round ? null : Shape.graph(all);
-      $('#dt').innerHTML = G ? G.on.filter(function (v) { return G.N[v].length > 1; }).map(function (v) { return '<circle cx="' + G.V[v][0].toFixed(1) + '" cy="' + G.V[v][1].toFixed(1) + '" r="6.5"/>'; }).join('') : ''; // 接好的角
+      $('#dt').innerHTML = G ? G.on.map(function (v) { var ok = G.N[v].length > 1; return '<circle role="img" aria-label="' + (ok ? '接好的角' : '還沒接好的線頭') + '"' + (ok ? '' : ' class="loose" fill="none"') + ' cx="' + G.V[v][0].toFixed(1) + '" cy="' + G.V[v][1].toFixed(1) + '" r="6.5"/>'; }).join('') : ''; // 接好的角
       $('#un').disabled = $('#cl').disabled = $('#rb').disabled = !a.s.length;
     }
     function px() { var b = svg.getBoundingClientRect(); return Math.min(b.width, b.height) / 400 || 1; }
