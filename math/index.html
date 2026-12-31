@@ -20,7 +20,7 @@ button:disabled{cursor:default}
 /* 關卡列 */
 header{background:var(--ink);color:#fff;padding:.4rem 1rem .55rem;position:sticky;top:0;z-index:9}
 .hd{display:flex;align-items:center;justify-content:space-between;font-size:1rem;margin-bottom:.3rem}
-strong .logo{width:2.4rem;height:2.4rem;margin-right:.6rem}.hd strong{display:flex;align-items:center}
+strong .logo{width:2.75rem;height:2.75rem;margin-right:.6rem}.hd strong{display:flex;align-items:center}
 .logo{display:block;flex:none}
 .who{border:0;border-radius:1.2rem;background:var(--sun);color:var(--ink);font-weight:700;padding:.2rem 1rem;min-height:2.75rem}
 .tabs{display:flex;margin:0 -.15rem}
@@ -917,7 +917,7 @@ function wallIn() {
   if (m && !TEACHER) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   return !!m;
 }
-wallIn();
+var FRESH = wallIn(); // 老師打開專用網址，先看封面的 QR Code
 var STAGES = []; // 每一關自己放進來：{id, tab, title, lead, time, ask, open(c)}
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -946,7 +946,7 @@ window.addEventListener('resize', fit);
 fit();
 
 var App = (function () {
-  var S = load(), open = null, more = false;
+  var S = load(), open = null, more = false, home = TEACHER && FRESH;
 
   /* ───── 存在這臺裝置 ───── */
   function blank() { return { me: TEACHER ? '老師' : '', at: '', done: {}, skip: {}, miss: {}, st: {}, note: '', out: 0 }; }
@@ -958,7 +958,7 @@ var App = (function () {
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 不能存也照常玩 */ } }
 
-  function role(t) { TEACHER = t; KEY = t ? 'net-ball-teacher' : 'net-ball-kid'; S = load(); route(); }
+  function role(t) { home = false; TEACHER = t; KEY = t ? 'net-ball-teacher' : 'net-ball-kid'; S = load(); route(); }
 
   /* ───── 第幾關、開了沒 ───── */
   function idx(id) { for (var i = 0; i < STAGES.length; i++) if (STAGES[i].id === id) return i; return -1; }
@@ -966,7 +966,7 @@ var App = (function () {
   function opened(i) { if (TEACHER) return true; for (var k = 0; k < i; k++) if (!through(k)) return false; return true; }
   function go(i) {
     if (i < 0 || i >= STAGES.length || !opened(i)) return;
-    S.at = STAGES[i].id; save(); route();
+    home = false; S.at = STAGES[i].id; save(); route();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
 
@@ -989,7 +989,7 @@ var App = (function () {
   function route() {
     if (open) { open.forEach(function (f) { try { f(); } catch (e) {} }); open = null; }
     pop('');
-    if (!S.me || (TEACHER && !S.at)) return start();
+    if (!S.me || (TEACHER && (!S.at || home))) return start();
     if (idx(S.at) < 0 || !opened(idx(S.at))) { S.at = STAGES[0].id; for (var i = 0; i < STAGES.length && opened(i); i++) S.at = STAGES[i].id; }
     var s = STAGES[idx(S.at)];
     document.body.className = TEACHER ? 'tea' : 'kid';
@@ -1030,7 +1030,7 @@ var App = (function () {
     if (TEACHER) {
       if (location.protocol === 'https:' && window.top === window.self) try { qr = QR.svg(u + (WALL ? '#w=' + WALL : ''), 300); } catch (e) {}
       h = '<h1>攤平，再摺回去</h1><p class="big">' + (qr ? '掃 QR Code，選自己的代號，一關一關往下玩。' : '用自己的 iPad 打開網頁，選自己的代號，一關一關往下玩。') + '</p>' + (qr ? '<div class="qr">' + qr + '</div><p class="url">' + esc(u) + (WALL ? '<br>要貼到分享牆，一定要掃 QR Code。' : '') + '</p>' : '') +
-        '<p><button type="button" class="btn next ready" data-do="tstart">帶全班看第一關</button></p><p class="tip">老師的畫面每一關都打得開，標題旁邊是簡案的時間。<button type="button" class="link" data-do="kid">看孩子的畫面</button></p>';
+        '<p><button type="button" class="btn next ready" data-do="tstart">帶全班看第一關</button>' + (idx(S.at) > 0 ? ' <button type="button" class="btn ghost" data-do="tback">回到第 ' + (idx(S.at) + 1) + ' 關</button>' : '') + '</p><p class="tip">老師的畫面每一關都打得開，標題旁邊是簡案的時間。<button type="button" class="link" data-do="kid">看孩子的畫面</button></p>';
     } else {
       for (i = 1; i <= (more ? 40 : 12); i++) h += '<button type="button" class="code" data-me="' + i + '">' + i + '</button>';
       h = '<h1>攤平，再摺回去</h1><p class="big">剪開盒子、切開柳丁，一共 ' + STAGES.length + ' 關。選你的代號，開始闖關。</p><div class="codes" role="group" aria-label="選代號">' + h + '</div>' + '<p>' + (more ? '' : '<button type="button" class="link" data-do="more">沒有我的號碼</button>') + '<button type="button" class="link" data-do="tea">老師的畫面</button></p>';
@@ -1057,13 +1057,15 @@ var App = (function () {
   function pop(h, k) { var p = $('#pop'); if (p) p.innerHTML = h ? '<div class="pop"><div class="card' + (k ? ' ' + k : '') + '" role="dialog" aria-modal="true">' + h + '</div></div>' : ''; }
   var DO = {
     more: function () { more = true; start(); },
-    tstart: function () { S.at = STAGES[0].id; save(); route(); },
+    tback: function () { home = false; route(); },
+    qr: function () { home = true; route(); },
+    tstart: function () { home = false; S.at = STAGES[0].id; save(); route(); },
     tea: function () { role(true); }, kid: function () { role(false); },
     unpop: function () { pop(''); },
     askskip: function () { pop('<h2>先跳過這一關嗎？</h2><p>等一下還可以回來玩。</p><p class="two"><button type="button" class="btn ghost" data-do="unpop">回去玩</button><button type="button" class="btn" data-do="skip">跳過</button></p>'); },
     skip: function () { var i = idx(S.at); S.skip[S.at] = 1; save(); go(i + 1); },
     askwipe: function () {
-      if (TEACHER) return pop('<h2>老師的畫面</h2><p>每一關都打得開。要重新示範，就把老師畫面的紀錄清掉，孩子的 iPad 不受影響。</p><p class="two"><button type="button" class="btn ghost" data-do="unpop">回去</button><button type="button" class="btn" data-do="wipe">清掉，回封面</button></p>');
+      if (TEACHER) return pop('<h2>老師的畫面</h2><p>每一關都打得開。要重新示範，就把老師畫面的紀錄清掉，孩子的 iPad 不受影響。</p><p class="two"><button type="button" class="btn" data-do="qr">看封面的 QR Code</button><button type="button" class="btn ghost" data-do="wipe">清掉紀錄，回封面</button></p><p><button type="button" class="link" data-do="unpop">回去</button></p>');
       var n = Object.keys(S.done).length;
       pop('<h2>換下一位同學用嗎？</h2><p><b>' + esc(S.me) + ' 號</b>' + (n ? '過了 ' + n + ' 關。清掉以後，這些紀錄就找不回來了。' : '還沒有過關的紀錄。') + '</p>' + (n && !S.out ? '<p class="warn">還沒有輸出成果圖。</p>' : '') +
         '<p class="two"><button type="button" class="btn ghost" data-do="unpop">不要，回去</button><button type="button" class="btn danger" data-do="wipe">清掉，重新選代號</button></p>');
@@ -1077,7 +1079,7 @@ var App = (function () {
     if (b.getAttribute('data-me')) { S.me = b.getAttribute('data-me'); S.at = STAGES[0].id; save(); return route(); }
     if (DO[b.getAttribute('data-do')]) DO[b.getAttribute('data-do')]();
   });
-  window.addEventListener('hashchange', function () { if (wallIn()) route(); });
+  window.addEventListener('hashchange', function () { if (wallIn()) { home = TEACHER; route(); } });
   return { route: route, pop: pop, DO: DO, state: function () { return S; }, go: go };
 })();
 
