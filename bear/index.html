@@ -816,14 +816,15 @@ h1,h2,h3,p,ul,ol{margin:0}
 .wx-f li::before{content:counter(wf);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--moss);color:#fff;font-weight:800;font-size:21px;line-height:34px;text-align:center}
 
 /* ───── 同學的短文牆（內嵌 Padlet） ───── */
-.padf{display:block;width:100%;height:70vh;min-height:460px;border:1px solid var(--rule);border-radius:12px;background:#fff}
+.padz{height:70vh;min-height:460px;box-sizing:border-box;border:1px solid var(--rule);border-radius:12px;background:#fff;overflow:hidden}
+.padf{display:block;width:100%;height:100%;border:0;-webkit-transform-origin:0 0;transform-origin:0 0}
 .pads{margin:0 0 10px;padding-left:24px;line-height:1.5;font-size:17px}
 .pads li{margin-bottom:10px}
 .padpic{display:block;box-sizing:border-box;width:100%;margin:0 0 12px;border:1px solid var(--rule);border-radius:10px;background:#fff}
 .pads .btn+p{margin:4px 0 0}
 .arcw{position:relative}
 .arcw .padpic{margin-bottom:6px}
-.arcp{position:absolute;top:16.5%;height:42%;padding:0;border:0;background:none;cursor:pointer}
+.arcp{position:absolute;top:13.4%;height:34.4%;padding:0;border:0;background:none;cursor:pointer}
 .arcp:active{background:rgba(47,107,87,.12);border-radius:12px}
 .kqrb+.kqrb{margin:10px 0 0}
 .kpop.ksend{display:flex;background:#F7F9F7;padding:14px;box-sizing:border-box}
@@ -831,7 +832,7 @@ h1,h2,h3,p,ul,ol{margin:0}
 .ks-l h2{font-size:22px;margin:4px 0 10px}
 .ks-l .kbtns{margin:12px 0 0}
 .ks-r{flex:1;min-width:0}
-.ks-r .padf{height:100%;min-height:0}
+.ks-r .padz{height:100%;min-height:0}
 @media (max-width:900px){
   .kpop.ksend{flex-direction:column}
   .ks-l{width:auto;margin:0 0 10px;overflow:visible}
@@ -845,6 +846,7 @@ a.cbtn{display:inline-block;box-sizing:border-box;text-decoration:none}
 .kshot p{margin:0;height:34px;line-height:34px;font-size:16px;color:var(--ink2)}
 .padx{margin:8px 0 0;color:var(--ink2);font-size:16px}
 .padx .link{display:inline-block;margin-left:14px;padding:6px 0}
+#padme .padpic{width:auto;max-width:100%;max-height:190px;margin-left:auto;margin-right:auto}
 #padme .ksay{min-height:24px;margin:6px 0 0;font-size:16px}
 #padme .ksay:empty{display:none}
 .padon .v-share .ridge{display:flex;flex-direction:column}
@@ -855,17 +857,17 @@ a.cbtn{display:inline-block;box-sizing:border-box;text-decoration:none}
   .padon .v-share .cols{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)}
   .padon .v-share .ridge{position:static}
   .padon .v-share .task{padding:12px 12px 10px}
-  .padf{height:calc(100vh - 226px)}
+  .padz{height:calc(100vh - 226px)}
 }
 .padw{position:absolute;left:64px;right:64px;top:128px;bottom:28px}
 .padw .stp{position:absolute;left:0;top:14px;width:290px}
 .padw .stp li{font-size:25px;padding-left:58px;margin-bottom:22px}
-.padw .padf{position:absolute;left:320px;top:0;width:832px;height:100%}
+.padw .padz{position:absolute;left:320px;top:0;width:832px;height:100%}
 a.tiny{display:inline-block;text-decoration:none}
 .padw~.tbtn,.tbtn{white-space:nowrap}
 
 /* ───── 個人 logo ───── */
-.brand{display:inline-flex;align-items:center;font:600 15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink2);white-space:nowrap}
+.brand{display:inline-flex;align-items:center;font:600 15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink2);white-space:nowrap;text-decoration:none;cursor:pointer}
 .brand .blg{flex:none;width:36px;height:36px;margin-right:8px}
 .brand b{color:var(--moss);font-weight:800}
 .ctl .brand{margin:0 14px 0 9px;color:#BFCDC7}
@@ -5298,8 +5300,8 @@ var Sheet = (function () {
     return url;
   }
   /* ───── 貼到同學牆上的圖：一個畫面看得完，左上角是大大的圖案，才知道是誰 ───── */
-  var WW = 1440, HH = 1010, EDGE = 36, X0 = 132, X1 = 40; // 折線圖左右留的寬度，圓點上面的按鈕也用
-  function sheet() {
+  var WW = 1120, EDGE = 36, X0 = 132, X1 = 40; // 牆分成三欄，一欄不寬，所以圖做窄一點，字才不會太小。X0、X1 是折線圖左右留的寬度，圓點上面的按鈕也用
+  function sheet(HH) {
     var cv = document.createElement('canvas');
     cv.width = WW; cv.height = HH;
     g = cv.getContext('2d');
@@ -5344,9 +5346,9 @@ var Sheet = (function () {
   }
   /** 第一次、第二次評分 */
   function rate(code, rec, w) {
-    var cv = sheet(), two = w === 2;
+    var HH = 850, cv = sheet(HH), two = w === 2;
     badge(code, two ? '第二次評分' : '第一次評分');
-    graph({ y: 172, h: HH - 172 - 28, bot: 196, v: rec['r' + w].s, old: two ? rec.r1.s : null, col: two ? C.red : C.pencil, dash: false, foot: function (i, x, y) {
+    graph({ y: 172, h: HH - 172 - 24, bot: 196, v: rec['r' + w].s, old: two ? rec.r1.s : null, col: two ? C.red : C.pencil, dash: false, foot: function (i, x, y) {
       EvArt.draw(g, i, x - 38, y + 26, 76);
       txt(EVENTS[i].a, x, y + 136, 29, false, C.ink, 'center');
       txt(EVENTS[i].b, x, y + 170, 29, false, C.ink, 'center');
@@ -5356,11 +5358,11 @@ var Sheet = (function () {
   }
   /** 短文＋一波三折圖。p：Arc.mine 的點 */
   function story(code, rec, p) {
-    var cv = sheet(), t = textOfW(rec.w), px = 50, ls, lh, top = 608, room = HH - top - 62 - 40;
+    var HH = 1240, cv = sheet(HH), t = textOfW(rec.w), px = 52, ls, lh, fs = Math.min(26, Math.floor(column(0, p.length)[1] * WW / 100 / 6.2)), top = 608, room = HH - top - 62 - 40;
     badge(code, '我的一波三折');
     graph({ y: 166, h: 426, bot: 112, v: p.map(function (q) { return q.v; }), col: C.red, pk: Arc.peaks(p), foot: function (i, x, y) {
-      txt(p[i].a, x, y + 58, 26, true, C.ink, 'center');
-      txt(p[i].b, x, y + 90, 26, false, C.ink2, 'center');
+      txt(p[i].a, x, y + 58, fs, true, C.ink, 'center');
+      txt(p[i].b, x, y + 90, fs, false, C.ink2, 'center');
     } });
     do { ls = wrap(has(t) ? t : '（短文還沒有寫）', px, false, WW - EDGE * 2 - 64); lh = Math.round(px * 1.46); if (ls.length * lh <= room) break; px -= 2; } while (px > 20); // 字多就縮小一點，放得下整篇
     box(EDGE, top, WW - EDGE * 2, HH - top - 24, 24); g.fillStyle = C.mist; g.fill();
@@ -6154,7 +6156,7 @@ if (DAHAI_ROLE === 'teacher') Teacher.x.SLIDE.write = { html: Tree.slide };
 /* ========== 老師的個人 logo：看得出 erin 的草寫。圖檔是 個人logo/erin-logo.svg，做網頁的時候整個放進來 ========== */
 var Brand = (function () {
   var src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImVyaW4iIHhtbG5zOmMycGE9Imh0dHA6Ly9jMnBhLm9yZy9tYW5pZmVzdCI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTgiIGZpbGw9IiMwNjA5MGEiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmEzYzM5IiBzdHJva2Utd2lkdGg9IjQiLz48Y2lyY2xlIGN4PSIyNyIgY3k9IjI3IiByPSIyLjIiIGZpbGw9IiMzYTRlNDkiLz48Y2lyY2xlIGN4PSIyNyIgY3k9IjkzIiByPSIzLjIiIGZpbGw9IiM1Y2M4ZmYiIGZpbGwtb3BhY2l0eT0iLjciLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjI3IiByPSIyLjIiIGZpbGw9IiMzYTRlNDkiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjkzIiByPSIzLjIiIGZpbGw9IiM1Y2M4ZmYiIGZpbGwtb3BhY2l0eT0iLjciLz48Y2lyY2xlIGN4PSI0OSIgY3k9IjE2IiByPSIyLjIiIGZpbGw9IiMzYTRlNDkiLz48Y2lyY2xlIGN4PSI0OSIgY3k9IjI3IiByPSIyLjIiIGZpbGw9IiMzYTRlNDkiLz48Y2lyY2xlIGN4PSI0OSIgY3k9IjkzIiByPSIzLjIiIGZpbGw9IiM1Y2M4ZmYiIGZpbGwtb3BhY2l0eT0iLjciLz48Y2lyY2xlIGN4PSI0OSIgY3k9IjEwNCIgcj0iMy4yIiBmaWxsPSIjNWNjOGZmIiBmaWxsLW9wYWNpdHk9Ii43Ii8+PGNpcmNsZSBjeD0iNjAiIGN5PSIxNiIgcj0iMi4yIiBmaWxsPSIjM2E0ZTQ5Ii8+PGNpcmNsZSBjeD0iNjAiIGN5PSI5MyIgcj0iMy4yIiBmaWxsPSIjNWNjOGZmIiBmaWxsLW9wYWNpdHk9Ii43Ii8+PGNpcmNsZSBjeD0iNjAiIGN5PSIxMDQiIHI9IjMuMiIgZmlsbD0iIzVjYzhmZiIgZmlsbC1vcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjcxIiBjeT0iMTYiIHI9IjIuMiIgZmlsbD0iIzNhNGU0OSIvPjxjaXJjbGUgY3g9IjcxIiBjeT0iOTMiIHI9IjMuMiIgZmlsbD0iIzVjYzhmZiIgZmlsbC1vcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjcxIiBjeT0iMTA0IiByPSIzLjIiIGZpbGw9IiM1Y2M4ZmYiIGZpbGwtb3BhY2l0eT0iLjciLz48Y2lyY2xlIGN4PSI4MiIgY3k9IjI3IiByPSIyLjIiIGZpbGw9IiMzYTRlNDkiLz48Y2lyY2xlIGN4PSI4MiIgY3k9IjkzIiByPSIzLjIiIGZpbGw9IiM1Y2M4ZmYiIGZpbGwtb3BhY2l0eT0iLjciLz48Y2lyY2xlIGN4PSI5MyIgY3k9IjI3IiByPSIyLjIiIGZpbGw9IiMzYTRlNDkiLz48Y2lyY2xlIGN4PSI5MyIgY3k9IjkzIiByPSIzLjIiIGZpbGw9IiM1Y2M4ZmYiIGZpbGwtb3BhY2l0eT0iLjciLz48cGF0aCBkPSJNOSA3Ni40QzE3IDgwLjggMzMgNjkuNSAzMyA1My4yQzMzIDQyLjYgMjMgNDIgMjAuNSA1NS44QzE4IDcyIDI0IDgwLjEgMzEgNzguOUMzNyA3Ny42IDQxIDY1LjggNDMuNSA0NS44QzQzIDU3IDQxLjUgNjguMiA0MC41IDc4LjlDNDMgNjAuOCA0OCA0NC41IDU2LjUgNDYuNE02NiA0NS44QzY0LjUgNTguMiA2MSA3OC45IDY4IDc4LjlDNzUgNzguOSA3OSA2MC44IDgxIDQ1LjhDODAgNTcgNzguNSA2OC4yIDc3LjUgNzguOUM4MCA2MC44IDg2IDQ1LjEgOTIuNSA0NS4xQzk5IDQ1LjEgOTMgNjMuMiA5MyA3MC44QzkzIDgxLjQgMTAyIDgwLjggMTExIDY5LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNkZmZhMiIgc3Ryb2tlLXdpZHRoPSI3LjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjY4LjUiIGN5PSIyOC41IiByPSI1IiBmaWxsPSIjNWNjOGZmIi8+PG1ldGFkYXRhPjxjMnBhOm1hbmlmZXN0PkFBQVdnbXAxYldJQUFBQWVhblZ0WkdNeWNHRUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lRQUFBQlpjYW5WdFlnQUFBRWRxZFcxa1l6SnRZUUFSQUJDQUFBQ3FBRGliY1FOMWNtNDZZekp3WVRwbU1USTNaR05tT0MwMk5EVm1MVFE0TkRNdFlqaGpOQzFqTURnNU0yWmhabVkxT0RFQUFBQURsMnAxYldJQUFBQXBhblZ0WkdNeVlYTUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lTNWhjM05sY25ScGIyNXpBQUFBQUx4cWRXMWlBQUFBUkdwMWJXUmpZbTl5QUJFQUVJQUFBS29BT0p0eEUyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk13QUFBQUFZWXpKemFHaWxNUzRQek4ySm1aMGZvSncxL3ZFQUFBQndZMkp2Y3FOcFpHTTZabTl5YldGMGJXbHRZV2RsTDNOMlp5dDRiV3hxYVc1emRHRnVZMlZKUkhnc2VHMXdPbWxwWkRvd016RXhOamcyWlMxa1pHVTJMVFExTVRBdE9UTmhPQzB6T0RZeU1UZGtZbVk0TVdac2NtVnNZWFJwYjI1emFHbHdhSEJoY21WdWRFOW1BQUFCNG1wMWJXSUFBQUJCYW5WdFpHTmliM0lBRVFBUWdBQUFxZ0E0bTNFVFl6SndZUzVoWTNScGIyNXpMbll5QUFBQUFCaGpNbk5vbE5iR2sxYTIwYk9YeDNETm5lV0V6Z0FBQVpsalltOXlvbWRoWTNScGIyNXpncUptWVdOMGFXOXVhMk15Y0dFdWIzQmxibVZrYW5CaGNtRnRaWFJsY25PaGEybHVaM0psWkdsbGJuUnpnYUpqZFhKc2VDMXpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1sdVozSmxaR2xsYm5RdWRqTmthR0Z6YUZnZ1BmSFhYRHVMcWgxTEFLcUI0ZUlGNVV2WjBsSnI4ZnUxZVRrcllZL0E4eStrWm1GamRHbHZibmdkWTI5dExtRnVkR2h5YjNCcFl5NWpiR0YxWkdVdWNISnZkbWxrWldScWNHRnlZVzFsZEdWeWM2RjRIMk52YlM1aGJuUm9jbTl3YVdNdWIzSnBaMmx1TFdOdmJtWnBaR1Z1WTJWbmRXNXJibTkzYm10a1pYTmpjbWx3ZEdsdmJuaG1RMnhoZFdSbElIQnliM1pwWkdWa0lIUm9hWE1nWm1sc1pTQmhkQ0IwYUdVZ2NtVnhkV1Z6ZENCdlppQmhJSFZ6WlhJZ1lXNWtJRzFoZVNCb1lYWmxJR055WldGMFpXUWdiM0lnYlc5a2FXWnBaV1FnZEdobElHWnBiR1VnWTI5dWRHVnVkSE11YlhOdlpuUjNZWEpsUVdkbGJuU2haRzVoYldWbVEyeGhkV1JsY21Gc2JFRmpkR2x2Ym5OSmJtTnNkV1JsWlBVQUFBRElhblZ0WWdBQUFFQnFkVzFrWTJKdmNnQVJBQkNBQUFDcUFEaWJjUk5qTW5CaExtaGhjMmd1WkdGMFlRQUFBQUFZWXpKemFQMWRXdWZsWDN5U1lWaEpOU0EycXpRQUFBQ0FZMkp2Y3FWallXeG5abk5vWVRJMU5tTndZV1JNQUFBQUFBQUFBQUFBQUFBQVpHaGhjMmhZSUIrOEdJOUI5T1hGZXBNNzRpTG1xQitpbis0V3lHN3UvRUNmVmRkM2JaRU5aRzVoYldWdWFuVnRZbVlnYldGdWFXWmxjM1JxWlhoamJIVnphVzl1YzRHaVpYTjBZWEowR1FjR1pteGxibWQwYUJrZUJBQUFBajVxZFcxaUFBQUFKMnAxYldSak1tTnNBQkVBRUlBQUFLb0FPSnR4QTJNeWNHRXVZMnhoYVcwdWRqSUFBQUFDRDJOaWIzS2xZMkZzWjJaemFHRXlOVFpwYzJsbmJtRjBkWEpsZUUxelpXeG1JMnAxYldKbVBTOWpNbkJoTDNWeWJqcGpNbkJoT21ZeE1qZGtZMlk0TFRZME5XWXRORGcwTXkxaU9HTTBMV013T0RrelptRm1aalU0TVM5ak1uQmhMbk5wWjI1aGRIVnlaV3BwYm5OMFlXNWpaVWxFZUN4NGJYQTZhV2xrT21NeU5UQXlaVFEyTFRnNE9URXROR1JqT1MxaE5tWmhMVGhoTVRCa00yVTNOalkzTTNKamNtVmhkR1ZrWDJGemMyVnlkR2x2Ym5PRG9tTjFjbXg0TFhObGJHWWphblZ0WW1ZOVl6SndZUzVoYzNObGNuUnBiMjV6TDJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTTJSb1lYTm9XQ0E5OGRkY080dXFIVXNBcW9IaDRnWGxTOW5TVW12eCs3VjVPU3RoajhEekw2SmpkWEpzZUNwelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbUZqZEdsdmJuTXVkakprYUdGemFGZ2dyVEZTTERhcExvSTZ0bXV3TVJ6S0xKUlhLMEZJWUtMcTBqQnNjS3QvRW51aVkzVnliSGdwYzJWc1ppTnFkVzFpWmoxak1uQmhMbUZ6YzJWeWRHbHZibk12WXpKd1lTNW9ZWE5vTG1SaGRHRmthR0Z6YUZnZ2p1ampsUkhzbDJYalg0MzFlTFN2WHFENkhuZXIzNXJlRFc2MWRLRU42RGQwWTJ4aGFXMWZaMlZ1WlhKaGRHOXlYMmx1Wm0ralpHNWhiV1Z2UVc1MGFISnZjR2xqSUVacGJHVnpaM1psY25OcGIyNWxNUzR3TGpCcmMzQmxZMVpsY25OcGIyNWxNaTQwTGpBQUFCQTRhblZ0WWdBQUFDaHFkVzFrWXpKamN3QVJBQkNBQUFDcUFEaWJjUU5qTW5CaExuTnBaMjVoZEhWeVpRQUFBQkFJWTJKdmN0S0VXUUlTb2dFbUdDRlpBZ293Z2dJR01JSUJqYUFEQWdFQ0FoUkE1YUFLN3NJNTBMNjRnL29HUWdVOVoxVVRBREFLQmdncWhrak9QUVFEQXpCSk1SY3dGUVlEVlFRS0V3NUJiblJvY205d2FXTXNJRkJDUXpFdU1Dd0dBMVVFQXhNbFFXNTBhSEp2Y0dsaklFTnZiblJsYm5RZ1EzSmxaR1Z1ZEdsaGJITWdVbTl2ZENCRFFUQWVGdzB5TmpBNE1EY3hPRFF6TlRaYUZ3MHlPREE0TURZeE9UUXpOVFphTUVReEZ6QVZCZ05WQkFvVERrRnVkR2h5YjNCcFl5d2dVRUpETVNrd0p3WURWUVFERXlCQmJuUm9jbTl3YVdNZ1EyeGhkV1JsSUVOdmJuUmxiblFnVTJsbmJtbHVaekJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCSmg2Q212TFVCZ0ZGTlUwdlVLbE9WdEU2ZGpkMTdMNVN1d1gwTGVtRmlzQk0zZGtkLzNjeWp4RkEzUW81UzQ2ZlgwL2loWTBWWjdtZmI5S0Y3MDN0NU9qV0RCV01BNEdBMVVkRHdFQi93UUVBd0lIZ0RBVkJnTlZIU1VFRGpBTUJnb3JCZ0VFQVlQb1hnSUJNQXdHQTFVZEV3RUIvd1FDTUFBd0h3WURWUjBqQkJnd0ZvQVV6bEhpQklGT1pGc2orT1BFejVvK25NSFhYTUl3Q2dZSUtvWkl6ajBFQXdNRFp3QXdaQUl3TVhNZEZKNEJldExMVlk3T1J1RTlub3FiYkFaT1puL2FBclh5VHdGQVpmS3JQenhGMnZQb0pOZjErVUNkZzFYR0FqQndYMXpkOVdHcVlrcW1MNVNGcXcxUXlTanIxekpmcEpNOSsxcmREd1NQTE1PUE9qS3VpWGpvVS9wVVVlRzlSd21oWTNCaFpGa05uZ0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQVBaWVFBeHlWR1lGc2xtZmxIQVBmSFNuR204NkJBMzEwY3VBTUlHMTZQTGxqNzFjN3lqaFlubWVpNUl5Y2xsajdKeEZYWEtZWFJid2pJOG51K2gwS1RMUCtWdz08L2MycGE6bWFuaWZlc3Q+PC9tZXRhZGF0YT48L3N2Zz4K';
-  return function (cls) { return '<span class="brand ' + cls + '" role="img" aria-label="erin@salimpo"><img class="blg" src="' + src + '" alt=""><span><b>erin</b>@salimpo</span></span>'; };
+  return function (cls) { return '<a class="brand ' + cls + '" href="https://laierin615.github.io/" target="_blank" rel="noopener" aria-label="erin@salimpo 個人網站"><img class="blg" src="' + src + '" alt=""><span><b>erin</b>@salimpo</span></a>'; };
 })();
 
 /* ── arc.js（短文的一波三折圖） ── */
@@ -6267,7 +6269,7 @@ var Arc = (function () {
 /* ── pad.js（同學的短文牆） ── */
 /* ========== 同學的短文牆：內嵌 Padlet。牆的網址和課文一樣上了鎖，掃過老師 QR Code 的 iPad 才看得到。沒有鑰匙、還沒有牆、或孩子按了「改用交換 iPad」，就用原本的交換 iPad ========== */
 var Pad = (function () {
-  var BOX = 'JFMrMjNcnKnMKzaOYLiJL1IrIe/veslP4o1BZER1tQ1XnxNiHMIJRUjzr3m8KItlpk2+hvXkZZ2TZfaQ/HzdNTGcadg9/e1/rJvNkv2yvmwb+aVFZyMyrQtVUk+kFK+Zp08zIqwvN7mO/2uvnODndt5laWI+0lA6GCec38o3Ne4rm28asiQiPB1V/ixvE5csTB4m', KID = DAHAI_ROLE === 'student', at = null, say = '', pics = false, P = {}, sending = '';
+  var BOX = 'nbpoLQECdxWA60DRwCcDlb+3rpj0rMWwucOkOsQwEcJywjfN7kTPjW15rPD8Bs40dTsala70ewt4TlHs+zs5TiDJ3O+kC7D439P0SRB/YkodLZj6TKBT3wUg+8KCj16ImR+82+ePvdCWCDv9vi1wrwWZMRlYPGEjIm9ZeM5vqJ9FBSHmjbsGzhJwdQW7EgdiHmCH', KID = DAHAI_ROLE === 'student', at = null, say = '', pics = false, P = {}, sending = '';
   function good(u) { return /^https:\/\/padlet\.com\/[\w\-\/]+$/.test(u); }
   Book.on(function () {
     if (at || !BOX) return;
@@ -6283,7 +6285,19 @@ var Pad = (function () {
     }, function () {});
   });
   function use() { return !!at && (KID ? store.get('swap') !== '1' : !pics); }
-  function frame() { return '<iframe class="padf" title="同學的短文牆" src="' + at.e + '" allow="clipboard-write"></iframe>'; }
+  /** 牆分三欄（第一次評分、第二次評分、短文和一波三折圖），要 884 點寬才三欄都看得到。地方不夠寬，就把整面牆縮小一點 */
+  var WIDE = 884;
+  function fit() {
+    var z = document.querySelectorAll('.padz'), i, w, k, f;
+    for (i = 0; i < z.length; i++) {
+      w = z[i].clientWidth; f = z[i].firstChild; k = w ? Math.min(1, w / WIDE) : 1;
+      f.style.width = k < 1 ? WIDE + 'px' : '';
+      f.style.height = k < 1 ? (100 / k).toFixed(3) + '%' : '';
+      f.style.webkitTransform = f.style.transform = k < 1 ? 'scale(' + k.toFixed(4) + ')' : '';
+    }
+  }
+  window.addEventListener('resize', fit);
+  function frame() { setTimeout(fit, 0); return '<div class="padz"><iframe class="padf" title="同學的短文牆" src="' + at.e + '" allow="clipboard-write"></iframe></div>'; }
   function tab(t) { return '<a class="' + (KID ? 'link' : 'tiny') + '" href="' + at.u + '" target="_blank" rel="noopener">' + t + '</a>'; }
 
   function bar(n) { // 老師下面那一排多一顆按鈕，哪一頁都能打開牆
@@ -6335,8 +6349,8 @@ var Pad = (function () {
     var ok = store.get('up' + r) === '1';
     return '<button type="button" class="btn big kqrb' + (ok ? ' ghost' : '') + '" data-act="padsend" data-v="r' + r + '">' + (ok ? '再送一次' : '送出') + (r === 2 ? '第二次' : '第一次') + '評分</button>';
   }
-  var PICK = '按牆右下角的「＋」，選最新的那張圖，再按右上角送出。';
-  function step1(k) { return '<li><button type="button" class="btn" data-act="padsave" data-v="' + k + '">存下我的圖</button><p>選「儲存影像」。</p><p class="ksay" id="padsay" aria-live="polite">' + say + '</p></li><li>' + PICK + '</li>'; }
+  function pick(k) { return '在「' + { r1: '第一次評分', r2: '第二次評分', w: '短文和一波三折圖' }[k] + '」那一欄按「＋」，選最新的那張圖，再按右上角送出。'; }
+  function step1(k) { return '<li><button type="button" class="btn" data-act="padsave" data-v="' + k + '">存下我的圖</button><p>選「儲存影像」。</p><p class="ksay" id="padsay" aria-live="polite">' + say + '</p></li><li>' + pick(k) + '</li>'; }
   /** 左邊最上面：我的圖和三個步驟。 */
   function mine(w) { return use() ? '<div id="padme">' + me() + '</div>' : (at && w.share ? '<p><button type="button" class="link" data-act="padback">貼到同學的牆上</button></p>' : ''); }
   function me() {
@@ -6396,7 +6410,7 @@ var Pad = (function () {
     Teacher.x.SLIDE.wall = {
       html: function () {
         if (!use()) return '<div id="wallpage"></div>' + swap.html() + (at ? '<p class="tbtn"><button type="button" class="tiny" data-act="padshow">看同學的牆</button></p>' : '');
-        return '<div id="wallpage"></div>' + Teacher.x.h1('讀同學的短文') + '<p class="tbtn">' + tab('開大一點') + '<button type="button" class="tiny" data-act="padpics">看圖片</button></p><div class="padw"><ol class="stp"><li>按「送出我的圖和短文」，選「儲存影像」。</li><li>' + PICK + '</li><li>看兩位同學的圖，每張選一個寫得清楚的地方按讚。</li><li>到「輸出作品」，按「輸出並分享」。</li></ol>' + frame() + '</div>';
+        return '<div id="wallpage"></div>' + Teacher.x.h1('讀同學的短文') + '<p class="tbtn">' + tab('開大一點') + '<button type="button" class="tiny" data-act="padpics">看圖片</button></p><div class="padw"><ol class="stp"><li>按「送出我的圖和短文」，選「儲存影像」。</li><li>' + pick('w') + '</li><li>看兩位同學的圖，每張選一個寫得清楚的地方按讚。</li><li>到「輸出作品」，按「輸出並分享」。</li></ol>' + frame() + '</div>';
       },
       update: function () { if (!use()) swap.update(); }
     };
