@@ -1638,7 +1638,7 @@ var Wall = {
       var on = COLS[x].has(S);
       return '<button type="button" data-pic="' + x + '" aria-pressed="' + (x === k) + '"' + (on ? '' : ' disabled title="' + COLS[x].yet + '"') + '>' + COLS[x].tab + '</button>';
     }).join('') + '</div>' + (p ? '<img class="cutpic' + (k === 'cut' ? '' : ' tall') + '" alt="' + C.alt + '" src="' + p.url + '">' : '<p>這臺裝置畫不出圖，請用螢幕截圖。</p>') +
-      (WALL ? '<ol class="steps"><li>' + first + '</li><li>找到「<b>' + C.n + '</b>」那一欄，按 <b>＋</b></li><li>標題寫「<b>' + me + '</b>」，放上剛剛存的圖，按右上角送出</li><li>' + C.see + '</li></ol>' : '<p>' + first + '</p>') +
+      (WALL ? '<ol class="steps"><li>' + first + '</li><li>找到' + (k === 'end' ? '最右邊的' : '') + '「<b>' + C.n + '</b>」那一欄' + (k === 'end' ? '，看不到就往左滑' : '') + '，按 <b>＋</b></li><li>標題寫「<b>' + me + '</b>」，放上剛剛存的圖，按右上角送出</li><li>' + C.see + '</li></ol>' : '<p>' + first + '</p>') +
       '<p class="hint" id="svs" aria-live="polite">圖上只有形體的名稱和頭像，沒有名字。</p><p class="end"><button type="button" class="btn ghost" data-do="unpop">關閉</button>' + (WALL ? Wall.tab('牆打不開？按這裡') : '') + '</p>';
     $$('[data-pic]', $('#wl')).forEach(function (b) { b.onclick = function () { if (b.getAttribute('data-pic') !== k) Wall.one(b.getAttribute('data-pic')); }; });
     out = $('#svs');
