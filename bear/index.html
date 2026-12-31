@@ -759,6 +759,56 @@ h1,h2,h3,p,ul,ol{margin:0}
 .cc-side .evn .evi{width:44px;height:44px;vertical-align:-10px;margin-right:12px}
 .ent-w .evi{width:34px;height:34px;vertical-align:-9px;margin-right:8px}
 .ch{overflow:visible}
+
+/* ───── 靈感樹 ───── */
+.tr{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none}
+.tr-bg{fill:#E7F1EA}.tr-gd{fill:#DCE5DF}.tr-wood{fill:#8A6A4B}
+.tr-br{fill:none;stroke:#8A6A4B;stroke-width:5;stroke-linecap:round}
+.lf{cursor:pointer}
+.lf-hit{fill:transparent}
+.lf-p{fill:#fff;fill-opacity:.88;stroke:#9DB4A8;stroke-width:1.8;stroke-dasharray:5 5}
+.lf-bud{fill:#7FA893}
+.lf-t{font-size:20px;font-weight:700;fill:var(--ink2);pointer-events:none}
+.lf.on .lf-p{fill-opacity:1;stroke-dasharray:none;stroke:none}
+.lf.on .lf-t{fill:#fff}
+.lf.c0.on .lf-p{fill:#2F6B57}.lf.c1.on .lf-p{fill:#8F5E0C}.lf.c2.on .lf-p{fill:#3A5A9E}
+.lf.cur .lf-p{stroke:#F2B632;stroke-width:5}
+.lf.new{-webkit-animation:lfgrow .5s ease-out;animation:lfgrow .5s ease-out}
+@-webkit-keyframes lfgrow{0%{-webkit-transform:scale(.1)}70%{-webkit-transform:scale(1.12)}100%{-webkit-transform:scale(1)}}
+@keyframes lfgrow{0%{transform:scale(.1)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.lf.new{-webkit-animation:none;animation:none}}
+.itree{border:2px solid var(--leaf);border-radius:16px;background:#FAFCFB;padding:12px 14px 14px;margin:4px 0 16px}
+.it-h{color:var(--ink2);margin:0 0 6px}
+.it-h b{color:var(--forest);font-size:19px;margin-right:10px}
+.it-b{display:grid;grid-template-columns:minmax(0,300px) minmax(180px,1fr);gap:18px;align-items:center}
+.it-c p{margin:0 0 8px}
+.it-c .tip{font-size:15px}
+.it-k{display:inline-block;color:#fff;font-weight:700;font-size:15.5px;border-radius:999px;padding:3px 13px}
+.it-k.c0,.wx-k .c0,.wx-cap .c0{background:#2F6B57}.it-k.c1,.wx-k .c1,.wx-cap .c1{background:#8F5E0C}.it-k.c2,.wx-k .c2,.wx-cap .c2{background:#3A5A9E}
+.it-s{line-height:1.6}
+.it-q{font-weight:700;font-size:19px;line-height:1.55;color:var(--forest)}
+@media (max-width:560px){.it-b{grid-template-columns:minmax(0,1fr)}.it-t{max-width:330px;margin:0 auto;width:100%}}
+.ch-step{font-size:14px;font-weight:700;fill:#fff}
+.ch-stepb{fill:#7C8A90}.ch-stepb.hard{fill:#A8342B}.ch-stepb.fix{fill:#2F6B57}
+.wx-top{display:flex;align-items:flex-start;justify-content:space-between}
+.wx-top .sl-t{margin-bottom:12px;white-space:nowrap}
+.wx-ck{display:flex;align-items:center}
+.wx-ck .wcd{font-size:56px;line-height:1.1;margin-right:16px}
+.wx{display:grid;grid-template-columns:356px minmax(0,1fr);gap:28px;align-items:start}
+.wx-l{margin-top:-4px}
+.wx-k{text-align:center;margin:4px 0 8px;white-space:nowrap}
+.wx-k i,.wx-cap i{font-style:normal;display:inline-block;color:#fff;font-weight:700;border-radius:999px;font-size:20px;line-height:1.5;padding:1px 14px;margin:0 3px}
+.wx-n{font-size:21px;line-height:1.5;color:var(--ink2);text-align:center;margin:0}
+.wx-cap{font-size:25px;line-height:1.4;margin:0 0 2px;color:var(--ink);min-height:40px;display:flex;align-items:center;white-space:nowrap}
+.wx-cap b{color:var(--forest);font-size:28px;margin:0 4px 0 6px}
+.wx-cap small{font-size:20px;color:var(--ink2);margin-left:16px}
+.wx-cap .tiny{margin-left:auto}
+.wx .ch-xl{font-size:17.5px}
+.wx .ch-pk{font-size:17px}
+.wx .ch-yt{font-size:17px}.wx .ch-yc{font-size:15.5px}
+.wx-f{list-style:none;counter-reset:wf;margin:8px 0 0;padding:0}
+.wx-f li{counter-increment:wf;position:relative;padding-left:46px;font-size:26px;line-height:1.35;margin-bottom:7px}
+.wx-f li::before{content:counter(wf);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--moss);color:#fff;font-weight:800;font-size:21px;line-height:34px;text-align:center}
 </style>
 </head>
 <body>
@@ -2142,9 +2192,10 @@ var Chart = (function () {
     }
     for (i = 0; i < 7; i++) {
       var cls = 'ch-xl' + (o.sel === i ? ' sel' : '');
-      s.push(EvArt.at(i, g.x(i), g.H - g.B + 12, 34));
-      s.push('<text class="' + cls + '" x="' + n1(g.x(i)) + '" y="' + (g.H - g.B + 66) + '" text-anchor="middle">' + EVENTS[i].a + '</text>');
-      s.push('<text class="' + cls + '" x="' + n1(g.x(i)) + '" y="' + (g.H - g.B + 87) + '" text-anchor="middle">' + EVENTS[i].b + '</text>');
+      if (!o.ev) s.push(EvArt.at(i, g.x(i), g.H - g.B + 12, 34));
+      else s.push('<rect class="ch-stepb ' + ['', 'hard', 'fix', 'hard', 'fix', 'hard', ''][i] + '" x="' + n1(g.x(i) - 23) + '" y="' + (g.H - g.B + 18) + '" width="46" height="24" rx="12"/><text class="ch-step" x="' + n1(g.x(i)) + '" y="' + (g.H - g.B + 35) + '" text-anchor="middle">' + ['開始', '困難', '處理', '困難', '處理', '困難', '後來'][i] + '</text>');
+      s.push('<text class="' + cls + '" x="' + n1(g.x(i)) + '" y="' + (g.H - g.B + 66) + '" text-anchor="middle">' + (o.ev || EVENTS)[i].a + '</text>');
+      s.push('<text class="' + cls + '" x="' + n1(g.x(i)) + '" y="' + (g.H - g.B + 87) + '" text-anchor="middle">' + (o.ev || EVENTS)[i].b + '</text>');
       if (o.foot && o.foot[i]) s.push('<text class="ch-foot" x="' + n1(g.x(i)) + '" y="' + (g.H - g.B + 111) + '" text-anchor="middle">' + esc(o.foot[i]) + '</text>');
     }
 
@@ -3033,14 +3084,15 @@ var Student = (function () {
       return h + '<div class="donebox"><p class="bigok">' + ICON.check + '寫好了</p><div class="mytext">' + esc(textOfW(w)) + '</div><p class="tip">' +
         (w.share ? '下一關，和旁邊的同學交換讀。' : '這一篇先不公開，只給老師看。') + '</p><p><button type="button" class="btn ghost" data-act="wedit">我要再改</button></p></div>';
     }
-    h += '<p class="lead">大約 100 個字。可以先用說的，再改。</p>';
+    h += '<p class="lead">大約 100 個字。可以先用說的，再改。想不到例子，就點下面的靈感樹。</p>';
     h += '<div class="seg2"><button type="button" class="' + (w.mode === 'five' ? 'on' : '') + '" data-act="wmode" data-v="five">用五句幫手</button><button type="button" class="' + (w.mode === 'free' ? 'on' : '') + '" data-act="wmode" data-v="free">自己寫</button></div>';
     if (w.mode === 'five') {
       FRAMES.forEach(function (f, i) {
+        if (i === 4) h += Tree.box();
         h += '<div class="fr5"><p class="fr"><b>' + (i + 1) + '</b>' + esc(f) + '</p>' + taHTML('data-in="ws" data-i="' + i + '" maxlength="110" rows="2" aria-label="第 ' + (i + 1) + ' 句"', w.s[i], '') + '</div>';
       });
     } else {
-      h += taHTML('data-in="wfree" maxlength="400" rows="7" aria-label="我的短文"', w.free, '起初，「我」覺得……');
+      h += Tree.box() + taHTML('data-in="wfree" maxlength="400" rows="7" aria-label="我的短文"', w.free, '起初，「我」覺得……');
     }
     h += '<p class="vhint">' + Voice.hint() + '</p>';
     h += '<div id="wcount">' + countHTML() + '</div>';
@@ -5783,7 +5835,7 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
     Saver.clear();
     setTimeout(function () { // 等正在存的那一筆存完再清
       X.lost('gone');
-      ['step', 'got', 'out', 'keyin', 'sort', 'frames', 'tag'].forEach(function (k) { store.del(k); });
+      ['step', 'got', 'out', 'keyin', 'sort', 'frames', 'tag', 'tree'].forEach(function (k) { store.del(k); });
       DAHAI_BOOK.props.setProperties({}, true);
       book();
       P = null; G = null; from = ''; saidOut = '';
@@ -5832,6 +5884,118 @@ var Kid = DAHAI_ROLE === 'student' ? (function () {
   return { stage: stage, head: head, foot: foot, after: after, peers: peers, got: gotHTML, evid: evid, arrive: arrive };
 })() : null;
 Book.load();
+/* ── tree.js（靈感樹） ── */
+/* ========== 靈感樹：點一下長出一片葉子 ==========
+ * 孩子的「寫一段話」：每片葉子是一件大家做過的事，加一個問題，想到了再自己寫。不點也可以寫完。
+ * 老師的第 18 頁：點哪一片葉子，折線圖就換成那件事的一波三折（事情照學校的紀錄，分數是老師舉例）。
+ * q：[情境, 問題]　ev：七個步驟，兩行字　s：分數（1 安心，5 最緊張）
+ */
+var Tree = (function () {
+  var CAT = ['文化課', '校園學習', '競賽活動'];
+  var LV = [
+    { id: 'tower', c: 0, n: '搭瞭望台', q: ['搭瞭望台的時候，柱子底下要用石頭塞緊，颱風來了也不會倒。', '什麼人、什麼話，會讓你心裡也站得穩？'], s: [1, 3, 2, 4, 2, 5, 1],
+      ev: ['上山|採竹子', '刀很利|要小心', '兩人一組|老師幫忙', '柱子很重|要立起來', '大家扶住|石頭塞緊', '抬竹子|上高處', '黃藤綁緊|平台好了'] },
+    { id: 'grass', c: 0, n: '採香茅', q: ['香茅蒸餾以後，滴一滴在手心，聞一聞。', '哪一種味道、哪一個地方，會讓你放鬆下來？'], s: [1, 3, 2, 4, 2, 5, 1],
+      ev: ['訪問阿公|聊香茅', '三種草|長得好像', '搓一搓|聞出來了', '拿鐮刀|怕割到手', '老師示範|一次一束', '蒸餾鍋|很燙', '滴在手心|聞到香味'] },
+    { id: 'talk', c: 0, n: 'Podcast', q: ['錄 Podcast 那天，長輩坐在旁邊，麥克風打開了。', '開口以前，你會怎麼讓自己安心？'], s: [1, 3, 2, 4, 3, 5, 1],
+      ev: ['分組|選主題', '問題太難|像在考試', '改成好聊|的問題', '長輩來了|要錄音了', '先問長輩|哪題能問', '聽不懂|長輩的話', '錄完了|說謝謝'] },
+    { id: 'trail', c: 1, n: '森林步道', q: ['校外教學走進森林步道，先聽部落的故事，再慢慢往前走。', '到了沒去過的地方，什麼會讓你安心？'], s: [1, 3, 2, 3, 2, 4, 1],
+      ev: ['坐車出發|校外教學', '森林步道|沒有走過', '聽部落|的故事', '任務卡上|找不到', '停下來看|岩壁植物', '細繩打結|一直鬆開', '打好了|帶回家'] },
+    { id: 'cake', c: 1, n: '紅龜粿', q: ['全校一起做紅龜粿，長輩在旁邊一步一步教。', '遇到不會的事，誰會慢慢教你？'], s: [1, 2, 1, 3, 2, 4, 1],
+      ev: ['運動會前|做紅龜粿', '糯米糰|水太多', '長輩教我|慢慢揉', '壓進模型|黏住了', '再試一次|壓好了', '放進蒸籠|等了好久', '蒸好了|分給老師'] },
+    { id: 'quake', c: 1, n: '防災演練', q: ['防災演練的警報一響，就趴下、掩護、穩住。', '知道自己第一步要做什麼，心裡有什麼不一樣？'], s: [1, 3, 2, 4, 2, 5, 1],
+      ev: ['正在|上課', '警報|突然響了', '趴下掩護|穩住', '要離開|不能回頭', '排好隊|跟著老師', '操場點名|等大家到', '全班都在|演練結束'] },
+    { id: 'song', c: 2, n: '歌謠比賽', q: ['歌謠比賽上台以前，大家圍成一圈，把手疊在一起。', '哪一個動作、哪一句話，會讓你比較不緊張？'], s: [1, 3, 2, 4, 2, 5, 1],
+      ev: ['在學校|一起練唱', '分區賽|要上台了', '圍成一圈|把手疊好', '晉級縣賽|舞台更大', '後台坐好|安靜等', '站上舞台|鼓聲響了', '唱完了|得到優等'] },
+    { id: 'relay', c: 2, n: '運動會', q: ['運動會大隊接力，站在跑道上等著接棒。', '心跳好快的時候，你會怎麼做？'], s: [1, 3, 2, 4, 2, 5, 1],
+      ev: ['全校一起|大會操', '賽跑|站上起點', '深呼吸|往前跑', '拔河|快被拉走', '一起喊|一起拉', '大隊接力|等著接棒', '跑完了|大家拍手'] },
+    { id: 'club', c: 2, n: '四健會', q: ['四健會比賽，要上台介紹自己的專題。', '要是說到一半卡住了，你會先做什麼，再接著說？'], s: [1, 3, 2, 3, 2, 5, 1],
+      ev: ['野番茄|還有水稻', '網路資料|不知真假', '去農場|問農友', '長輩試吃|提出意見', '回去調整|再練習', '上台發表|聲音變小', '看影片|互相打氣'] }
+  ];
+  // 葉柄的位置 [x, y, 方向, 角度]：左、中、右三排，剛好是三類
+  var AT = [[118, 92, -1, 9], [118, 180, -1, 6], [118, 268, -1, -3], [130, 50, 1, -5], [130, 138, 1, -4], [130, 226, 1, -4], [242, 92, 1, -9], [242, 180, 1, -6], [242, 268, 1, 3]];
+  var KID = 'tree', T0 = { cur: '', on: {} };
+
+  function by(id) { for (var i = 0; i < LV.length; i++) if (LV[i].id === id) return LV[i]; return null; }
+  function shape(d, k) { return 'M0 0C' + d * 20 * k + ' ' + -34 * k + ' ' + d * 82 * k + ' ' + -34 * k + ' ' + d * 106 * k + ' 0C' + d * 82 * k + ' ' + 34 * k + ' ' + d * 20 * k + ' ' + 34 * k + ' 0 0Z'; }
+  /** o.on 長出來的　o.cur 現在這片　o.fresh 剛長的　o.names 還沒長的也寫名字　o.act 按下去做什麼 */
+  function svg(o) {
+    var s = '<svg class="tr" viewBox="0 0 360 430" role="group" aria-label="靈感樹">';
+    s += '<g data-act="' + o.trunk + '"><ellipse class="tr-bg" cx="180" cy="166" rx="178" ry="164"/><ellipse class="tr-gd" cx="180" cy="416" rx="112" ry="12"/>';
+    s += '<path class="tr-wood" d="M160 418C172 380 170 330 172 250C173 180 176 120 179 70L183 70C186 120 188 180 189 250C190 330 190 380 204 418C190 412 174 412 160 418Z"/>';
+    AT.forEach(function (p) { s += '<path class="tr-br" d="M181 ' + (p[1] + 52) + 'Q' + (p[0] === 130 ? 150 : (p[0] < 180 ? 146 : 214)) + ' ' + (p[1] + 34) + ' ' + p[0] + ' ' + p[1] + '"/>'; });
+    s += '</g>';
+    LV.forEach(function (l, i) {
+      var p = AT[i], on = !!o.on[l.id], d = p[2];
+      s += '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[3] + ')"><g class="lf c' + l.c + (on ? ' on' : '') + (o.cur === l.id ? ' cur' : '') + (o.fresh === l.id ? ' new' : '') + '" data-act="' + o.act + '" data-i="' + l.id + '" role="button" aria-label="' + (on || o.names ? l.n : '長一片葉子') + '">';
+      s += '<rect class="lf-hit" x="' + (d > 0 ? -4 : -110) + '" y="-34" width="114" height="68"/><path class="lf-p" d="' + shape(d, 1) + '"/>';
+      if (!on) s += '<path class="lf-bud" d="' + shape(d, .2) + '"/>';
+      if (on || o.names) s += '<text class="lf-t" x="' + d * 53 + '" y="7" text-anchor="middle">' + l.n + '</text>';
+      s += '</g></g>';
+    });
+    return s + '</svg>';
+  }
+
+  /* ───── 孩子 ───── */
+  function mine() {
+    var v = store.getJ(KID) || {}, g = {}, n = 0;
+    (v.g instanceof Array ? v.g : []).forEach(function (id) { if (by(id) && !g[id]) { g[id] = 1; n++; } });
+    return { g: g, n: n, c: g[v.c] ? v.c : '' };
+  }
+  function keep(m) { store.setJ(KID, { g: Object.keys(m.g), c: m.c }); }
+  function inner(fresh) {
+    var m = mine(), l = by(m.c), all = m.n >= LV.length, h = '<p class="it-h"><b>靈感樹</b>點一下，長出一片葉子。</p><div class="it-b"><div class="it-t">' + svg({ on: m.g, cur: m.c, fresh: fresh, act: 'leaf', trunk: 'leafmore' }) + '</div><div class="it-c" aria-live="polite">';
+    if (l) h += '<p class="it-k c' + l.c + '">' + CAT[l.c] + '：' + l.n + '</p><p class="it-s">' + l.q[0] + '</p><p class="it-q">' + l.q[1] + '</p><p class="tip">想到了，就用自己的話寫下來。</p>';
+    else h += '<p class="it-s">每一片葉子，都是你們一起做過的事。</p>';
+    return h + '<p>' + (all ? '<span class="tip">葉子都長出來了，點葉子可以再看一次。</span>' : '<button type="button" class="btn ghost sm" data-act="leafmore">' + (m.n ? '再長一片' : '長一片葉子') + '</button>') + '</p></div></div>';
+  }
+  function box() { return '<div class="itree" id="itree">' + inner('') + '</div>'; }
+  function grow(id) {
+    var m = mine(), was = m.g[id];
+    m.g[id] = 1; m.c = id;
+    keep(m);
+    Student.x.soft('itree', inner(was ? '' : id));
+  }
+  Student.x.ACT.leaf = function (el, d) { if (by(d('i'))) grow(d('i')); };
+  Student.x.ACT.leafmore = function () {
+    var m = mine(), rest = LV.filter(function (l) { return !m.g[l.id]; });
+    if (rest.length) grow(rest[Math.floor(Math.random() * rest.length)].id);
+  };
+
+  /* ───── 老師：第 18 頁 ───── */
+  var CH = { w: 640, h: 222, l: 74, r: 8, t: 34, b: 60, pad: 36 };
+  function chart() {
+    var l = by(T0.cur), o = {}, v = l ? l.s : TEACHER_LINE;
+    Object.keys(CH).forEach(function (k) { o[k] = CH[k]; });
+    o.series = [{ vals: v, cls: 'after', area: true, byScore: true }];
+    o.peaks = { vals: v, idx: [1, 3, 5] };
+    if (l) o.ev = l.ev.map(function (t) { t = t.split('|'); return { a: t[0], b: t[1], n: t.join('') }; });
+    o.label = (l ? l.n : '課文') + '的一波三折';
+    return '<p class="wx-cap">' + (l ? '<i class="c' + l.c + '">' + CAT[l.c] + '</i><b>' + l.n + '</b>的一波三折<small>老師舉例，分數可以再討論</small><button type="button" class="tiny" data-act="wstory">看課文的線</button>'
+      : '<b>課文</b>的一波三折<small>點一片葉子，換成你們做過的事</small>') + '</p>' + Chart.line(o);
+  }
+  function tree(fresh) { return svg({ on: T0.on, cur: T0.cur, fresh: fresh, names: true, act: 'wleaf', trunk: 'wstory' }); }
+  function show(id) {
+    var was = T0.on[id];
+    if (id) T0.on[id] = 1;
+    T0.cur = id;
+    setHTML($('#wxt'), tree(was ? '' : id));
+    setHTML($('#wxc'), chart());
+  }
+  function slide() {
+    var h = '<div class="wx-top">' + Teacher.x.h1('寫一段話：真正的收穫') + '<div class="wx-ck"><p class="wcd" id="wcd"></p><button type="button" class="tiny" data-act="rewt">重新計時</button></div></div>';
+    h += '<div class="wx"><div class="wx-l"><div id="wxt">' + tree('') + '</div><p class="wx-k">' + CAT.map(function (c, i) { return '<i class="c' + i + '">' + c + '</i>'; }).join('') + '</p><p class="wx-n">約 100 字，可以自己寫。<br>檢查證據、心情、通順，<br>再按「寫好了」。</p></div>';
+    h += '<div class="wx-r"><div id="wxc">' + chart() + '</div><ol class="wx-f">';
+    FRAMES.forEach(function (f) { h += '<li>' + esc(f) + '</li>'; });
+    return h + '</ol></div></div>';
+  }
+  Teacher.x.ACT.wleaf = function (el, d) { if (by(d('i'))) show(d('i')); };
+  Teacher.x.ACT.wstory = function () { show(''); };
+
+  return { LV: LV, CAT: CAT, box: box, slide: slide };
+})();
+if (DAHAI_ROLE === 'teacher') Teacher.x.SLIDE.write = { html: Tree.slide };
+
 /* ── main.js ── */
 /* ========== 啟動 ========== */
 (function () {
