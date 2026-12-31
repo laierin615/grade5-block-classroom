@@ -125,6 +125,7 @@ footer .none{min-width:6rem}
 .codes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-gap:.6rem;margin-bottom:.6rem}
 .code{border:2px solid var(--ink);border-radius:.8rem;background:#fff;font-weight:700;font-size:1.5rem;min-height:3.8rem;padding:0}
 .qr{background:#fff;border-radius:1rem;padding:1rem;width:17rem}.qr svg{display:block;width:100%;height:auto}
+.cvr .qr{width:15rem;padding:.7rem;margin:0 auto .4rem}.kid .cv .stage{height:17rem}
 .url{font-size:1rem;margin:.5rem 0 1rem;overflow-wrap:anywhere}.tip{margin-top:.8rem}
 
 /* 小視窗 */
@@ -146,7 +147,7 @@ footer .none{min-width:6rem}
 
 /* 直放的 iPad、手機 */
 @media (max-width:699px),(orientation:portrait){.card.duo{display:block;height:auto;min-height:calc(100vh - 2rem)}.wl{overflow:visible}.wr{height:38rem;margin-top:1rem}.duo .cutpic{max-width:24rem}}
-@media (max-width:699px){.act{grid-template-columns:minmax(0,1fr);grid-row-gap:.8rem}.stage{height:21rem}.stage.mid{height:18rem}.tabs button{font-size:.8rem}.cv{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:2rem}.cv .stage{height:22rem}.prev img{height:20rem}}
+@media (max-width:699px){.cvr{margin-top:1.5rem}.act{grid-template-columns:minmax(0,1fr);grid-row-gap:.8rem}.stage{height:21rem}.stage.mid{height:18rem}.tabs button{font-size:.8rem}.cv{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:2rem}.cv .stage{height:22rem}.prev img{height:20rem}}
 @media (max-width:620px){.pad{padding:.2rem .7rem;margin-right:.4rem}.wtop span{display:none}.tabs span{display:none}.tabs button{min-height:2.75rem}.stage,.stage.mid{height:17rem}.codes{grid-template-columns:repeat(4,minmax(0,1fr))}h1{font-size:1.35rem}.slice svg{width:7rem;height:7rem}main{padding-left:.8rem;padding-right:.8rem}footer{padding-left:.6rem;padding-right:.6rem}footer .none{min-width:0}footer .btn{padding:.4rem .7rem;font-size:1rem}.link{font-size:1rem;padding:.4rem}}
 </style></head><body>
 <div id="app"></div><div id="pop"></div>
@@ -920,6 +921,7 @@ function wallIn() {
   return !!m;
 }
 var FRESH = wallIn(); // 老師打開專用網址，先看封面的 QR Code
+var HOME = 'https://laierin615.github.io/grade5-block-classroom/math/'; // 預覽頁的 QR Code 也帶到這裡
 var STAGES = []; // 每一關自己放進來：{id, tab, title, lead, time, ask, open(c)}
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -1027,17 +1029,18 @@ var App = (function () {
 
   /* ───── 封面 ───── */
   function start() {
-    var h = '', i, u = location.href.split(/[?#]/)[0], qr = '';
+    var h = '', i, u = location.protocol === 'https:' && window.top === window.self ? location.href.split(/[?#]/)[0] : HOME, qr = '', side = '';
+    try { qr = QR.svg(u + (WALL ? '#w=' + WALL : ''), 300); } catch (e) {}
     document.body.className = (TEACHER ? 'tea' : 'kid') + ' cover';
     if (TEACHER) {
-      if (location.protocol === 'https:' && window.top === window.self) try { qr = QR.svg(u + (WALL ? '#w=' + WALL : ''), 300); } catch (e) {}
-      h = '<h1>攤平，再摺回去</h1><p class="big">' + (qr ? '掃 QR Code，選自己的代號，一關一關往下玩。' : '用自己的 iPad 打開網頁，選自己的代號，一關一關往下玩。') + '</p>' + (qr ? '<div class="qr">' + qr + '</div><p class="url">' + esc(u) + (WALL ? '<br>要貼到分享牆，一定要掃 QR Code。' : '') + '</p>' : '') +
+      h = '<h1>攤平，再摺回去</h1><p class="big">' + (qr ? '掃 QR Code，選自己的代號，一關一關往下玩。' : '用自己的 iPad 打開網頁，選自己的代號，一關一關往下玩。') + '</p>' + (qr ? '<div class="qr">' + qr + '</div><p class="url">' + esc(u) + '<br>' + (WALL ? '要貼到 Padlet 牆，一定要掃 QR Code。' : '按「Padlet」連上牆，QR Code 才會帶孩子過去。') + '</p>' : '') +
         '<p><button type="button" class="btn next ready" data-do="tstart">帶全班看第一關</button> <button type="button" class="btn ghost" data-do="wall">Padlet</button>' + (idx(S.at) > 0 ? ' <button type="button" class="btn ghost" data-do="tback">回到第 ' + (idx(S.at) + 1) + ' 關</button>' : '') + '</p><p class="tip">老師的畫面每一關都打得開，標題旁邊是簡案的時間。<button type="button" class="link" data-do="kid">看孩子的畫面</button></p>';
     } else {
       for (i = 1; i <= (more ? 40 : 12); i++) h += '<button type="button" class="code" data-me="' + i + '">' + i + '</button>';
       h = '<h1>攤平，再摺回去</h1><p class="big">剪開盒子、切開柳丁，一共 ' + STAGES.length + ' 關。選你的代號，開始闖關。</p><div class="codes" role="group" aria-label="選代號">' + h + '</div>' + '<p>' + (more ? '' : '<button type="button" class="link" data-do="more">沒有我的號碼</button>') + '<button type="button" class="btn ghost" data-do="wall">看 Padlet 牆</button><button type="button" class="link" data-do="tea">老師的畫面</button></p>';
+      side = qr ? '<div class="qr">' + qr + '</div><p class="cap">用 iPad 的相機掃，打開這個網頁</p>' : '';
     }
-    $('#app').innerHTML = '<main class="cv"><div class="cvl">' + LOGO + h + '</div><div class="cvr"><div class="stage bare" id="cvs"></div></div></main>';
+    $('#app').innerHTML = '<main class="cv"><div class="cvl">' + LOGO + h + '</div><div class="cvr">' + side + '<div class="stage bare" id="cvs"></div></div></main>';
     cover();
   }
   function cover() { // 封面的形體自己攤開、摺回去
@@ -1132,9 +1135,9 @@ var Wall = {
   tab: function (t) { return '<a class="link" href="https://padlet.com/embed/' + WALL + '" target="_blank" rel="noopener">' + t + '</a>'; },
   open: function () { // 最上面的 Padlet 按鈕
     var S = App.state(), t = S.st.cut, shut = '<button type="button" class="btn ghost" data-do="unpop">關閉</button>';
-    if (window.top !== window.self) return App.pop('<h2>這裡是預覽頁</h2><p>Padlet 要在公開網頁上才打得開。</p><p class="two">' + shut + '<a class="btn" href="https://laierin615.github.io/grade5-block-classroom/math/' + (TEACHER ? '?role=teacher' : '') + '" target="_blank" rel="noopener">打開公開網頁</a></p>');
+    if (window.top !== window.self) return App.pop('<h2>這裡是預覽頁</h2><p>Padlet 要在公開網頁上才打得開。</p><p class="two">' + shut + '<a class="btn" href="' + HOME + (TEACHER ? '?role=teacher' : '') + '" target="_blank" rel="noopener">打開公開網頁</a></p>');
     if (!WALL && TEACHER) return App.pop('<h2>先連上 Padlet 牆</h2><p>把老師的專用網址，或 Padlet 牆的網址貼在這裡。這臺裝置連一次就好。</p><p><input type="text" class="wurl" id="wurl" aria-label="專用網址或 Padlet 網址" autocomplete="off" autocapitalize="off" spellcheck="false"></p><p class="warn" id="wbad" hidden>這個網址找不到牆，再貼一次。</p><p class="two">' + shut + '<button type="button" class="btn" data-do="putwall">連上</button></p>');
-    if (!WALL) return App.pop('<h2>請掃老師的 QR Code</h2><p>用 iPad 的相機，對著大螢幕封面的 QR Code。掃了以後，這裡就會打開 Padlet 牆。</p><p>' + shut + '</p>');
+    if (!WALL) return App.pop('<h2>請掃老師的 QR Code</h2><p>老師用專用網址打開大螢幕，再用 iPad 的相機掃封面的 QR Code。掃了以後，這裡就會打開 Padlet 牆。</p><p>' + shut + '</p>');
     if (!TEACHER && S.me && t && t.cut && t.cut.length === 7) return Wall.mine({ me: S.me, all: S });
     Wall.all();
   },
