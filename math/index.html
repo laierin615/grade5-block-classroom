@@ -1134,7 +1134,7 @@ var Wall = {
     var p, out, me = esc(c.me) + ' 號';
     try { p = filed(Sheet.cut(c.all), 'cut-' + code(c.me) + '.png'); } catch (e) { if (window.console) console.error(e); }
     App.pop('<div class="wl"><h2>我的剪法</h2>' + (p ? '<img class="cutpic" alt="我剪出來的展開圖" src="' + p.url + '">' : '<p>這臺裝置畫不出圖，請用螢幕截圖。</p>') +
-      (WALL ? '<ol class="steps"><li><button type="button" class="btn" id="sv">存下我的圖</button></li><li>在牆上按 <b>＋</b></li><li>標題寫「<b>' + me + '</b>」，放上剛剛存的圖，再按發布</li><li>找找看，誰的展開圖和你的不一樣？</li></ol>' : '<p><button type="button" class="btn" id="sv">存下我的圖</button></p>') +
+      (WALL ? '<ol class="steps"><li><button type="button" class="btn" id="sv">存下我的圖</button></li><li>在牆上按 <b>＋</b></li><li>標題寫「<b>' + me + '</b>」，放上剛剛存的圖，按右上角送出</li><li>找找看，誰的展開圖和你的不一樣？</li></ol>' : '<p><button type="button" class="btn" id="sv">存下我的圖</button></p>') +
       '<p class="hint" id="svs" aria-live="polite">圖上只有代號，沒有名字。</p><p class="end"><button type="button" class="btn ghost" data-do="unpop">關閉</button>' + (WALL ? Wall.tab('牆打不開？按這裡') : '') + '</p></div>' + (WALL ? '<div class="wr">' + Wall.frame() + '</div>' : ''), WALL ? 'wide duo' : '');
     out = $('#svs');
     if (!p) { $('#sv').disabled = true; return; }
