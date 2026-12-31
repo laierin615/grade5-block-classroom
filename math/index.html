@@ -22,6 +22,8 @@ header{background:var(--ink);color:#fff;padding:.4rem 1rem .55rem;position:stick
 .hd{display:flex;align-items:center;justify-content:space-between;font-size:1rem;margin-bottom:.3rem}
 strong .logo{width:2.75rem;height:2.75rem;margin-right:.6rem}.hd strong{display:flex;align-items:center}
 .logo{display:block;flex:none}
+.pad{margin-left:auto;margin-right:.6rem;border:2px solid #fff;border-radius:1.2rem;background:transparent;color:#fff;font-weight:700;padding:.2rem 1rem;min-height:2.75rem}
+.wurl{width:100%;border:2px solid var(--ink);border-radius:.75rem;padding:.6rem .8rem;min-height:3rem}
 .who{border:0;border-radius:1.2rem;background:var(--sun);color:var(--ink);font-weight:700;padding:.2rem 1rem;min-height:2.75rem}
 .tabs{display:flex;margin:0 -.15rem}
 .tabs button{flex:1;min-width:0;margin:0 .15rem;min-height:3.2rem;border:0;border-radius:.6rem;background:#fff;color:var(--ink);font-size:.85rem;line-height:1.25;padding:.2rem 0;white-space:nowrap}
@@ -135,7 +137,7 @@ footer .none{min-width:6rem}
 /* 分享牆：左邊是自己的圖和步驟，右邊是 Padlet */
 .card.wide{max-width:none;margin:0;height:calc(100vh - 2rem);padding:1rem 1.2rem;display:flex;flex-direction:column}
 .wall{display:block;width:100%;flex:1;height:100%;border:1px solid var(--line);border-radius:.6rem;background:#f4f4f4}
-.wtop{display:flex;align-items:center;margin-bottom:.7rem}.wtop h2{flex:1}
+.wtop{display:flex;align-items:center;margin-bottom:.7rem}.wtop h2{flex:1}.wtop span{margin-right:1rem}
 .card.duo{display:grid;grid-template-columns:19rem minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-column-gap:1.2rem}
 .wl{overflow-y:auto;-webkit-overflow-scrolling:touch}.wr{min-width:0;height:100%}
 .cutpic{display:block;width:100%;border-radius:.6rem;margin-top:.5rem;-webkit-touch-callout:default}
@@ -145,7 +147,7 @@ footer .none{min-width:6rem}
 /* 直放的 iPad、手機 */
 @media (max-width:699px),(orientation:portrait){.card.duo{display:block;height:auto;min-height:calc(100vh - 2rem)}.wl{overflow:visible}.wr{height:38rem;margin-top:1rem}.duo .cutpic{max-width:24rem}}
 @media (max-width:699px){.act{grid-template-columns:minmax(0,1fr);grid-row-gap:.8rem}.stage{height:21rem}.stage.mid{height:18rem}.tabs button{font-size:.8rem}.cv{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:2rem}.cv .stage{height:22rem}.prev img{height:20rem}}
-@media (max-width:620px){.tabs span{display:none}.tabs button{min-height:2.75rem}.stage,.stage.mid{height:17rem}.codes{grid-template-columns:repeat(4,minmax(0,1fr))}h1{font-size:1.35rem}.slice svg{width:7rem;height:7rem}main{padding-left:.8rem;padding-right:.8rem}footer{padding-left:.6rem;padding-right:.6rem}footer .none{min-width:0}footer .btn{padding:.4rem .7rem;font-size:1rem}.link{font-size:1rem;padding:.4rem}}
+@media (max-width:620px){.pad{padding:.2rem .7rem;margin-right:.4rem}.wtop span{display:none}.tabs span{display:none}.tabs button{min-height:2.75rem}.stage,.stage.mid{height:17rem}.codes{grid-template-columns:repeat(4,minmax(0,1fr))}h1{font-size:1.35rem}.slice svg{width:7rem;height:7rem}main{padding-left:.8rem;padding-right:.8rem}footer{padding-left:.6rem;padding-right:.6rem}footer .none{min-width:0}footer .btn{padding:.4rem .7rem;font-size:1rem}.link{font-size:1rem;padding:.4rem}}
 </style></head><body>
 <div id="app"></div><div id="pop"></div>
 <noscript>這個網頁要打開 JavaScript 才能玩。</noscript>
@@ -993,7 +995,7 @@ var App = (function () {
     if (idx(S.at) < 0 || !opened(idx(S.at))) { S.at = STAGES[0].id; for (var i = 0; i < STAGES.length && opened(i); i++) S.at = STAGES[i].id; }
     var s = STAGES[idx(S.at)];
     document.body.className = TEACHER ? 'tea' : 'kid';
-    $('#app').innerHTML = '<header><div class="hd"><strong>' + LOGO + '展開圖和球　闖關</strong><button type="button" class="who" data-do="askwipe">' + (TEACHER ? '老師的畫面' : esc(S.me) + ' 號') + '</button></div><nav id="tabs" class="tabs" aria-label="關卡"></nav></header>' +
+    $('#app').innerHTML = '<header><div class="hd"><strong>' + LOGO + '展開圖和球　闖關</strong><button type="button" class="pad" data-do="wall">Padlet</button><button type="button" class="who" data-do="askwipe">' + (TEACHER ? '老師的畫面' : esc(S.me) + ' 號') + '</button></div><nav id="tabs" class="tabs" aria-label="關卡"></nav></header>' +
       '<main><div class="ttl"><h1>' + s.title + '</h1>' + (TEACHER && s.time ? '<span class="time">' + s.time + '</span>' : '') + '</div><p class="lead">' + (TEACHER && s.ask ? s.ask : s.lead) + '</p><div id="play"></div></main><footer id="foot"></footer>';
     bars();
     play(s, false);
@@ -1030,10 +1032,10 @@ var App = (function () {
     if (TEACHER) {
       if (location.protocol === 'https:' && window.top === window.self) try { qr = QR.svg(u + (WALL ? '#w=' + WALL : ''), 300); } catch (e) {}
       h = '<h1>攤平，再摺回去</h1><p class="big">' + (qr ? '掃 QR Code，選自己的代號，一關一關往下玩。' : '用自己的 iPad 打開網頁，選自己的代號，一關一關往下玩。') + '</p>' + (qr ? '<div class="qr">' + qr + '</div><p class="url">' + esc(u) + (WALL ? '<br>要貼到分享牆，一定要掃 QR Code。' : '') + '</p>' : '') +
-        '<p><button type="button" class="btn next ready" data-do="tstart">帶全班看第一關</button>' + (idx(S.at) > 0 ? ' <button type="button" class="btn ghost" data-do="tback">回到第 ' + (idx(S.at) + 1) + ' 關</button>' : '') + '</p><p class="tip">老師的畫面每一關都打得開，標題旁邊是簡案的時間。<button type="button" class="link" data-do="kid">看孩子的畫面</button></p>';
+        '<p><button type="button" class="btn next ready" data-do="tstart">帶全班看第一關</button> <button type="button" class="btn ghost" data-do="wall">Padlet</button>' + (idx(S.at) > 0 ? ' <button type="button" class="btn ghost" data-do="tback">回到第 ' + (idx(S.at) + 1) + ' 關</button>' : '') + '</p><p class="tip">老師的畫面每一關都打得開，標題旁邊是簡案的時間。<button type="button" class="link" data-do="kid">看孩子的畫面</button></p>';
     } else {
       for (i = 1; i <= (more ? 40 : 12); i++) h += '<button type="button" class="code" data-me="' + i + '">' + i + '</button>';
-      h = '<h1>攤平，再摺回去</h1><p class="big">剪開盒子、切開柳丁，一共 ' + STAGES.length + ' 關。選你的代號，開始闖關。</p><div class="codes" role="group" aria-label="選代號">' + h + '</div>' + '<p>' + (more ? '' : '<button type="button" class="link" data-do="more">沒有我的號碼</button>') + '<button type="button" class="link" data-do="tea">老師的畫面</button></p>';
+      h = '<h1>攤平，再摺回去</h1><p class="big">剪開盒子、切開柳丁，一共 ' + STAGES.length + ' 關。選你的代號，開始闖關。</p><div class="codes" role="group" aria-label="選代號">' + h + '</div>' + '<p>' + (more ? '' : '<button type="button" class="link" data-do="more">沒有我的號碼</button>') + '<button type="button" class="btn ghost" data-do="wall">看 Padlet 牆</button><button type="button" class="link" data-do="tea">老師的畫面</button></p>';
     }
     $('#app').innerHTML = '<main class="cv"><div class="cvl">' + LOGO + h + '</div><div class="cvr"><div class="stage bare" id="cvs"></div></div></main>';
     cover();
@@ -1061,6 +1063,7 @@ var App = (function () {
     qr: function () { home = true; route(); },
     tstart: function () { home = false; S.at = STAGES[0].id; save(); route(); },
     tea: function () { role(true); }, kid: function () { role(false); },
+    wall: function () { Wall.open(); }, putwall: function () { Wall.put(); },
     unpop: function () { pop(''); },
     askskip: function () { pop('<h2>先跳過這一關嗎？</h2><p>等一下還可以回來玩。</p><p class="two"><button type="button" class="btn ghost" data-do="unpop">回去玩</button><button type="button" class="btn" data-do="skip">跳過</button></p>'); },
     skip: function () { var i = idx(S.at); S.skip[S.at] = 1; save(); go(i + 1); },
@@ -1127,8 +1130,23 @@ function code(me) { return (me.length < 2 ? '0' : '') + (TEACHER ? 'teacher' : m
 var Wall = {
   frame: function () { return '<iframe class="wall" title="Padlet 分享牆" src="https://padlet.com/embed/' + WALL + '" allow="camera;microphone;geolocation;display-capture;clipboard-write"></iframe>'; },
   tab: function (t) { return '<a class="link" href="https://padlet.com/embed/' + WALL + '" target="_blank" rel="noopener">' + t + '</a>'; },
-  all: function () { // 老師：看大家的
-    App.pop('<div class="wtop"><h2>大家的剪法</h2>' + Wall.tab('用新分頁打開') + '<button type="button" class="btn" data-do="unpop">關閉</button></div>' + Wall.frame(), 'wide');
+  open: function () { // 最上面的 Padlet 按鈕
+    var S = App.state(), t = S.st.cut, shut = '<button type="button" class="btn ghost" data-do="unpop">關閉</button>';
+    if (window.top !== window.self) return App.pop('<h2>這裡是預覽頁</h2><p>Padlet 要在公開網頁上才打得開。</p><p class="two">' + shut + '<a class="btn" href="https://laierin615.github.io/grade5-block-classroom/math/' + (TEACHER ? '?role=teacher' : '') + '" target="_blank" rel="noopener">打開公開網頁</a></p>');
+    if (!WALL && TEACHER) return App.pop('<h2>先連上 Padlet 牆</h2><p>把老師的專用網址，或 Padlet 牆的網址貼在這裡。這臺裝置連一次就好。</p><p><input type="text" class="wurl" id="wurl" aria-label="專用網址或 Padlet 網址" autocomplete="off" autocapitalize="off" spellcheck="false"></p><p class="warn" id="wbad" hidden>這個網址找不到牆，再貼一次。</p><p class="two">' + shut + '<button type="button" class="btn" data-do="putwall">連上</button></p>');
+    if (!WALL) return App.pop('<h2>請掃老師的 QR Code</h2><p>用 iPad 的相機，對著大螢幕封面的 QR Code。掃了以後，這裡就會打開 Padlet 牆。</p><p>' + shut + '</p>');
+    if (!TEACHER && S.me && t && t.cut && t.cut.length === 7) return Wall.mine({ me: S.me, all: S });
+    Wall.all();
+  },
+  put: function () { // 老師在這臺裝置貼上網址
+    var v = ($('#wurl') || {}).value || '', m = /[#&]w=([a-z0-9]{12,40})(?:$|[^a-z0-9])/.exec(v) || /padlet\.com\/(?:embed\/|[^?#]*-)([a-z0-9]{12,40})(?:$|[/?#\s])/.exec(v);
+    if (!m) { $('#wbad').hidden = false; return; }
+    WALL = m[1];
+    try { localStorage.setItem('net-ball-wall', WALL); } catch (e) {}
+    App.route(); Wall.all();
+  },
+  all: function () { // 看大家的
+    App.pop('<div class="wtop"><h2>大家的剪法</h2>' + (TEACHER ? '' : '<span>到第一關剪完盒子，就能貼自己的。</span>') + Wall.tab('用新分頁打開') + '<button type="button" class="btn" data-do="unpop">關閉</button></div>' + Wall.frame(), 'wide');
   },
   mine: function (c) { // 孩子：存圖、貼圖、看別人的
     var p, out, me = esc(c.me) + ' 號';
