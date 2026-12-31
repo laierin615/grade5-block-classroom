@@ -150,9 +150,9 @@ footer .none{min-width:6rem}
 #toast.go{animation:gain 2.6s ease-out}
 @keyframes gain{0%{opacity:0;transform:translateY(.8rem) scale(.8)}12%{opacity:1;transform:translateY(0) scale(1.06)}20%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
 .pt{font-weight:700}.pt svg{vertical-align:-.15em;margin-right:.3rem}.wtop .btn+.btn{margin-left:.6rem}
-.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:1.2rem;flex:1;min-height:0;max-height:24rem}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:1.2rem;flex:1;min-height:0;max-height:31rem}
 .game{border:3px solid var(--ink);border-radius:1.2rem;background:#d9eefb;padding:1.4rem;text-align:left;display:flex;flex-direction:column}.game+.game{background:#ffe9c2}
-.game b{font-size:2rem;line-height:1.2}.game span{margin-top:.6rem;font-size:1.2rem}.game i{font-style:normal;margin-top:auto;padding-top:1rem}.game em{font-style:normal;font-weight:700;font-size:1.3rem;color:var(--orange)}
+.game b{font-size:2rem;line-height:1.2}.game span{margin-top:.6rem;font-size:1.2rem}.game u{flex:1;min-height:0;text-decoration:none;display:flex;align-items:center;justify-content:center;margin:.6rem 0}.game u img,.game u svg{max-height:100%;height:12rem;max-width:49%}.game u svg{max-width:100%}.game i{font-style:normal}.game:disabled u{opacity:.4}.game em{font-style:normal;font-weight:700;font-size:1.3rem;color:var(--orange)}
 .game:disabled{background:#eceff1;color:#5b6b75;border-color:var(--line)}.game:disabled em{color:#5b6b75}
 .gbox{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 .gm{flex:1;height:auto;min-height:0;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}.gm:focus{outline:none}
@@ -161,7 +161,7 @@ footer .none{min-width:6rem}
 .gend{z-index:2;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);-webkit-transform:translate(-50%,-50%);background:#fff;border:3px solid var(--ink);border-radius:1.2rem;padding:1.3rem 1.8rem;text-align:center;min-width:19rem;box-shadow:0 8px 30px rgba(10,26,42,.35)}
 .cards{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));grid-gap:.7rem}
 .cd{border:3px solid var(--ink);border-radius:.9rem;padding:.2rem;background-color:var(--mat);background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);background-size:1.1rem 1.1rem;min-height:0;overflow:hidden;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.cd.up{background:#fff}.cd.ok{background:#dcf2e2;border-color:#1d7a46}.cd img{display:block;max-width:100%;flex:1;min-height:0;object-fit:contain}.cd span{line-height:1.3}
+.cd.up{background:#fff}.cd.ok{background:#dcf2e2;border-color:#1d7a46}.cd img{display:block;max-width:100%;flex:1;min-height:0;object-fit:contain}.cd span{line-height:1.3}.cd s{text-decoration:none;color:#fff;font-size:1.9rem}
 @media (prefers-reduced-motion:reduce){#toast.go{animation:gain 2.6s steps(1)}}
 @media (max-width:620px){.pts{padding:.2rem .6rem;margin-right:.4rem}.games{grid-template-columns:minmax(0,1fr);max-height:none}.cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}.pt{display:none}}
 
@@ -1653,13 +1653,23 @@ var Play = (function () {
   function tag() { return TEACHER ? '老師試玩，不扣點' : STAR + '你有 ' + Points.left(S()) + ' 點'; }
   function bar(t) { return '<div class="wtop"><h2>' + t + '</h2><span class="pt">' + tag() + '</span><button type="button" class="btn ghost" data-do="play">換遊戲</button><button type="button" class="btn" data-do="unpop">關閉</button></div>'; }
 
+  /** 遊戲卡上的小圖。 */
+  function art(k) {
+    if (k === 'pair') try { return '<img alt="" src="' + look('p3', 1) + '"><img alt="" src="' + look('p3', 0) + '">'; } catch (e) { return ''; }
+    function slab(x, y, w, d, c) { // 斜斜看的盒子
+      function f(a, col) { return '<polygon points="' + a.map(function (p) { return p.join(); }).join(' ') + '" fill="' + col + '"/>'; }
+      var a = w * 0.87, b = w * 0.5, e = d * 0.87, g = d * 0.5, h = 20;
+      return f([[x - e, y + g], [x + a - e, y + b + g], [x + a - e, y + b + g + h], [x - e, y + g + h]], shade(c, 0.86)) + f([[x + a - e, y + b + g], [x + a, y + b], [x + a, y + b + h], [x + a - e, y + b + g + h]], shade(c, 0.7)) + f([[x, y], [x + a, y + b], [x + a - e, y + b + g], [x - e, y + g]], shade(c, 1.25));
+    }
+    return '<svg viewBox="0 0 260 170" aria-hidden="true"><g stroke="#16324f" stroke-width="2" stroke-linejoin="round">' + slab(130, 62, 80, 80, KIND[1][2]) + slab(130, 42, 80, 80, KIND[5][2]) + slab(130, 22, 80, 66, KIND[3][2]) + slab(170, 2, 66, 66, KIND[2][2]) + '</g></svg>';
+  }
   /** 點右上角的點數，或成果頁的按鈕。 */
   function room() {
     var s = S(), n = Points.left(s);
     if (!open()) return App.pop('<h2>' + STAR + ' 你有 ' + n + ' 點</h2><p>一次就過關拿 3 點，多想一次拿 2 點，再多次也有 1 點。</p><p>最後一關輸出成果圖以後，就可以用點數玩遊戲。</p><p><button type="button" class="btn" data-do="unpop">繼續闖關</button></p>');
     App.pop('<div class="wtop"><h2>遊戲時間</h2><span class="pt">' + tag() + '</span><button type="button" class="btn" data-do="unpop">關閉</button></div><div class="games">' + Object.keys(GAMES).map(function (k) {
       var b = s.best[k];
-      return '<button type="button" class="game" data-do="play_' + k + '"' + (TEACHER || n >= COST ? '' : ' disabled') + '><b>' + GAMES[k][0] + '</b><span>' + GAMES[k][1] + '</span><i>' + (b ? (k === 'stack' ? '最高疊了 ' + b + ' 個' : '最少翻了 ' + b + ' 次') : '還沒玩過') + '</i><em>' + (TEACHER ? '試玩' : COST + ' 點玩一次') + '</em></button>';
+      return '<button type="button" class="game" data-do="play_' + k + '"' + (TEACHER || n >= COST ? '' : ' disabled') + '><b>' + GAMES[k][0] + '</b><span>' + GAMES[k][1] + '</span><u>' + art(k) + '</u><i>' + (b ? (k === 'stack' ? '最高疊了 ' + b + ' 個' : '最少翻了 ' + b + ' 次') : '還沒玩過') + '</i><em>' + (TEACHER ? '試玩' : COST + ' 點玩一次') + '</em></button>';
     }).join('') + '</div>' + (TEACHER || n >= COST ? '' : '<p class="warn">點數不夠了。' + (Object.keys(s.skip).length ? '回去玩跳過的關卡，可以再拿點數。' : '今天的點數都用完了。') + '</p>'), 'wide room');
   }
   function start(k) {
@@ -1749,12 +1759,12 @@ var Play = (function () {
     try { L.forEach(function (k) { D.push({ k: k, f: 1, src: look(k, 1) }, { k: k, f: 0, src: look(k, 0) }); }); }
     catch (e) { if (!TEACHER) { S().spent -= COST; App.save(); } return App.pop('<h2>這臺裝置畫不出牌</h2><p>請換另一臺玩，點數還在。</p><p><button type="button" class="btn" data-do="unpop">關閉</button></p>'); }
     D = mix(D);
-    App.pop(bar('翻翻看') + '<div class="gbox"><div class="cards">' + D.map(function (d, i) { return '<button type="button" class="cd" data-c="' + i + '" aria-label="第 ' + (i + 1) + ' 張，蓋著"></button>'; }).join('') + '</div><p class="gtip" id="gt" aria-live="polite">把形體和它的展開圖配成一對。</p><div class="gend" id="gend" hidden></div></div>', 'wide');
+    App.pop(bar('翻翻看') + '<div class="gbox"><div class="cards">' + D.map(function (d, i) { return '<button type="button" class="cd" data-c="' + i + '" aria-label="第 ' + (i + 1) + ' 張，蓋著"><s>' + (i + 1) + '</s></button>'; }).join('') + '</div><p class="gtip" id="gt" aria-live="polite">把形體和它的展開圖配成一對。</p><div class="gend" id="gend" hidden></div></div>', 'wide');
     var cs = $$('.cd');
     function show(i, on) {
       var d = D[i], nm = kind(d.k)[1];
       cs[i].className = 'cd' + (on ? ' up' : '') + (d.ok ? ' ok' : '');
-      cs[i].innerHTML = on ? '<img alt="" src="' + d.src + '"><span>' + (d.f || d.ok ? nm : '展開圖') + '</span>' : '';
+      cs[i].innerHTML = on ? '<img alt="" src="' + d.src + '"><span>' + (d.f || d.ok ? nm : '展開圖') + '</span>' : '<s>' + (i + 1) + '</s>';
       cs[i].setAttribute('aria-label', '第 ' + (i + 1) + ' 張，' + (on ? (d.f ? nm : d.ok ? nm + '的展開圖' : '一張展開圖') : '蓋著'));
     }
     cs.forEach(function (b, i) {
