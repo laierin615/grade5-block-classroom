@@ -143,6 +143,28 @@ footer .none{min-width:6rem}
 .cvr .qr{width:15rem;padding:.7rem;margin:0 auto .4rem}.kid .cv .stage{height:17rem}
 .url{font-size:1rem;margin:.5rem 0 1rem;overflow-wrap:anywhere}.tip{margin-top:.8rem}
 
+/* 點數和遊戲 */
+.pts{display:flex;align-items:center;margin-right:.6rem;border:0;border-radius:1.2rem;background:#fff;color:var(--ink);font-weight:700;padding:.2rem .9rem;min-height:2.75rem}.pts svg{margin-right:.35rem}
+#toast{position:fixed;right:1rem;top:4.2rem;z-index:40;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:1rem;font-weight:700;font-size:1.3rem;padding:.5rem 1.1rem;opacity:0;pointer-events:none;box-shadow:0 4px 16px rgba(10,26,42,.25)}
+#toast svg{vertical-align:-.15em;margin-right:.3rem}
+#toast.go{animation:gain 2.6s ease-out}
+@keyframes gain{0%{opacity:0;transform:translateY(.8rem) scale(.8)}12%{opacity:1;transform:translateY(0) scale(1.06)}20%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.pt{font-weight:700}.pt svg{vertical-align:-.15em;margin-right:.3rem}.wtop .btn+.btn{margin-left:.6rem}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:1.2rem;flex:1;min-height:0;max-height:24rem}
+.game{border:3px solid var(--ink);border-radius:1.2rem;background:#d9eefb;padding:1.4rem;text-align:left;display:flex;flex-direction:column}.game+.game{background:#ffe9c2}
+.game b{font-size:2rem;line-height:1.2}.game span{margin-top:.6rem;font-size:1.2rem}.game i{font-style:normal;margin-top:auto;padding-top:1rem}.game em{font-style:normal;font-weight:700;font-size:1.3rem;color:var(--orange)}
+.game:disabled{background:#eceff1;color:#5b6b75;border-color:var(--line)}.game:disabled em{color:#5b6b75}
+.gbox{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.gm{flex:1;height:auto;min-height:0;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}.gm:focus{outline:none}
+.gnum{position:absolute;left:0;right:0;top:1rem;text-align:center;color:#fff;font-size:4rem;line-height:1;font-weight:700;pointer-events:none}.card .gnum{margin:0}
+.gtip{min-height:1.8rem;text-align:center;font-weight:700}.card .gtip{margin-top:.5rem}
+.gend{z-index:2;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);-webkit-transform:translate(-50%,-50%);background:#fff;border:3px solid var(--ink);border-radius:1.2rem;padding:1.3rem 1.8rem;text-align:center;min-width:19rem;box-shadow:0 8px 30px rgba(10,26,42,.35)}
+.cards{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));grid-gap:.7rem}
+.cd{border:3px solid var(--ink);border-radius:.9rem;padding:.2rem;background-color:var(--mat);background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);background-size:1.1rem 1.1rem;min-height:0;overflow:hidden;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cd.up{background:#fff}.cd.ok{background:#dcf2e2;border-color:#1d7a46}.cd img{display:block;max-width:100%;flex:1;min-height:0;object-fit:contain}.cd span{line-height:1.3}
+@media (prefers-reduced-motion:reduce){#toast.go{animation:gain 2.6s steps(1)}}
+@media (max-width:620px){.pts{padding:.2rem .6rem;margin-right:.4rem}.games{grid-template-columns:minmax(0,1fr);max-height:none}.cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}.pt{display:none}}
+
 /* 小視窗 */
 .pop{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(10,26,42,.6);z-index:30;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:1rem}
 .card{max-width:32rem;margin:12vh auto 0;background:#fff;border-radius:1.2rem;padding:1.5rem 1.7rem}
@@ -1365,7 +1387,7 @@ var App = (function () {
   try { TAKEN = JSON.parse(localStorage.getItem('net-ball-taken')) || {}; if (typeof TAKEN !== 'object') TAKEN = {}; } catch (e) {}
 
   /* ───── 存在這臺裝置 ───── */
-  function blank() { return { me: TEACHER ? '老師' : '', av: null, at: '', done: {}, skip: {}, miss: {}, st: {}, note: '', out: 0 }; }
+  function blank() { return { me: TEACHER ? '老師' : '', av: null, at: '', done: {}, skip: {}, miss: {}, st: {}, note: '', out: 0, spent: 0, best: {} }; }
   function load() {
     var d = blank(), o = null, k;
     try { o = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
@@ -1411,7 +1433,7 @@ var App = (function () {
     if (idx(S.at) < 0 || !opened(idx(S.at))) { S.at = STAGES[0].id; for (var i = 0; i < STAGES.length && opened(i); i++) S.at = STAGES[i].id; }
     var s = STAGES[idx(S.at)];
     document.body.className = TEACHER ? 'tea' : 'kid';
-    $('#app').innerHTML = '<header><div class="hd"><strong>' + LOGO + '展開圖和球　闖關</strong><button type="button" class="pad" data-do="wall">Padlet</button><button type="button" class="who" data-do="askwipe">' + Shape.face(S, 20) + '<span>' + (TEACHER ? '老師的畫面' : esc(named(S))) + '</span></button></div><nav id="tabs" class="tabs" aria-label="關卡"></nav></header>' +
+    $('#app').innerHTML = '<header><div class="hd"><strong>' + LOGO + '展開圖和球　闖關</strong><button type="button" class="pad" data-do="wall">Padlet</button>' + (TEACHER ? '' : '<button type="button" class="pts" id="pts" data-do="play" aria-label="點數">' + STAR + '<b>' + Points.left(S) + '</b></button>') + '<button type="button" class="who" data-do="askwipe">' + Shape.face(S, 20) + '<span>' + (TEACHER ? '老師的畫面' : esc(named(S))) + '</span></button></div><nav id="tabs" class="tabs" aria-label="關卡"></nav></header>' +
       '<main><div class="ttl"><h1>' + s.title + '</h1>' + (TEACHER && s.time ? '<span class="time">' + s.time + '</span>' : '') + '</div><p class="lead">' + (TEACHER && s.ask ? s.ask : s.lead) + '</p><div id="play"></div></main><footer id="foot"></footer>';
     bars();
     play(s, false);
@@ -1428,7 +1450,12 @@ var App = (function () {
       free: function (f) { open.push(f); },
       done: function () { return !!S.done[s.id]; },
       miss: function () { if (!S.done[s.id]) { S.miss[s.id] = (S.miss[s.id] || 0) + 1; } save(); },
-      pass: function () { S.done[s.id] = 1; delete S.skip[s.id]; save(); bars(); },
+      pass: function () {
+        var first = !S.done[s.id] && s.id !== 'end', n = Points.one(S.miss[s.id]);
+        S.done[s.id] = 1; delete S.skip[s.id]; save(); bars(); points();
+        if (first && !TEACHER) toast(STAR + '+' + n + ' 點' + (n === 3 ? '　一次就過關！' : ''));
+      },
+      points: points,
       again: function () { play(s, true); }
     };
     try { s.open(c); }
@@ -1451,7 +1478,7 @@ var App = (function () {
         '<p><button type="button" class="btn next ready" data-do="tstart">帶全班看第一關</button> <button type="button" class="btn ghost" data-do="wall">Padlet</button>' + (idx(S.at) > 0 ? ' <button type="button" class="btn ghost" data-do="tback">回到第 ' + (idx(S.at) + 1) + ' 關</button>' : '') + '</p><p class="tip">老師的畫面每一關都打得開，標題旁邊是簡案的時間。<button type="button" class="link" data-do="kid">看孩子的畫面</button></p>';
     } else {
       h = KIND.slice(0, more ? 16 : 12).map(function (x) { return '<button type="button" class="code" data-me="' + x[0] + '" style="background:' + shade(x[2], 1.62) + '"><span>' + x[1] + '</span></button>'; }).join('');
-      h = '<h1>攤平，再摺回去</h1><p class="big">剪開盒子、切開柳丁，一共 ' + STAGES.length + ' 關。選一種形體當代號，畫對了就是你的頭像。</p><p class="rule">每個人都不一樣：先跟老師說你要哪一種，大螢幕上還在的才能選。</p><div class="codes' + (more ? ' all' : '') + '" role="group" aria-label="選形體">' + h + '</div>' + '<p>' + (more ? '' : '<button type="button" class="link" data-do="more">都被選走了？再多四種</button>') + '<button type="button" class="btn ghost" data-do="wall">看 Padlet 牆</button><button type="button" class="link" data-do="tea">老師的畫面</button></p>';
+      h = '<h1>攤平，再摺回去</h1><p class="big">一共 ' + STAGES.length + ' 關，過關拿點數，最後換遊戲玩。先選一種形體當代號，畫對了就是頭像。</p><p class="rule">每個人都不一樣：先跟老師說你要哪一種，大螢幕上還在的才能選。</p><div class="codes' + (more ? ' all' : '') + '" role="group" aria-label="選形體">' + h + '</div>' + '<p>' + (more ? '' : '<button type="button" class="link" data-do="more">都被選走了？再多四種</button>') + '<button type="button" class="btn ghost" data-do="wall">看 Padlet 牆</button><button type="button" class="link" data-do="tea">老師的畫面</button></p>';
       side = qr ? '<div class="qr">' + qr + '</div><p class="cap">用 iPad 的相機掃，打開這個網頁</p>' : '';
     }
     $('#app').innerHTML = '<main class="cv"><div class="cvl">' + LOGO + h + '</div><div class="cvr">' + side + (TEACHER ? board() : '<div class="stage bare" id="cvs"></div>') + '</div></main>';
@@ -1481,6 +1508,13 @@ var App = (function () {
     one();
   }
 
+  function points() { var p = $('#pts b'); if (p) p.textContent = Points.left(S); }
+  function toast(h) { // 拿到點數，跳出來一下
+    var t = $('#toast');
+    if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.innerHTML = h; t.className = ''; void t.offsetWidth; t.className = 'go';
+  }
+
   /* ───── 小視窗 ───── */
   function pop(h, k) { var p = $('#pop'); if (p) p.innerHTML = h ? '<div class="pop"><div class="card' + (k ? ' ' + k : '') + '" role="dialog" aria-modal="true">' + h + '</div></div>' : ''; }
   var DO = {
@@ -1493,7 +1527,8 @@ var App = (function () {
     tstart: function () { home = false; S.at = STAGES[0].id; save(); route(); },
     tea: function () { role(true); }, kid: function () { role(false); },
     wall: function () { Wall.open(); }, putwall: function () { Wall.put(); },
-    unpop: function () { pop(''); },
+    unpop: function () { pop(''); points(); },
+    play: function () { Play.room(); }, play_stack: function () { Play.start('stack'); }, play_pair: function () { Play.start('pair'); },
     askskip: function () { pop('<h2>先跳過這一關嗎？</h2><p>等一下還可以回來玩。</p><p class="two"><button type="button" class="btn ghost" data-do="unpop">回去玩</button><button type="button" class="btn" data-do="skip">跳過</button></p>'); },
     skip: function () { var i = idx(S.at); S.skip[S.at] = 1; save(); go(i + 1); },
     askwipe: function () {
@@ -1515,7 +1550,7 @@ var App = (function () {
     if (DO[b.getAttribute('data-do')]) DO[b.getAttribute('data-do')]();
   });
   window.addEventListener('hashchange', function () { if (wallIn()) { home = TEACHER; route(); } });
-  return { route: route, pop: pop, DO: DO, state: function () { return S; }, go: go };
+  return { route: route, pop: pop, save: save, DO: DO, state: function () { return S; }, go: go };
 })();
 
 /* ───── 每一關共用的小零件 ───── */
@@ -1598,6 +1633,151 @@ var Wall = {
     };
   }
 };
+
+/* ========== 點數和遊戲：過關拿點數，輸出成果圖以後，用點數換遊戲玩 ========== */
+var Points = {
+  one: function (miss) { return miss > 1 ? 1 : 3 - (miss || 0); }, // 一次就過 3 點，多想一次 2 點，再多次 1 點
+  earned: function (S) { // 從過關的紀錄算出來，不會重複給
+    var n = S.av && S.av.ok === 1 ? 3 : 0;
+    STAGES.forEach(function (s) { if (s.id !== 'end' && S.done[s.id]) n += Points.one(S.miss[s.id]); });
+    return n;
+  },
+  left: function (S) { return Math.max(0, Points.earned(S) - S.spent); }
+};
+var STAR = '<svg viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5.1 4.8 1.3 6.9L12 17.8l-6.1 3.3 1.3-6.9L2.1 9.4l6.9-.9z" fill="#ffc24a" stroke="#16324f" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+
+var Play = (function () {
+  var COST = 5, GAMES = { stack: ['疊盒子', '盒子滑到正上方，點一下放下去。對得越準，疊得越高。'], pair: ['翻翻看', '翻兩張牌，把形體和它的展開圖配成一對。'] };
+  function S() { return App.state(); }
+  function open() { return TEACHER || !!S().out; }
+  function tag() { return TEACHER ? '老師試玩，不扣點' : STAR + '你有 ' + Points.left(S()) + ' 點'; }
+  function bar(t) { return '<div class="wtop"><h2>' + t + '</h2><span class="pt">' + tag() + '</span><button type="button" class="btn ghost" data-do="play">換遊戲</button><button type="button" class="btn" data-do="unpop">關閉</button></div>'; }
+
+  /** 點右上角的點數，或成果頁的按鈕。 */
+  function room() {
+    var s = S(), n = Points.left(s);
+    if (!open()) return App.pop('<h2>' + STAR + ' 你有 ' + n + ' 點</h2><p>一次就過關拿 3 點，多想一次拿 2 點，再多次也有 1 點。</p><p>最後一關輸出成果圖以後，就可以用點數玩遊戲。</p><p><button type="button" class="btn" data-do="unpop">繼續闖關</button></p>');
+    App.pop('<div class="wtop"><h2>遊戲時間</h2><span class="pt">' + tag() + '</span><button type="button" class="btn" data-do="unpop">關閉</button></div><div class="games">' + Object.keys(GAMES).map(function (k) {
+      var b = s.best[k];
+      return '<button type="button" class="game" data-do="play_' + k + '"' + (TEACHER || n >= COST ? '' : ' disabled') + '><b>' + GAMES[k][0] + '</b><span>' + GAMES[k][1] + '</span><i>' + (b ? (k === 'stack' ? '最高疊了 ' + b + ' 個' : '最少翻了 ' + b + ' 次') : '還沒玩過') + '</i><em>' + (TEACHER ? '試玩' : COST + ' 點玩一次') + '</em></button>';
+    }).join('') + '</div>' + (TEACHER || n >= COST ? '' : '<p class="warn">點數不夠了。' + (Object.keys(s.skip).length ? '回去玩跳過的關卡，可以再拿點數。' : '今天的點數都用完了。') + '</p>'), 'wide room');
+  }
+  function start(k) {
+    var s = S();
+    if (!open() || !GAMES[k]) return;
+    if (!TEACHER) { if (Points.left(s) < COST) return room(); s.spent += COST; App.save(); }
+    (k === 'stack' ? stack : pair)();
+  }
+  /** 玩完一次：記下最好的成績。 */
+  function over(k, n, t) {
+    var s = S(), b = s.best[k], best = !b || (k === 'stack' ? n > b : n < b);
+    if (best) { s.best[k] = n; App.save(); }
+    var can = TEACHER || Points.left(s) >= COST, el = $('#gend');
+    if (!el) return;
+    el.innerHTML = '<h2>' + t + '</h2><p>' + (best ? (b ? '破了自己的紀錄！' : '這是你的第一個紀錄。') : (k === 'stack' ? '最高疊過 ' + b + ' 個。' : '最少翻過 ' + b + ' 次。')) + '</p><p>' + (can ? '<button type="button" class="btn" data-do="play_' + k + '">再玩一次' + (TEACHER ? '' : '（' + COST + ' 點）') + '</button> ' : '') + '<button type="button" class="btn ghost" data-do="play">' + (can ? '換遊戲' : '看點數') + '</button></p>';
+    el.hidden = false;
+  }
+
+  /* ───── 疊盒子 ───── */
+  function stack() {
+    App.pop(bar('疊盒子') + '<div class="gbox"><div class="stage gm" id="gm" tabindex="0" role="application" aria-label="疊盒子，點一下放下去"></div><p class="gnum" id="gn" aria-live="polite">0</p><p class="gtip" id="gt">點一下，把盒子放下去</p><div class="gend" id="gend" hidden></div></div>', 'wide');
+    var el = $('#gm'), cv = document.createElement('canvas'), g = null, H = 26, W = 150, B = [{ x: 0, z: 0, w: W, d: W, c: 0 }], cur = null, bits = [], cam = 0, last = 0, dead = false, hot = 0, T = 0;
+    try { g = cv.getContext('2d'); } catch (e) {}
+    el.appendChild(cv);
+    if (!g) { $('#gt').textContent = '這臺裝置畫不出這個遊戲，請換一個玩。'; if (!TEACHER) { S().spent -= COST; App.save(); } return; }
+    function col(i) { return KIND[(i * 5 + 1) % 12][2]; }
+    function next() { // 一次從左邊來，一次從右邊來，越疊越快
+      var t = B[B.length - 1], a = B.length % 2 ? 'x' : 'z';
+      cur = { x: t.x, z: t.z, w: t.w, d: t.d, c: B.length, a: a, v: 130 + Math.min(170, B.length * 7), s: 1 };
+      cur[a] = t[a] - 190;
+    }
+    function drop() {
+      if (!cur || dead) return;
+      var t = B[B.length - 1], a = cur.a, k = a === 'x' ? 'w' : 'd', off = cur[a] - t[a], len = t[k] - Math.abs(off), cut;
+      if (len <= 2) { bits.push({ x: cur.x, z: cur.z, w: cur.w, d: cur.d, c: cur.c, y: B.length, v: 0 }); cur = null; dead = true; $('#gt').textContent = ''; setTimeout(function () { over('stack', B.length - 1, '疊了 ' + (B.length - 1) + ' 個！'); }, 650); return; }
+      if (Math.abs(off) < 5) { cur[a] = t[a]; hot++; if (hot > 2) cur[k] = Math.min(W, cur[k] + 8); $('#gt').textContent = hot > 2 ? '太準了！盒子變大一點' : '剛剛好！'; }
+      else { // 超出去的那一塊切掉
+        hot = 0; $('#gt').textContent = '';
+        cut = { x: cur.x, z: cur.z, w: cur.w, d: cur.d, c: cur.c, y: B.length, v: 0 };
+        cut[k] = Math.abs(off); cut[a] = cur[a] + (off > 0 ? 1 : -1) * len / 2;
+        bits.push(cut); cur[k] = len; cur[a] = t[a] + off / 2;
+      }
+      B.push(cur); $('#gn').textContent = B.length - 1; next();
+    }
+    function box(q, y, w, h, s) { // 斜斜看的長方體：上面、左邊、右邊
+      var c = col(q.c), x0 = q.x - q.w / 2, x1 = q.x + q.w / 2, z0 = q.z - q.d / 2, z1 = q.z + q.d / 2;
+      function p(x, z, v) { return [w / 2 + (x - z) * 0.866 * s, h * 0.68 + ((x + z) * 0.5 - (v - cam) * H) * s]; }
+      function face(a, f) { g.beginPath(); a.forEach(function (o, i) { if (i) g.lineTo(o[0], o[1]); else g.moveTo(o[0], o[1]); }); g.closePath(); g.fillStyle = f; g.fill(); g.strokeStyle = COL.ink; g.lineWidth = Math.max(1, 1.4 * s); g.stroke(); }
+      face([p(x0, z1, y), p(x1, z1, y), p(x1, z1, y + 1), p(x0, z1, y + 1)], shade(c, 0.86));
+      face([p(x1, z1, y), p(x1, z0, y), p(x1, z0, y + 1), p(x1, z1, y + 1)], shade(c, 0.7));
+      face([p(x0, z0, y + 1), p(x1, z0, y + 1), p(x1, z1, y + 1), p(x0, z1, y + 1)], shade(c, 1.25));
+    }
+    function frame(t) {
+      if (!document.body.contains(cv)) return; // 視窗關掉就停
+      var w = el.clientWidth, h = el.clientHeight, r = Math.min(window.devicePixelRatio || 1, 2), dt = last ? Math.min(0.05, (t - last) / 1000) : 0, s, base;
+      last = t; T += dt;
+      if (w && h) {
+        if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+        g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); g.lineJoin = 'round';
+        s = Math.min(w / 460, h / 380);
+        cam += (Math.max(0, B.length - 4) - cam) * Math.min(1, dt * 5);
+        if (cur) { base = B[B.length - 1][cur.a]; cur[cur.a] += cur.v * cur.s * dt; if (cur[cur.a] > base + 190) cur.s = -1; if (cur[cur.a] < base - 190) cur.s = 1; }
+        bits.forEach(function (b) { b.v += 60 * dt; b.y -= b.v * dt; });
+        bits = bits.filter(function (b) { return b.y > cam - 30; });
+        bits.forEach(function (b) { if (b.y < B.length - 2) box(b, b.y, w, h, s); });
+        B.forEach(function (b, i) { if (i > cam - 12) box(b, i, w, h, s); });
+        bits.forEach(function (b) { if (b.y >= B.length - 2) box(b, b.y, w, h, s); });
+        if (cur) box(cur, B.length, w, h, s);
+      }
+      raf(frame);
+    }
+    el.addEventListener('pointerdown', function (e) { if (e.preventDefault) e.preventDefault(); drop(); });
+    el.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); drop(); } });
+    next(); raf(frame);
+    try { el.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  /* ───── 翻翻看：形體和展開圖 ───── */
+  function net(k) { return k === 'cube' ? Geo.cellNet(Geo.NETS11[7]) : k === 'box' ? Geo.boxNet(1.9, 1.2, 1, [[0, 5], [1, 5], [1, 4], [0, 2], [0, 3]]) : Geo.solid(k.charAt(0), parseInt(k.charAt(1), 10)); }
+  var SEE = { p3: 2.96, p5: 1.26, p6: 3.32, c3: 0.18, c4: 5.76, c5: 3.14, c6: 0.3 }; // 轉到看得出是什麼形體的方向
+  function look(k, f) { // 摺好的形體，或攤平的展開圖
+    var cv = picture(300, 220, function (el) { var F = FoldView(el, { stand: STAND[k === 'cube' || k === 'box' ? 3 : k === 'c0' ? 2 : k.charAt(0) === 'p' ? 0 : 1] }); F.show(net(k), { f: f, stand: SEE[k] ? (k.charAt(0) === 'p' ? [0.4, SEE[k], 0] : [1.97, 0, SEE[k]]) : null }); return F; });
+    return cv.toDataURL('image/png');
+  }
+  function pair() {
+    var L = mix(['cube', 'box', 'p3', 'p5', 'p6', 'p0', 'c3', 'c4', 'c5', 'c6', 'c0']).slice(0, 6), D = [], up = [], n = 0, got = 0, wait = false;
+    try { L.forEach(function (k) { D.push({ k: k, f: 1, src: look(k, 1) }, { k: k, f: 0, src: look(k, 0) }); }); }
+    catch (e) { if (!TEACHER) { S().spent -= COST; App.save(); } return App.pop('<h2>這臺裝置畫不出牌</h2><p>請換另一臺玩，點數還在。</p><p><button type="button" class="btn" data-do="unpop">關閉</button></p>'); }
+    D = mix(D);
+    App.pop(bar('翻翻看') + '<div class="gbox"><div class="cards">' + D.map(function (d, i) { return '<button type="button" class="cd" data-c="' + i + '" aria-label="第 ' + (i + 1) + ' 張，蓋著"></button>'; }).join('') + '</div><p class="gtip" id="gt" aria-live="polite">把形體和它的展開圖配成一對。</p><div class="gend" id="gend" hidden></div></div>', 'wide');
+    var cs = $$('.cd');
+    function show(i, on) {
+      var d = D[i], nm = kind(d.k)[1];
+      cs[i].className = 'cd' + (on ? ' up' : '') + (d.ok ? ' ok' : '');
+      cs[i].innerHTML = on ? '<img alt="" src="' + d.src + '"><span>' + (d.f || d.ok ? nm : '展開圖') + '</span>' : '';
+      cs[i].setAttribute('aria-label', '第 ' + (i + 1) + ' 張，' + (on ? (d.f ? nm : d.ok ? nm + '的展開圖' : '一張展開圖') : '蓋著'));
+    }
+    cs.forEach(function (b, i) {
+      b.onclick = function () {
+        var a, c;
+        if (wait || D[i].ok || up.indexOf(i) >= 0) return;
+        up.push(i); show(i, true);
+        if (up.length < 2) return;
+        n++; a = D[up[0]]; c = D[up[1]];
+        if (a.k === c.k) {
+          a.ok = c.ok = 1; up.forEach(function (j) { show(j, true); }); up = []; got++;
+          $('#gt').textContent = '配對了！這是' + kind(a.k)[1] + '。翻了 ' + n + ' 次。';
+          if (got === L.length) setTimeout(function () { over('pair', n, '翻了 ' + n + ' 次，全部配對！'); }, 700);
+          return;
+        }
+        wait = true;
+        $('#gt').textContent = a.f === c.f ? (a.f ? '兩張都是形體，要找一張展開圖。' : '兩張都是展開圖，要找一張形體。') : '不是一對。看看底面是什麼形狀，再記住它在哪裡。';
+        setTimeout(function () { up.forEach(function (j) { if (document.body.contains(cs[j])) show(j, false); }); up = []; wait = false; }, 1300);
+      };
+    });
+  }
+  return { room: room, start: start, open: open, COST: COST };
+})();
 
 /* ========== 十關，順序照代課簡案 ========== */
 (function () {
@@ -2054,9 +2234,10 @@ var Wall = {
     lead: '先寫練習單第四、七、九題。寫完，在這裡留一句話，再輸出成果圖。',
     open: function (c) {
       var P = null, out, t;
-      c.el.innerHTML = layout('<button type="button" class="prev" id="pv" aria-label="看大圖"><img alt="我的成果圖"></button>', '<label class="q" for="nt">我今天知道……</label><textarea id="nt" rows="3" maxlength="60" placeholder="寫一件今天學會的事"></textarea><p><button type="button" class="btn big" id="ex">輸出並分享</button></p><div class="say" aria-live="polite">圖上只有形體的名稱和頭像，沒有名字。</div><p><button type="button" class="btn ghost" id="bg">看大圖、存圖片</button></p>');
+      c.el.innerHTML = layout('<button type="button" class="prev" id="pv" aria-label="看大圖"><img alt="我的成果圖"></button>', '<label class="q" for="nt">我今天知道……</label><textarea id="nt" rows="3" maxlength="60" placeholder="寫一件今天學會的事"></textarea><p><button type="button" class="btn big" id="ex">輸出並分享</button></p><div class="say" aria-live="polite">圖上只有形體的名稱和頭像，沒有名字。</div><div class="row"><button type="button" class="btn ghost" id="bg">看大圖、存圖片</button><button type="button" class="btn ghost" id="pl" data-do="play"></button></div>');
       out = c.$('.say'); var nt = c.$('#nt');
       nt.value = c.all.note || '';
+      function unlock() { var b = c.$('#pl'), on = Play.open(); b.disabled = !on; b.className = 'btn' + (on ? '' : ' ghost'); b.textContent = on ? (TEACHER ? '看遊戲' : '用 ' + Points.left(c.all) + ' 點玩遊戲') : '輸出以後，用 ' + Points.left(c.all) + ' 點玩遊戲'; }
       function make() {
         if (P) return P;
         P = filed(Sheet.make(c.all), 'math-' + code(c.me) + '.png');
@@ -2066,16 +2247,17 @@ var Wall = {
       function big() {
         var p = make();
         App.pop('<h2>長按圖片，選「加入照片」或「分享」</h2><p class="two">' + (window.top === window.self ? '<a class="btn ghost" id="dl" href="' + link(p) + '" download="' + p.name + '">下載圖片</a>' : '') + '<button type="button" class="btn" data-do="unpop">關閉</button></p><img class="bigpic" alt="我的成果圖" src="' + p.url + '">');
-        c.all.out = 1; c.save();
+        c.all.out = 1; c.save(); unlock();
       }
       nt.oninput = function () { c.all.note = nt.value; P = null; c.save(); clearTimeout(t); t = setTimeout(show, 500); };
       c.free(function () { clearTimeout(t); });
       c.$('#ex').onclick = function () {
         var p = make();
         if (!canSend(p)) return big();
-        navigator.share({ files: [p.file] }).then(function () { c.all.out = 1; c.save(); say(out, '傳出去了。老師沒收到的話，再按一次。', 'good'); }, function (e) { if (e && e.name === 'AbortError') say(out, '還沒有傳出去，可以再按一次。'); else big(); });
+        navigator.share({ files: [p.file] }).then(function () { c.all.out = 1; c.save(); unlock(); say(out, '傳出去了。老師沒收到的話，再按一次。' + (TEACHER ? '' : '遊戲打開了！'), 'good'); }, function (e) { if (e && e.name === 'AbortError') say(out, '還沒有傳出去，可以再按一次。'); else big(); });
       };
       c.$('#bg').onclick = c.$('#pv').onclick = big;
+      unlock();
       setTimeout(function () { if (c.$('#pv')) show(); }, 60);
       c.pass();
     } });
@@ -2141,7 +2323,7 @@ var Sheet = (function () {
     txt(code, X + pw / 2, 114, 46, true, '#fff', 'center');
     txt('展開圖和球　闖關成果', X + pw + 30, 96, 44, true);
     STAGES.forEach(function (s) { if (KNOW[s.id] && S.done[s.id]) n++; });
-    txt('過了 ' + n + ' 關，共 9 關', X + pw + 30, 140, 26, false);
+    txt('過了 ' + n + ' 關，共 9 關' + (TEACHER ? '' : '，拿到 ' + Points.earned(S) + ' 點'), X + pw + 30, 140, 26, false);
     txt(d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate(), W - M, 140, 26, false, COL.ink, 'right');
     STAGES.filter(function (s) { return KNOW[s.id]; }).forEach(function (s, i) {
       var x = M + (i % 3) * (cw + 24), y = y0 + Math.floor(i / 3) * (ch + 22), ok = S.done[s.id], m = S.miss[s.id] || 0, line, tag, tw;
